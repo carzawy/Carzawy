@@ -352,3 +352,26 @@ html[data-theme="dark"] .brand-model-icon {
         font-size: 23px;
     }
 }
+
+
+/* BRAND LOGO INSIDE MODEL CARDS */
+
+.brand-model-logo {
+    width: 76px;
+    height: 76px;
+    padding: 10px;
+    background: transparent;
+    border-radius: 0;
+}
+
+.brand-model-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.brand-model-logo span {
+    font-size: 13px;
+    font-weight: 800;
+    text-align: center;
+}
