@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A3B42">
+
+    <title>Car Brand | Carzawy</title>
+    <meta name="description" content="Explore car models and brands on Carzawy.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/core/variables.css">
+    <link rel="stylesheet" href="/css/core/reset.css">
+    <link rel="stylesheet" href="/css/core/typography.css">
+    <link rel="stylesheet" href="/css/core/themes.css">
+    <link rel="stylesheet" href="/css/core/global.css">
+    <link rel="stylesheet" href="/css/layouts/header.css">
+    <link rel="stylesheet" href="/css/pages/brand.css">
+
+    <link rel="icon" href="/assets/images/branding/favicon.png">
+</head>
+
+<body>
+
+    <div id="site-header"></div>
+
+    <main class="brand-page">
+
+        <section class="brand-hero">
+            <div class="brand-container">
+
+                <div class="brand-breadcrumb">
+                    <a href="/" data-brand-home>Home</a>
+                    <span>/</span>
+                    <span data-brand-breadcrumb>Car Brands</span>
+                </div>
+
+                <div class="brand-heading">
+                    <div class="brand-heading-logo" id="brand-heading-logo">
+                        <span>CAR</span>
+                    </div>
+
+                    <div class="brand-heading-info">
+                        <span class="brand-eyebrow" data-brand-eyebrow>EXPLORE THE BRAND</span>
+                        <h1 id="brand-name">Loading brand...</h1>
+                        <p id="brand-description" data-brand-description>
+                            Explore available models and discover your next car.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="brand-models-section">
+            <div class="brand-container">
+
+                <div class="brand-section-heading">
+                    <div>
+                        <span class="brand-eyebrow" data-models-eyebrow>THE COLLECTION</span>
+                        <h2 data-models-title>Available Models</h2>
+                        <p id="brand-models-count">Loading models...</p>
+                    </div>
+                </div>
+
+                <div class="brand-models-grid" id="brand-models-grid">
+                    <div class="brand-loading">
+                        <span class="brand-loader"></span>
+                        <p>Loading models...</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="brand-footer">
+        <div class="brand-container">
+            <p>© <span id="brand-footer-year"></span> Carzawy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/core/supabase.js"></script>
+
+    <script type="module" src="/js/modules/automotive/brand.js"></script>
+
+</body>
+</html>

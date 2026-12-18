@@ -1,0 +1,32 @@
+
+[data-theme="light"] {
+    color-scheme: light;
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg-primary: #10191B;
+    --bg-surface: #192729;
+    --bg-secondary: #223437;
+
+    --text-primary: #F4F1EA;
+    --text-secondary: #A8B5B5;
+    --text-muted: #7D9293;
+
+    --border-color: #304346;
+
+    --button-primary: #164F55;
+    --button-primary-text: #FFFFFF;
+
+    --accent: #D5AE4D;
+
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
+    --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.2);
+    --shadow-lg: 0 12px 35px rgba(0, 0, 0, 0.3);
+}
+
+html {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}

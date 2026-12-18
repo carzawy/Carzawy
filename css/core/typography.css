@@ -1,0 +1,30 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --font-english: 'Manrope', sans-serif;
+    --font-arabic: 'Cairo', sans-serif;
+}
+
+html,
+body {
+    font-family: var(--font-english);
+    font-weight: 400;
+}
+
+html[lang="ar"],
+html[lang="ar"] body {
+    font-family: var(--font-arabic);
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    line-height: 1.3;
+}

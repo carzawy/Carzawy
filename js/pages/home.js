@@ -1,0 +1,302 @@
+
+import { renderHeader } from "../components/header.js";
+import { initializeLanguage, getLanguage } from "../core/language.js";
+import { initializeTheme } from "../core/theme.js";
+
+
+/* =========================================
+   HOME PAGE TRANSLATIONS
+========================================= */
+
+const homeTranslations = {
+  en: {
+    heroEyebrow: "YOUR AUTOMOTIVE DESTINATION",
+    heroTitle: "Everything about Cars",
+    heroSecondTitle: "All in One Place.",
+    heroDescription: "Discover new cars, explore the used car market, find spare parts and connect with trusted automotive services.",
+    exploreCars: "Explore Cars",
+    browseUsed: "Browse Used Cars",
+    floatingTitle: "Your Cars Journey",
+    floatingSubtitle: "Starts with Carzawy",
+
+    searchEyebrow: "FIND YOUR NEXT CAR",
+    searchTitle: "Search Cars",
+    brandLabel: "Brand",
+    allBrands: "All Brands",
+    conditionLabel: "Condition",
+    allConditions: "All Conditions",
+    newCars: "New Cars",
+    usedCars: "Used Cars",
+    priceLabel: "Maximum Price",
+    anyPrice: "Any Price",
+    searchButton: "Search",
+
+    brandsEyebrow: "EXPLORE BY BRAND",
+    brandsTitle: "Popular Car Brands",
+    brandsDescription: "Explore cars from the world's leading manufacturers.",
+    viewAll: "View All",
+
+    newEyebrow: "THE LATEST MODELS",
+    newTitle: "Explore New Cars",
+    newDescription: "Discover specifications and prices of the latest models.",
+    newBadge: "NEW",
+    startingFrom: "Starting from",
+
+    usedEyebrow: "THE MARKETPLACE",
+    usedTitle: "Find the Right Used Car for You",
+    usedDescription: "Explore listings from individual sellers and trusted dealerships.",
+    browseMarketplace: "Explore Marketplace",
+
+    partsEyebrow: "WE HELP YOU FIND IT",
+    partsTitle: "Looking for a Spare Part?",
+    partsDescription: "Tell us what you need and get a quote for the part and delivery.",
+    requestPart: "Request a Spare Part",
+
+    servicesEyebrow: "KEEP YOUR CAR AT ITS BEST",
+    servicesTitle: "Automotive Services",
+    servicesDescription: "Everything you need to take care of your car.",
+    maintenance: "Maintenance",
+    maintenanceDesc: "Find automotive maintenance services.",
+    repair: "Repair Centers",
+    repairDesc: "Connect with professional repair centers.",
+    inspection: "Car Inspection",
+    inspectionDesc: "Get help inspecting your next car.",
+
+    footerDescription: "Your trusted destination for everything automotive.",
+    quickLinks: "Quick Links",
+    homeLink: "Home",
+    newCarsLink: "New Cars",
+    usedCarsLink: "Used Cars",
+    ourServices: "Our Services",
+    sparePartsLink: "Spare Parts",
+    servicesLink: "Car Services",
+    newsLink: "Automotive News",
+    account: "Account",
+    signInLink: "Sign In",
+    createAccountLink: "Create Account",
+    rights: "All rights reserved."
+  },
+
+  ar: {
+    heroEyebrow: "وجهتك المتكاملة لكل ما يخص السيارات",
+    heroTitle: "كل ما يتعلق بالسيارات",
+    heroSecondTitle: "في مكان واحد.",
+    heroDescription: "اكتشف السيارات الجديدة، وتصفح سوق السيارات المستعملة، وابحث عن قطع الغيار، وتواصل مع مراكز خدمات السيارات.",
+    exploreCars: "اكتشف السيارات",
+    browseUsed: "تصفح السيارات المستعملة",
+    floatingTitle: "رحلتك مع السيارات",
+    floatingSubtitle: "تبدأ من كارزاوي",
+
+    searchEyebrow: "اعثر على سيارتك القادمة",
+    searchTitle: "ابحث عن سيارة",
+    brandLabel: "الماركة",
+    allBrands: "كل الماركات",
+    conditionLabel: "حالة السيارة",
+    allConditions: "كل الحالات",
+    newCars: "سيارات جديدة",
+    usedCars: "سيارات مستعملة",
+    priceLabel: "الحد الأقصى للسعر",
+    anyPrice: "أي سعر",
+    searchButton: "ابحث الآن",
+
+    brandsEyebrow: "اكتشف حسب الماركة",
+    brandsTitle: "أشهر ماركات السيارات",
+    brandsDescription: "اكتشف السيارات من أشهر الشركات العالمية.",
+    viewAll: "عرض الكل",
+
+    newEyebrow: "أحدث الموديلات",
+    newTitle: "اكتشف السيارات الجديدة",
+    newDescription: "تعرف على مواصفات وأسعار أحدث موديلات السيارات.",
+    newBadge: "جديد",
+    startingFrom: "يبدأ من",
+
+    usedEyebrow: "سوق السيارات",
+    usedTitle: "اعثر على السيارة المستعملة المناسبة لك",
+    usedDescription: "تصفح إعلانات الأفراد والمعارض الموثوقة.",
+    browseMarketplace: "اكتشف السوق",
+
+    partsEyebrow: "نساعدك في العثور عليها",
+    partsTitle: "بتدور على قطعة غيار؟",
+    partsDescription: "حدد القطعة اللي محتاجها واحصل على عرض سعر للقطعة والتوصيل.",
+    requestPart: "اطلب قطعة غيار",
+
+    servicesEyebrow: "حافظ على سيارتك في أفضل حالة",
+    servicesTitle: "خدمات السيارات",
+    servicesDescription: "كل الخدمات اللي تحتاجها للعناية بسيارتك.",
+    maintenance: "الصيانة",
+    maintenanceDesc: "اعثر على مراكز صيانة السيارات.",
+    repair: "مراكز الإصلاح",
+    repairDesc: "تواصل مع مراكز إصلاح متخصصة.",
+    inspection: "فحص السيارات",
+    inspectionDesc: "احصل على المساعدة لفحص سيارتك القادمة.",
+
+    footerDescription: "وجهتك الموثوقة لكل ما يخص عالم السيارات.",
+    quickLinks: "روابط سريعة",
+    homeLink: "الرئيسية",
+    newCarsLink: "السيارات الجديدة",
+    usedCarsLink: "السيارات المستعملة",
+    ourServices: "خدماتنا",
+    sparePartsLink: "قطع الغيار",
+    servicesLink: "خدمات السيارات",
+    newsLink: "أخبار السيارات",
+    account: "حسابك",
+    signInLink: "تسجيل الدخول",
+    createAccountLink: "إنشاء حساب",
+    rights: "جميع الحقوق محفوظة."
+  }
+};
+
+
+/* =========================================
+   APPLY HOME TRANSLATIONS
+========================================= */
+
+function updateText(element, value) {
+  const textNode = Array.from(element.childNodes)
+    .find(node => node.nodeType === Node.TEXT_NODE);
+
+  if (textNode) {
+    textNode.textContent = value;
+  } else {
+    element.insertBefore(
+      document.createTextNode(value),
+      element.firstChild
+    );
+  }
+}
+
+function applyHomeTranslations() {
+  const language = getLanguage();
+  const dictionary = homeTranslations[language] || homeTranslations.en;
+
+  document.querySelectorAll("[data-home]").forEach(element => {
+    const key = element.dataset.home;
+
+    if (dictionary[key]) {
+      updateText(element, dictionary[key]);
+    }
+  });
+
+  document.title = language === "ar"
+    ? "كارزاوي | وجهتك المتكاملة للسيارات"
+    : "Carzawy | Your Automotive Destination";
+
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+}
+
+
+/* =========================================
+   HOME SEARCH
+========================================= */
+
+function initializeHomeSearch() {
+  const searchForm = document.getElementById("home-search-form");
+
+  if (!searchForm) return;
+
+  searchForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const brand = document.getElementById("search-brand").value;
+    const condition = document.getElementById("search-condition").value;
+    const maxPrice = document.getElementById("search-price").value;
+
+    const params = new URLSearchParams();
+
+    if (brand) params.set("brand", brand);
+    if (condition) params.set("condition", condition);
+    if (maxPrice) params.set("max_price", maxPrice);
+
+    const query = params.toString();
+
+    const destination = condition === "used"
+      ? "/pages/marketplace/used-cars.html"
+      : "/pages/cars/new-cars.html";
+
+    window.location.href = query
+      ? `${destination}?${query}`
+      : destination;
+  });
+}
+
+
+/* =========================================
+   FOOTER YEAR
+========================================= */
+
+function updateFooterYear() {
+  const yearElement = document.getElementById("current-year");
+
+  if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+  }
+}
+
+
+/* =========================================
+   INITIALIZE HOME PAGE
+========================================= */
+
+function initializeHomePage() {
+  initializeTheme();
+  initializeLanguage();
+
+  renderHeader();
+
+  applyHomeTranslations();
+
+  initializeHomeSearch();
+  updateFooterYear();
+  initializeHomeAdLayout();
+
+  window.addEventListener("languageChanged", () => {
+    applyHomeTranslations();
+  });
+}
+
+
+/* =========================================
+   CARZAWY - DYNAMIC AD LAYOUT
+========================================= */
+
+function initializeHomeAdLayout() {
+  const layout = document.getElementById("home-content-layout");
+
+  if (!layout) return;
+
+  const leftAd = document.getElementById("home-side-ad-left");
+  const rightAd = document.getElementById("home-side-ad-right");
+
+  function updateAdLayout() {
+      layout.classList.toggle(
+          "has-left-ad",
+          !!leftAd && !leftAd.hidden
+      );
+
+      layout.classList.toggle(
+          "has-right-ad",
+          !!rightAd && !rightAd.hidden
+      );
+  }
+
+  updateAdLayout();
+
+  const observer = new MutationObserver(updateAdLayout);
+
+  if (leftAd) {
+      observer.observe(leftAd, {
+          attributes: true,
+          attributeFilter: ["hidden"]
+      });
+  }
+
+  if (rightAd) {
+      observer.observe(rightAd, {
+          attributes: true,
+          attributeFilter: ["hidden"]
+      });
+  }
+}
+
+initializeHomePage();

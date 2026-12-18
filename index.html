@@ -1,0 +1,619 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Carzawy - Your destination for cars, spare parts and automotive services in Egypt.">
+  <meta name="theme-color" content="#0A3B42">
+
+  <title>Carzawy | Your Automotive Destination</title>
+
+  <link rel="icon" type="image/png" href="/assets/images/branding/favicon.png">
+
+  <!-- Core CSS -->
+  <link rel="stylesheet" href="/css/core/variables.css">
+  <link rel="stylesheet" href="/css/core/reset.css">
+  <link rel="stylesheet" href="/css/core/typography.css">
+  <link rel="stylesheet" href="/css/core/themes.css">
+  <link rel="stylesheet" href="/css/core/global.css">
+
+  <!-- Layout CSS -->
+  <link rel="stylesheet" href="/css/layouts/header.css">
+
+  <!-- Home CSS -->
+  <link rel="stylesheet" href="/css/pages/home.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <div id="site-header"></div>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="home-hero">
+      <div class="container hero-container">
+
+        <div class="hero-content">
+
+          <span class="hero-eyebrow" data-home="heroEyebrow">
+            YOUR AUTOMOTIVE DESTINATION
+          </span>
+
+          <h1 data-home="heroTitle">
+            Everything about Cars.
+            <span data-home="heroSecondTitle">All in One Place.</span>
+          </h1>
+
+          <p class="hero-description" data-home="heroDescription">
+            Discover new cars, explore the used car market,
+            find spare parts and connect with trusted automotive services.
+          </p>
+
+          <div class="hero-actions">
+
+            <a href="/pages/cars/new-cars.html"
+               class="btn btn-primary"
+               data-home="exploreCars">
+              Explore Cars
+            </a>
+
+            <a href="/pages/marketplace/used-cars.html"
+               class="btn btn-outline"
+               data-home="browseUsed">
+              Browse Used Cars
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- QUICK SEARCH -->
+    <section class="quick-search-section">
+      <div class="container">
+
+        <div class="quick-search-card">
+
+          <div class="quick-search-heading">
+            <div>
+              <span class="section-eyebrow" data-home="searchEyebrow">
+                FIND YOUR NEXT CAR
+              </span>
+              <h2 data-home="searchTitle">Search Cars</h2>
+            </div>
+
+            <span class="search-decoration">⌕</span>
+          </div>
+
+          <form id="home-search-form" class="quick-search-form">
+
+            <!-- BRAND -->
+            <div class="search-field">
+              <label for="search-brand" data-home="brandLabel">Brand</label>
+
+              <select id="search-brand">
+                <option value="" data-home="allBrands">All Brands</option>
+              </select>
+            </div>
+
+            <!-- CONDITION -->
+            <div class="search-field">
+              <label for="search-condition" data-home="conditionLabel">Condition</label>
+
+              <select id="search-condition">
+                <option value="" data-home="allConditions">All Conditions</option>
+                <option value="new" data-home="newCars">New Cars</option>
+                <option value="used" data-home="usedCars">Used Cars</option>
+              </select>
+            </div>
+
+            <!-- MAXIMUM PRICE -->
+            <div class="search-field">
+              <label for="search-price" data-home="priceLabel">Maximum Price</label>
+
+              <select id="search-price">
+                <option value="" data-home="anyPrice">Any Price</option>
+                <option value="500000">500,000 EGP</option>
+                <option value="1000000">1,000,000 EGP</option>
+                <option value="1500000">1,500,000 EGP</option>
+                <option value="2000000">2,000,000 EGP</option>
+                <option value="3000000">3,000,000 EGP</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary search-submit">
+              <span>⌕</span>
+              <span data-home="searchButton">Search</span>
+            </button>
+
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- MAIN CONTENT AND SIDE ADVERTISEMENTS -->
+    <div class="home-content-layout" id="home-content-layout">
+
+      <!-- LEFT SIDE ADVERTISEMENT -->
+      <aside
+        class="home-side-ad home-side-ad-left"
+        id="home-side-ad-left"
+        data-ad-slot="side-left"
+        hidden
+        >
+
+        <a class="home-side-ad-link"
+           href="#"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Advertisement">
+
+          <img
+            class="home-side-ad-image"
+            alt="Advertisement"
+            loading="lazy">
+
+        </a>
+
+      </aside>
+
+
+      <!-- CENTRAL CONTENT -->
+      <div class="home-main-content" id="home-main-content">
+
+
+        <!-- BRANDS -->
+        <section class="home-section brands-section" id="home-brands-section">
+          <div class="container">
+
+            <div class="section-heading">
+              <div>
+                <span class="section-eyebrow" data-home="brandsEyebrow">
+                  EXPLORE BY BRAND
+                </span>
+
+                <h2 data-home="brandsTitle">Popular Car Brands</h2>
+
+                <p data-home="brandsDescription">
+                  Explore cars from the world's leading manufacturers.
+                </p>
+              </div>
+
+              <a href="/pages/cars/new-cars.html"
+                 class="section-link"
+                 data-home="viewAll">
+                View All <span>↗</span>
+              </a>
+            </div>
+
+            <!-- BRANDS WILL BE LOADED FROM DATABASE -->
+            <div class="brands-grid" id="home-brands-grid"></div>
+
+          </div>
+        </section>
+
+
+        <!-- SECTION ADVERTISEMENT 1 -->
+        <div
+          class="home-section-ad"
+          id="home-ad-after-brands"
+          data-ad-slot="between-brands-new-cars"
+          hidden>
+
+          <a class="home-section-ad-link"
+             href="#"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="Advertisement">
+
+            <img
+              class="home-section-ad-image"
+              alt="Advertisement"
+              loading="lazy">
+
+          </a>
+
+        </div>
+
+
+        <!-- NEW CARS -->
+        <section class="home-section new-cars-section" id="home-new-cars-section">
+          <div class="container">
+
+            <div class="section-heading">
+              <div>
+                <span class="section-eyebrow" data-home="newEyebrow">
+                  THE LATEST MODELS
+                </span>
+
+                <h2 data-home="newTitle">Explore New Cars</h2>
+
+                <p data-home="newDescription">
+                  Discover specifications and prices of the latest models.
+                </p>
+              </div>
+
+              <a href="/pages/cars/new-cars.html"
+                 class="section-link"
+                 data-home="viewAll">
+                View All <span>↗</span>
+              </a>
+            </div>
+
+            <!-- NEW CARS WILL BE LOADED FROM DATABASE -->
+            <div class="cars-grid" id="home-new-cars-grid"></div>
+
+          </div>
+        </section>
+
+
+        <!-- SECTION ADVERTISEMENT 2 -->
+        <div
+          class="home-section-ad"
+          id="home-ad-after-new-cars"
+          data-ad-slot="between-new-cars-used-cars"
+          hidden>
+
+          <a class="home-section-ad-link"
+             href="#"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="Advertisement">
+
+            <img
+              class="home-section-ad-image"
+              alt="Advertisement"
+              loading="lazy">
+
+          </a>
+
+        </div>
+
+
+        <!-- USED CARS PROMO -->
+        <section class="used-cars-promo" id="home-used-cars-section">
+          <div class="container">
+
+            <div class="used-promo-content">
+
+              <span class="section-eyebrow" data-home="usedEyebrow">
+                THE MARKETPLACE
+              </span>
+
+              <h2 data-home="usedTitle">
+                Find the Right Used Car for You
+              </h2>
+
+              <p data-home="usedDescription">
+                Explore listings from individual sellers and trusted dealerships.
+              </p>
+
+              <a href="/pages/marketplace/used-cars.html"
+                 class="btn btn-gold"
+                 data-home="browseMarketplace">
+                Explore Marketplace <span>↗</span>
+              </a>
+
+            </div>
+
+            <div class="used-promo-decoration">
+              <span>CARZAWY</span>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- SECTION ADVERTISEMENT 3 -->
+        <div
+          class="home-section-ad"
+          id="home-ad-after-used-cars"
+          data-ad-slot="between-used-cars-spare-parts"
+          hidden>
+
+          <a class="home-section-ad-link"
+             href="#"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="Advertisement">
+
+            <img
+              class="home-section-ad-image"
+              alt="Advertisement"
+              loading="lazy">
+
+          </a>
+
+        </div>
+
+
+        <!-- SPARE PARTS -->
+        <section class="home-section spare-parts-section" id="home-spare-parts-section">
+          <div class="container spare-parts-container">
+
+            <div class="spare-parts-content">
+
+              <span class="section-eyebrow" data-home="partsEyebrow">
+                WE HELP YOU FIND IT
+              </span>
+
+              <h2 data-home="partsTitle">
+                Looking for a Spare Part?
+              </h2>
+
+              <p data-home="partsDescription">
+                Tell us what you need and get a quote for the part and delivery.
+              </p>
+
+              <a href="/pages/spare-parts/request-part.html"
+                 class="btn btn-primary"
+                 data-home="requestPart">
+                Request a Spare Part <span>↗</span>
+              </a>
+
+            </div>
+
+            <div class="spare-parts-visual">
+              <div class="parts-icon">⚙</div>
+              <div class="parts-circle parts-circle-one"></div>
+              <div class="parts-circle parts-circle-two"></div>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- SECTION ADVERTISEMENT 4 -->
+        <div
+          class="home-section-ad"
+          id="home-ad-after-spare-parts"
+          data-ad-slot="between-spare-parts-services"
+          hidden>
+
+          <a class="home-section-ad-link"
+             href="#"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="Advertisement">
+
+            <img
+              class="home-section-ad-image"
+              alt="Advertisement"
+              loading="lazy">
+
+          </a>
+
+        </div>
+
+
+        <!-- SERVICES -->
+        <section class="home-section services-section" id="home-services-section">
+          <div class="container">
+
+            <div class="section-heading">
+              <div>
+                <span class="section-eyebrow" data-home="servicesEyebrow">
+                  KEEP YOUR CAR AT ITS BEST
+                </span>
+
+                <h2 data-home="servicesTitle">Automotive Services</h2>
+
+                <p data-home="servicesDescription">
+                  Everything you need to take care of your car.
+                </p>
+              </div>
+            </div>
+
+            <div class="services-grid">
+
+              <a href="/pages/services/service-centers.html"
+                 class="service-card">
+
+                <div class="service-icon">🔧</div>
+
+                <h3 data-home="maintenance">Maintenance</h3>
+
+                <p data-home="maintenanceDesc">
+                  Find automotive maintenance services.
+                </p>
+
+                <span class="service-card-arrow">↗</span>
+              </a>
+
+
+              <a href="/pages/services/service-centers.html"
+                 class="service-card">
+
+                <div class="service-icon">🛠</div>
+
+                <h3 data-home="repair">Repair Centers</h3>
+
+                <p data-home="repairDesc">
+                  Connect with professional repair centers.
+                </p>
+
+                <span class="service-card-arrow">↗</span>
+              </a>
+
+
+              <a href="/pages/services/service-centers.html"
+                 class="service-card">
+
+                <div class="service-icon">🚘</div>
+
+                <h3 data-home="inspection">Car Inspection</h3>
+
+                <p data-home="inspectionDesc">
+                  Get help inspecting your next car.
+                </p>
+
+                <span class="service-card-arrow">↗</span>
+              </a>
+
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- SECTION ADVERTISEMENT 5 -->
+        <div
+          class="home-section-ad"
+          id="home-ad-after-services"
+          data-ad-slot="after-services"
+          hidden>
+
+          <a class="home-section-ad-link"
+             href="#"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="Advertisement">
+
+            <img
+              class="home-section-ad-image"
+              alt="Advertisement"
+              loading="lazy">
+
+          </a>
+
+        </div>
+
+
+      </div>
+      <!-- END CENTRAL CONTENT -->
+
+
+      <!-- RIGHT SIDE ADVERTISEMENT -->
+      <aside
+        class="home-side-ad home-side-ad-right"
+        id="home-side-ad-right"
+        data-ad-slot="side-right"
+        hidden>
+
+        <a class="home-side-ad-link"
+           href="#"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Advertisement">
+
+          <img
+            class="home-side-ad-image"
+            alt="Advertisement"
+            loading="lazy">
+
+        </a>
+
+      </aside>
+
+    </div>
+    <!-- END MAIN CONTENT AND SIDE ADVERTISEMENTS -->
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <div class="container footer-main">
+
+      <div class="footer-brand">
+
+        <img
+          src="/assets/images/branding/carzawy-logo-darkmode.png"
+          class="footer-logo"
+          alt="Carzawy">
+
+        <p data-home="footerDescription">
+          Your trusted destination for everything automotive.
+        </p>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h3 data-home="quickLinks">Quick Links</h3>
+
+        <a href="/" data-home="homeLink">Home</a>
+
+        <a href="/pages/cars/new-cars.html" data-home="newCarsLink">
+          New Cars
+        </a>
+
+        <a href="/pages/marketplace/used-cars.html" data-home="usedCarsLink">
+          Used Cars
+        </a>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h3 data-home="ourServices">Our Services</h3>
+
+        <a href="/pages/spare-parts/request-part.html" data-home="sparePartsLink">
+          Spare Parts
+        </a>
+
+        <a href="/pages/services/service-centers.html" data-home="servicesLink">
+          Car Services
+        </a>
+
+        <a href="/pages/news/news.html" data-home="newsLink">
+          Automotive News
+        </a>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h3 data-home="account">Account</h3>
+
+        <a href="/pages/auth/login.html" data-home="signInLink">
+          Sign In
+        </a>
+
+        <a href="/pages/auth/register.html" data-home="createAccountLink">
+          Create Account
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+      <div class="container">
+
+        <p>
+          © <span id="current-year"></span> Carzawy.
+          <span data-home="rights">All rights reserved.</span>
+        </p>
+
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Supabase Library -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Carzawy Supabase Connection -->
+  <script src="/js/core/supabase.js"></script>
+
+  <!-- JavaScript -->
+  <script type="module" src="/js/pages/home.js"></script>
+  <script type="module" src="/js/modules/automotive/home-brands.js"></script>
+
+
+</body>
+</html>

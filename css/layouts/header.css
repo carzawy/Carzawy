@@ -1,0 +1,253 @@
+
+.main-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-color);
+    transition: background var(--transition-normal);
+}
+
+.header-container {
+    max-width: var(--container-width);
+    min-height: var(--header-height);
+    margin-inline: auto;
+    padding-inline: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.header-logo img {
+    width: 155px;
+    height: auto;
+    object-fit: contain;
+}
+
+.desktop-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+}
+
+.desktop-navigation a {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color var(--transition-fast);
+}
+
+.desktop-navigation a:hover {
+    color: var(--brand-gold);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-icon-btn {
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-weight: 700;
+    transition: var(--transition-fast);
+}
+
+.header-icon-btn:hover {
+    border-color: var(--brand-gold);
+    color: var(--brand-gold);
+}
+
+.header-auth {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.login-btn,
+.register-btn {
+    padding: 9px 15px;
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: var(--transition-fast);
+}
+
+.login-btn {
+    color: var(--brand-primary);
+    border: 1px solid var(--brand-primary);
+}
+
+.register-btn {
+    background: var(--brand-primary);
+    color: #FFFFFF;
+}
+
+.register-btn:hover {
+    background: var(--brand-primary-hover);
+}
+
+.mobile-menu-toggle,
+.mobile-navigation {
+    display: none;
+}
+
+@media (max-width: 1050px) {
+    .desktop-navigation {
+        gap: 13px;
+    }
+
+    .desktop-navigation a {
+        font-size: 12px;
+    }
+
+    .header-logo img {
+        width: 130px;
+    }
+
+    .login-btn,
+    .register-btn {
+        padding: 8px 10px;
+    }
+}
+
+@media (max-width: 850px) {
+    .header-container {
+        min-height: 68px;
+    }
+
+    .desktop-navigation,
+    .header-auth {
+        display: none;
+    }
+
+    .mobile-menu-toggle {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        background: var(--bg-primary);
+    }
+
+    .mobile-menu-toggle span {
+        width: 19px;
+        height: 2px;
+        background: var(--text-primary);
+        border-radius: 2px;
+        transition: var(--transition-fast);
+    }
+
+    .mobile-menu-toggle.active span:first-child {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .mobile-menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .mobile-menu-toggle.active span:last-child {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .mobile-navigation {
+        position: absolute;
+        top: 100%;
+        inset-inline: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        padding: 12px 20px 20px;
+        background: var(--bg-surface);
+        border-bottom: 1px solid var(--border-color);
+        box-shadow: var(--shadow-md);
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: var(--transition-fast);
+    }
+
+    .mobile-navigation.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .mobile-navigation > a {
+        padding: 13px 8px;
+        color: var(--text-primary);
+        font-weight: 600;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .mobile-navigation a:hover {
+        color: var(--brand-gold);
+    }
+
+    .mobile-auth {
+        display: flex;
+        gap: 10px;
+        padding-top: 16px;
+    }
+
+    .mobile-auth a {
+        flex: 1;
+        padding: 11px;
+        text-align: center;
+        border: 1px solid var(--brand-primary);
+        border-radius: var(--radius-md);
+        color: var(--brand-primary);
+        font-weight: 700;
+    }
+
+    .mobile-auth a:last-child {
+        background: var(--brand-primary);
+        color: #FFFFFF;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-logo img {
+        width: 120px;
+    }
+
+    .header-container {
+        padding-inline: 14px;
+        gap: 8px;
+    }
+
+    .header-actions {
+        gap: 7px;
+    }
+}
+
+/* ==========================================
+   CARZAWY - Login Button Dark Mode Fix
+========================================== */
+
+[data-theme="dark"] .header-auth .login-btn {
+    color: #F4F1EA !important;
+    border-color: #F4F1EA !important;
+}

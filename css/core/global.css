@@ -1,0 +1,136 @@
+
+html {
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition:
+        background-color var(--transition-normal),
+        color var(--transition-normal);
+}
+
+.container {
+    width: min(
+        calc(100% - 40px),
+        var(--container-width)
+    );
+    margin-inline: auto;
+}
+
+.section {
+    padding-block: 64px;
+}
+
+.section-title {
+    font-size: var(--font-size-3xl);
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.section-description {
+    color: var(--text-secondary);
+    font-size: var(--font-size-base);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+::selection {
+    background: var(--brand-gold);
+    color: #FFFFFF;
+}
+
+@media (max-width: 768px) {
+    .container {
+        width: min(calc(100% - 28px), var(--container-width));
+    }
+
+    .section {
+        padding-block: 40px;
+    }
+
+    .section-title {
+        font-size: var(--font-size-2xl);
+    }
+}
+
+
+/* =========================================
+   CARZAWY - CUSTOM WEBSITE SCROLLBAR
+========================================= */
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+    width: 15px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #EAE6DC;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        180deg,
+        #C29A2B,
+        #0A3B42
+    );
+    border-radius: 20px;
+    border: 2px solid #EAE6DC;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(
+        180deg,
+        #D5AE4D,
+        #164F55
+    );
+}
+
+::-webkit-scrollbar-corner {
+    background: #EAE6DC;
+}
+
+/* Firefox - Light Mode */
+html {
+    scrollbar-width: thin;
+    scrollbar-color: #C29A2B #EAE6DC;
+}
+
+/* Dark Mode */
+html[data-theme="dark"] {
+    scrollbar-color: #D5AE4D #192729;
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-track {
+    background: #192729;
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        180deg,
+        #D5AE4D,
+        #164F55
+    );
+    border-color: #192729;
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(
+        180deg,
+        #E5C46B,
+        #1C6268
+    );
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-corner {
+    background: #192729;
+}
