@@ -11,7 +11,7 @@ import { initializeTheme } from "../core/theme.js";
 const homeTranslations = {
   en: {
     heroEyebrow: "YOUR AUTOMOTIVE DESTINATION",
-    heroTitle: "Anas about Cars",
+    heroTitle: "Everything about Cars",
     heroSecondTitle: "All in One Place.",
     heroDescription: "Discover new cars, explore the used car market, find spare parts and connect with trusted automotive services.",
     exploreCars: "Explore Cars",
