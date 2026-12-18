@@ -118,6 +118,7 @@ function carIcon() {
     `;
 }
 
+
 function renderModels(models) {
     const lang = currentLanguage();
 
@@ -126,10 +127,14 @@ function renderModels(models) {
             translations[lang].noModelsTitle,
             translations[lang].noModelsText,
             false
-        );
-
-        return;
+        );        return;
     }
+
+    const brandLogo = document.querySelector(
+        "#brand-heading-logo img"
+    );
+
+    const brandLogoUrl = brandLogo?.src || "";
 
     brandGrid.innerHTML = models.map(model => {
         const modelName = lang === "ar"
@@ -140,8 +145,14 @@ function renderModels(models) {
             <a class="brand-model-card"
                href="/pages/cars/model.html?model_id=${encodeURIComponent(model.id)}">
 
-                <div class="brand-model-icon">
-                    ${carIcon()}
+                <div class="brand-model-icon brand-model-logo">
+                    ${
+                        brandLogoUrl
+                            ? `<img src="${escapeHtml(brandLogoUrl)}"
+                                   alt="${escapeHtml(modelName)}"
+                                   loading="lazy">`
+                            : `<span>${escapeHtml(model.name)}</span>`
+                    }
                 </div>
 
                 <div class="brand-model-info">
@@ -156,6 +167,7 @@ function renderModels(models) {
     document.getElementById("brand-models-count").textContent =
         translations[lang].modelsCount(models.length);
 }
+
 
 async function loadBrandPage() {
     if (!window.supabaseClient) {
