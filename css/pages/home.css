@@ -1494,33 +1494,24 @@ html[dir="rtl"] .home-hero .hero-actions {
 ========================================= */
 
 #home-brands-grid {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 14px;
+  display: grid !important;
+  grid-template-columns: repeat(8, 125px) !important;
+  column-gap: 15px !important;
+  row-gap: 15px !important;
+  justify-content: center !important;
+  justify-items: center !important;
 }
 
 #home-brands-grid .brand-card {
+  width: 125px;
   height: 125px;
   min-width: 0;
-  padding: 14px 10px 12px;
-
+  /* padding: 10px 10px 8px; */
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-
-  background: var(--bg-surface, #FFFFFF);
-  border: 1px solid rgba(10, 59, 66, 0.09);
-  border-radius: 12px;
-
-  text-align: center;
-  overflow: hidden;
-
-  transition:
-      transform 0.25s ease,
-      box-shadow 0.25s ease,
-      border-color 0.25s ease;
+  gap: 5px;
 }
 
 #home-brands-grid .brand-card:hover {
@@ -1530,27 +1521,25 @@ html[dir="rtl"] .home-hero .hero-actions {
 }
 
 #home-brands-grid .brand-logo-image {
-  width: 68px;
-  height: 58px;
-
+  width: 82px;
+  height: 72px;
   display: block;
-  flex: 0 0 58px;
-
+  flex: 0 0 72px;
   object-fit: contain;
   object-position: center;
-
   transform: none !important;
 }
 
 #home-brands-grid .brand-card span {
   display: block;
   width: 100%;
-
+  height: 22px;
+  flex-shrink: 0;
   font-size: 12px;
   font-weight: 700;
-  line-height: 1.4;
-
+  line-height: 22px;
   color: var(--text-primary);
+  text-align: center;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1579,5 +1568,115 @@ html[data-theme="dark"] #home-brands-grid .brand-card {
 @media (max-width: 1399px) {
   #home-brands-grid {
       grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+  #home-brands-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  #home-brands-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+  }
+
+  #home-brands-grid .brand-card {
+      padding: 10px 7px;
+      border-radius: 10px;
+  }
+
+  #home-brands-grid .brand-logo-image {
+      width: 68px;
+      height: 65px;
+  }
+
+  #home-brands-grid .brand-card span {
+      font-size: 11px;
+  }
+}
+
+@media (max-width: 380px) {
+  #home-brands-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* =========================================
+   CARZAWY - BRANDS SEE ALL
+========================================= */
+
+#home-brands-grid .brands-see-all {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 46px;
+  margin-top: 8px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(194, 154, 43, 0.45);
+  border-radius: 8px;
+
+  background: transparent;
+  color: var(--text-primary);
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+#home-brands-grid .brands-see-all:hover {
+  background: #0A3B42;
+  color: #ffffff;
+  border-color: #C29A2B;
+}
+
+/* Default: 8 columns = 16 brands */
+#home-brands-grid:not(.show-all) .brand-card:nth-of-type(n+17) {
+  display: none;
+}
+
+/* Large desktop: 9 columns = 18 brands */
+@media (min-width: 1400px) {
+  #home-brands-grid:not(.show-all) .brand-card:nth-of-type(n+19) {
+      display: none;
+  }
+}
+
+/* Desktop: 7 columns = 14 brands */
+@media (max-width: 1399px) and (min-width: 1001px) {
+  #home-brands-grid:not(.show-all) .brand-card:nth-of-type(n+15) {
+      display: none;
+  }
+}
+
+/* Tablet: 4 columns = 8 brands */
+@media (max-width: 1000px) and (min-width: 701px) {
+  #home-brands-grid:not(.show-all) .brand-card:nth-of-type(n+17) {
+    display: none;
+  }
+}
+
+/* Mobile: 3 columns = 6 brands */
+@media (max-width: 700px) and (min-width: 381px) {
+  #home-brands-grid:not(.show-all) .brand-card:nth-of-type(n+7) {
+      display: none;
+  }
+}
+
+/* Small mobile: 2 columns = 4 brands */
+@media (max-width: 380px) {
+  #home-brands-grid:not(.show-all) .brand-card:nth-of-type(n+5) {
+      display: none;
   }
 }

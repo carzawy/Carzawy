@@ -204,8 +204,11 @@ function initializeHomeSearch() {
 
     const params = new URLSearchParams();
 
-    if (brand) params.set("brand", brand);
+    // Send database make UUID instead of brand name
+    if (brand) params.set("brand_id", brand);
+
     if (condition) params.set("condition", condition);
+
     if (maxPrice) params.set("max_price", maxPrice);
 
     const query = params.toString();
