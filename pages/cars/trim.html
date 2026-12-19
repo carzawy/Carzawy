@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Carzawy - Detailed car specifications, equipment and prices.">
+    <meta name="theme-color" content="#0A3B42">
+
+    <title>Car Details | Carzawy</title>
+
+    <link rel="stylesheet" href="/css/core/variables.css">
+    <link rel="stylesheet" href="/css/core/reset.css">
+    <link rel="stylesheet" href="/css/core/typography.css">
+    <link rel="stylesheet" href="/css/core/themes.css">
+    <link rel="stylesheet" href="/css/core/global.css">
+    <link rel="stylesheet" href="/css/layouts/header.css">
+    <link rel="stylesheet" href="/css/pages/trim.css">
+</head>
+
+<body>
+
+    <header id="site-header"></header>
+
+    <main class="trim-page">
+
+        <div class="trim-container">
+
+            <nav class="trim-breadcrumb">
+                <a href="/" data-trim="home">Home</a>
+                <span>/</span>
+                <a id="trim-brand-link" href="#">Brand</a>
+                <span>/</span>
+                <a id="trim-model-link" href="#">Model</a>
+                <span>/</span>
+                <span id="trim-breadcrumb-name">Trim</span>
+            </nav>
+
+            <!-- ERROR -->
+            <section id="trim-error" class="trim-error" hidden>
+                <div class="trim-error-icon">!</div>
+                <h2 id="trim-error-title">Unable to load car details</h2>
+                <p id="trim-error-message">
+                    Something went wrong. Please try again.
+                </p>
+                <a href="/" class="trim-back-home" data-trim="backHome">
+                    Back to Home
+                </a>
+            </section>
+
+            <!-- MAIN CONTENT -->
+            <div id="trim-content" hidden>
+
+                <!-- TITLE -->
+                <section class="trim-heading">
+                    <div class="trim-brand-identity">
+                        <div id="trim-brand-logo" class="trim-brand-logo">
+                            <span>CAR</span>
+                        </div>
+
+                        <div>
+                            <span id="trim-brand-name" class="trim-brand-name"></span>
+                            <h1 id="trim-title">Car Trim</h1>
+                            <p id="trim-subtitle" class="trim-subtitle"></p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- GALLERY -->
+                <section class="trim-gallery-section">
+
+                    <div class="trim-gallery-main">
+                        <img
+                            id="trim-main-image"
+                            src=""
+                            alt=""
+                            hidden
+                        >
+
+                        <div id="trim-gallery-placeholder" class="trim-gallery-placeholder">
+                            <div class="trim-placeholder-icon">CARZAWY</div>
+                            <span data-trim="imagesUnavailable">Images will appear here when available</span>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="trim-gallery-prev"
+                            class="trim-gallery-arrow prev"
+                            aria-label="Previous image"
+                            hidden
+                        >‹</button>
+
+                        <button
+                            type="button"
+                            id="trim-gallery-next"
+                            class="trim-gallery-arrow next"
+                            aria-label="Next image"
+                            hidden
+                        >›</button>
+
+                        <div id="trim-gallery-counter" class="trim-gallery-counter" hidden>
+                            1 / 1
+                        </div>
+                    </div>
+
+                    <div class="trim-gallery-bottom">
+
+                        <div class="trim-gallery-tabs" role="tablist">
+                            <button
+                                type="button"
+                                class="trim-gallery-tab active"
+                                data-gallery-view="exterior"
+                                data-trim="exterior"
+                            >Exterior</button>
+
+                            <button
+                                type="button"
+                                class="trim-gallery-tab"
+                                data-gallery-view="interior"
+                                data-trim="interior"
+                            >Interior</button>
+                        </div>
+
+                        <div id="trim-gallery-thumbnails" class="trim-gallery-thumbnails"></div>
+
+                    </div>
+
+                </section>
+
+                <!-- PRICES -->
+                <section class="trim-prices-section">
+
+                    <div class="trim-section-heading">
+                        <span class="trim-section-eyebrow" data-trim="pricing">PRICING</span>
+                        <h2 data-trim="priceOverview">Price Overview</h2>
+                    </div>
+
+                    <div class="trim-prices-grid">
+
+                        <article class="trim-price-card official">
+                            <div class="trim-price-icon">01</div>
+                            <span data-trim="officialPrice">Official Price</span>
+                            <strong id="trim-official-price">--</strong>
+                            <small data-trim="officialPriceNote">Manufacturer / dealer price</small>
+                        </article>
+
+                        <article class="trim-price-card market">
+                            <div class="trim-price-icon">02</div>
+                            <span data-trim="marketAverage">Egyptian Market Average</span>
+                            <strong id="trim-market-price">--</strong>
+                            <small data-trim="marketPriceNote">Average market listing price</small>
+                        </article>
+
+                    </div>
+
+                    <p class="trim-price-disclaimer" data-trim="priceDisclaimer">
+                        Prices are based on available database records.
+                    </p>
+
+                </section>
+
+                <!-- SPECIFICATIONS -->
+                <section class="trim-specifications-section">
+
+                    <div class="trim-section-heading">
+                        <span class="trim-section-eyebrow" data-trim="technicalData">TECHNICAL DATA</span>
+                        <h2 data-trim="specifications">Specifications</h2>
+                        <p data-trim="specificationsDescription">
+                            Detailed technical information for this configuration.
+                        </p>
+                    </div>
+
+                    <div id="trim-specifications" class="trim-specifications-grid"></div>
+
+                </section>
+
+                <!-- EQUIPMENT -->
+                <section class="trim-equipment-section">
+
+                    <div class="trim-section-heading">
+                        <span class="trim-section-eyebrow" data-trim="features">FEATURES & EQUIPMENT</span>
+                        <h2 data-trim="equipment">Equipment & Features</h2>
+                        <p data-trim="equipmentDescription">
+                            Standard and available equipment for this trim.
+                        </p>
+                    </div>
+
+                    <div id="trim-equipment" class="trim-equipment-grid"></div>
+
+                </section>
+
+                <!-- LAST UPDATED -->
+                <div id="trim-updated" class="trim-updated"></div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/core/supabase.js"></script>
+    <script type="module" src="/js/modules/automotive/trim.js"></script>
+
+</body>
+</html>

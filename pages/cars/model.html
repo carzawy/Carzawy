@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#0A3B42">
+    
+        <title>Car Model | Carzawy</title>
+        <meta name="description" content="Explore car models, available years, trims and prices in Egypt.">
+    
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+        <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+        <!-- Core CSS -->
+        <link rel="stylesheet" href="/css/core/variables.css">
+        <link rel="stylesheet" href="/css/core/reset.css">
+        <link rel="stylesheet" href="/css/core/typography.css">
+        <link rel="stylesheet" href="/css/core/themes.css">
+        <link rel="stylesheet" href="/css/core/global.css">
+    
+        <!-- Layout CSS -->
+        <link rel="stylesheet" href="/css/layouts/header.css">
+    
+        <!-- Model Page CSS -->
+        <link rel="stylesheet" href="/css/pages/model.css">
+    
+        <link rel="icon" href="/assets/images/branding/favicon.png">
+    </head>
+    
+
+<body>
+
+    <div id="site-header"></div>
+
+    <main class="model-page">
+        <div class="model-container">
+
+            <!-- Breadcrumb -->
+            <nav class="model-breadcrumb">
+                <a href="/" data-model="home">Home</a>
+                <span>/</span>
+                <a id="model-brand-breadcrumb" href="#">Brand</a>
+                <span>/</span>
+                <span id="model-breadcrumb-name">Model</span>
+            </nav>
+
+            <!-- Model Heading -->
+            <section class="model-heading">
+
+                <div class="model-brand-info">
+                    <div class="model-brand-logo" id="model-brand-logo">
+                        <span>CAR</span>
+                    </div>
+
+                    <div>
+                        <span class="model-eyebrow" data-model="brand">BRAND</span>
+                        <h2 id="model-brand-name">--</h2>
+                    </div>
+                </div>
+
+                <div class="model-title">
+                    <span class="model-eyebrow" data-model="modelOverview">MODEL OVERVIEW</span>
+                    <h1 id="model-name">Loading...</h1>
+                    <p data-model="modelDescription">
+                        Explore available years, trims and prices.
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- Main Model Area -->
+            <section class="model-overview">
+
+                <!-- Years -->
+                <div class="model-years-panel">
+
+                    <div class="section-heading">
+                        <span class="model-eyebrow" data-model="availableYears">AVAILABLE YEARS</span>
+                        <h2 data-model="selectYear">Select Year</h2>
+                    </div>
+
+                    <div class="model-years-list" id="model-years-list">
+                        <div class="model-loading">
+                            <span class="loading-spinner"></span>
+                            <span data-model="loading">Loading...</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Model Image -->
+                <div class="model-image-panel">
+
+                    <div class="model-image-badge" data-model="carModel">
+                        CAR MODEL
+                    </div>
+
+                    <img id="model-main-image" alt="Car model" hidden>
+
+                    <div class="model-image-placeholder" id="model-image-placeholder">
+                        <span>CARZAWY</span>
+                        <p data-model="imageUnavailable">Image unavailable</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Trims and Prices -->
+            <section class="model-trims-section" id="model-trims-section">
+
+                <div class="trims-heading">
+                    <div>
+                        <span class="model-eyebrow" data-model="availableTrims">AVAILABLE TRIMS</span>
+
+                        <h2>
+                            <span data-model="modelConfigurations">Model Configurations</span>
+                            <span class="selected-year-label" id="selected-year-label"></span>
+                        </h2>
+                    </div>
+
+                    <div class="trims-count" id="trims-count">0</div>
+                </div>
+
+                <div class="trims-table-wrapper">
+                    <table class="trims-table">
+                        <thead>
+                            <tr>
+                                <th data-model="trimName">Trim Name</th>
+                                <th data-model="officialPrice">Official Price</th>
+                                <th data-model="marketAverage">Egyptian Market Average</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="model-trims-body">
+                            <tr>
+                                <td colspan="3" class="table-empty" data-model="selectYearFirst">
+                                    Select a year to view available trims.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="model-price-note" data-model="priceDisclaimer">
+                    Prices are displayed according to the latest available database records.
+                </p>
+
+            </section>
+
+            <!-- Error -->
+            <div class="model-error" id="model-error" hidden>
+                <h2 data-model="somethingWentWrong">Something went wrong</h2>
+                <p id="model-error-message"></p>
+                <a href="/" class="model-back-button" data-model="backHome">Back to Home</a>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/core/supabase.js"></script>
+
+    <script type="module" src="/js/modules/automotive/model.js"></script>
+
+</body>
+</html>
