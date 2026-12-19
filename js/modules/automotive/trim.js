@@ -93,7 +93,7 @@ const translations = {
         wheelbase: "Wheelbase",
         groundClearance: "Ground Clearance",
         boot: "Boot Capacity",
-        weight: "Curb Weight",
+        weight: "Car Weight",
         seats: "Seats",
         hp: "hp",
         nm: "Nm",
