@@ -1683,7 +1683,7 @@ html[data-theme="dark"] #home-brands-grid .brand-card {
 
 
 /* Mobile: 3 columns = 6 brands */
-@media (max-width: 700px) and (min-width: 381px) {
+@media (max-width: 700px) {
   #home-brands-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
       column-gap: 25px !important;
