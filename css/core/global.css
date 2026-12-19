@@ -69,7 +69,7 @@ textarea:focus-visible {
 
 /* Chrome, Edge, Safari */
 ::-webkit-scrollbar {
-    width: 15px;
+    width: 10px;
     height: 10px;
 }
 
