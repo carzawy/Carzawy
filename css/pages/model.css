@@ -621,3 +621,76 @@ html[dir="ltr"] .model-page {
         opacity: 0.75;
     }
 }
+
+/* Hide image placeholder when the main image is loaded */
+.model-image-panel:has(#model-main-image:not([hidden])) 
+.model-image-placeholder {
+    display: none !important;
+}
+
+/* =========================================
+   MODEL IMAGE - FIXED DIMENSIONS
+========================================= */
+
+.model-image-panel {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  min-height: 420px;
+  max-height: 420px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#model-main-image {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Placeholder uses the same fixed area */
+.model-image-placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hide placeholder when image is available */
+.model-image-panel:has(#model-main-image:not([hidden]))
+.model-image-placeholder {
+  display: none !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .model-image-panel {
+      height: 280px;
+      min-height: 280px;
+      max-height: 280px;
+  }
+}
+
+#model-main-image {
+  width: auto !important;
+  height: auto !important;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  border-radius: 18px !important;
+  overflow: hidden;
+  display: block;
+}

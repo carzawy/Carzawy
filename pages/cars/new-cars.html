@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A3B42">
+
+    <title>New Cars in Egypt | Carzawy</title>
+    <meta name="description" content="Explore the latest new cars in Egypt. Discover brands, models, specifications and prices with Carzawy.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/core/variables.css">
+    <link rel="stylesheet" href="/css/core/reset.css">
+    <link rel="stylesheet" href="/css/core/typography.css">
+    <link rel="stylesheet" href="/css/core/themes.css">
+    <link rel="stylesheet" href="/css/core/global.css">
+    <link rel="stylesheet" href="/css/layouts/header.css">
+    <link rel="stylesheet" href="/css/pages/new-cars.css">
+
+    <link rel="icon" href="/assets/images/branding/favicon.png">
+</head>
+
+<body>
+
+    <div id="site-header"></div>
+
+    <main class="new-cars-page">
+
+        <!-- =====================================
+             HERO SECTION
+        ====================================== -->
+
+        <section class="new-cars-hero">
+
+            <div class="new-cars-hero-background"></div>
+
+            <div class="new-cars-container">
+
+                <div class="new-cars-hero-content">
+
+                    <div class="new-cars-breadcrumb">
+                        <a href="/">Home</a>
+                        <span>/</span>
+                        <span>New Cars</span>
+                    </div>
+
+                    <div class="new-cars-hero-copy">
+
+                        <span class="new-cars-eyebrow">
+                            THE CARZAWY COLLECTION
+                        </span>
+
+                        <h1>
+                            Find Your
+                            <span>Next Drive.</span>
+                        </h1>
+
+                        <p>
+                            Explore the latest cars available in Egypt.
+                            Compare models, discover specifications
+                            and find the right car for you.
+                        </p>
+
+                    </div>
+
+                    <!-- SEARCH -->
+
+                    <div class="new-cars-search" id="new-cars-search">
+
+                        <div class="new-cars-search-icon">
+                            <span></span>
+                        </div>
+
+                        <input
+                            type="search"
+                            id="new-cars-search-input"
+                            placeholder="Search by brand or model..."
+                            autocomplete="off"
+                        >
+
+                        <button
+                            type="button"
+                            id="new-cars-search-button"
+                        >
+                            Explore Cars
+                        </button>
+
+                    </div>
+
+                    <div
+                        class="new-cars-search-suggestions"
+                        id="new-cars-search-suggestions"
+                        hidden
+                    ></div>
+
+                    <div class="new-cars-hero-meta">
+                        <span>Discover</span>
+                        <span class="meta-divider"></span>
+                        <span>Compare</span>
+                        <span class="meta-divider"></span>
+                        <span>Choose</span>
+                    </div>
+
+                </div>
+
+                <div class="new-cars-hero-visual">
+                    <div class="new-cars-hero-visual-inner">
+                        <span class="hero-visual-label">
+                            YOUR NEXT JOURNEY STARTS HERE
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             QUICK DISCOVERY
+        ====================================== -->
+
+        <section class="new-cars-discovery">
+
+            <div class="new-cars-container">
+
+                <div class="new-cars-discovery-heading">
+                    <div>
+                        <span class="new-cars-eyebrow">
+                            START EXPLORING
+                        </span>
+
+                        <h2>Discover by Category</h2>
+
+                        <p>
+                            Find the type of car that matches your lifestyle.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="new-cars-category-list" id="new-cars-category-list">
+
+                    <button
+                        class="new-cars-category active"
+                        type="button"
+                        data-body-type="all"
+                    >
+                        <span class="category-icon">✦</span>
+                        <span>All Cars</span>
+                    </button>
+
+                    <button
+                        class="new-cars-category"
+                        type="button"
+                        data-body-type="sedan"
+                    >
+                        <span class="category-icon">▱</span>
+                        <span>Sedan</span>
+                    </button>
+
+                    <button
+                        class="new-cars-category"
+                        type="button"
+                        data-body-type="suv"
+                    >
+                        <span class="category-icon">◇</span>
+                        <span>SUV</span>
+                    </button>
+
+                    <button
+                        class="new-cars-category"
+                        type="button"
+                        data-body-type="hatchback"
+                    >
+                        <span class="category-icon">▰</span>
+                        <span>Hatchback</span>
+                    </button>
+
+                    <button
+                        class="new-cars-category"
+                        type="button"
+                        data-body-type="coupe"
+                    >
+                        <span class="category-icon">⌁</span>
+                        <span>Coupe</span>
+                    </button>
+
+                    <button
+                        class="new-cars-category"
+                        type="button"
+                        data-body-type="pickup"
+                    >
+                        <span class="category-icon">▤</span>
+                        <span>Pickup</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             FEATURED BRANDS
+        ====================================== -->
+
+        <section class="new-cars-brands-section">
+
+            <div class="new-cars-container">
+
+                <div class="new-cars-section-heading">
+
+                    <div>
+                        <span class="new-cars-eyebrow">
+                            THE WORLD'S FINEST
+                        </span>
+
+                        <h2>Explore Brands</h2>
+
+                        <p>
+                            Discover automotive brands and explore
+                            their latest collections.
+                        </p>
+                    </div>
+
+                    <a href="#all-new-cars" class="new-cars-text-link">
+                        Browse All Cars
+                        <span>→</span>
+                    </a>
+
+                </div>
+
+                <div
+                    class="new-cars-brands-grid"
+                    id="new-cars-brands-grid"
+                >
+                    <div class="new-cars-loading">
+                        <span class="new-cars-loader"></span>
+                        <p>Loading brands...</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             MAIN CATALOGUE
+        ====================================== -->
+
+        <section class="new-cars-catalogue" id="all-new-cars">
+
+            <div class="new-cars-container">
+
+                <div class="new-cars-section-heading catalogue-heading">
+
+                    <div>
+                        <span class="new-cars-eyebrow">
+                            FIND YOUR PERFECT MATCH
+                        </span>
+
+                        <h2>Explore New Cars</h2>
+
+                        <p>
+                            Browse the available models and discover
+                            everything you need to know.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- CATALOGUE TOOLBAR -->
+
+                <div class="new-cars-toolbar">
+
+                    <div class="new-cars-results-info">
+                        <strong id="new-cars-results-count">0</strong>
+                        <span>Cars Available</span>
+                    </div>
+
+                    <div class="new-cars-toolbar-actions">
+
+                        <div class="new-cars-sort">
+                            <label for="new-cars-sort-select">
+                                Sort by
+                            </label>
+
+                            <select id="new-cars-sort-select">
+                                <option value="recommended">Recommended</option>
+                                <option value="name-asc">Name: A to Z</option>
+                                <option value="name-desc">Name: Z to A</option>
+                                <option value="price-asc">Price: Low to High</option>
+                                <option value="price-desc">Price: High to Low</option>
+                                <option value="year-desc">Newest Model Year</option>
+                            </select>
+                        </div>
+
+                        <div class="new-cars-view-switch">
+                            <button
+                                type="button"
+                                class="active"
+                                data-view="grid"
+                                aria-label="Grid view"
+                            >
+                                ▦
+                            </button>
+
+                            <button
+                                type="button"
+                                data-view="list"
+                                aria-label="List view"
+                            >
+                                ☰
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FILTERS + RESULTS -->
+
+                <div class="new-cars-layout">
+
+                    <aside class="new-cars-filters" id="new-cars-filters">
+
+                        <div class="new-cars-filters-header">
+                            <h3>Filters</h3>
+
+                            <button
+                                type="button"
+                                id="new-cars-reset-filters"
+                            >
+                                Reset All
+                            </button>
+                        </div>
+
+                        <div class="new-cars-filter-group">
+
+                            <h4>Brand</h4>
+
+                            <select id="new-cars-brand-filter">
+                                <option value="all">All Brands</option>
+                            </select>
+
+                        </div>
+
+                        <div class="new-cars-filter-group">
+
+                            <h4>Body Type</h4>
+
+                            <div id="new-cars-body-filters">
+                                <label>
+                                    <input type="checkbox" value="sedan">
+                                    <span>Sedan</span>
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" value="suv">
+                                    <span>SUV</span>
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" value="hatchback">
+                                    <span>Hatchback</span>
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" value="coupe">
+                                    <span>Coupe</span>
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" value="pickup">
+                                    <span>Pickup</span>
+                                </label>
+                            </div>
+
+                        </div>
+
+                        <div class="new-cars-filter-group">
+
+                            <h4>Model Year</h4>
+
+                            <select id="new-cars-year-filter">
+                                <option value="all">All Years</option>
+                            </select>
+
+                        </div>
+
+                        <div class="new-cars-filter-group">
+
+                            <h4>Price Range</h4>
+
+                            <div class="new-cars-price-inputs">
+
+                                <input
+                                    type="number"
+                                    id="new-cars-min-price"
+                                    placeholder="Min price"
+                                    min="0"
+                                >
+
+                                <span>—</span>
+
+                                <input
+                                    type="number"
+                                    id="new-cars-max-price"
+                                    placeholder="Max price"
+                                    min="0"
+                                >
+
+                            </div>
+
+                            <span class="new-cars-filter-hint">
+                                Prices in EGP
+                            </span>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="new-cars-apply-filters"
+                            id="new-cars-apply-filters"
+                        >
+                            Apply Filters
+                        </button>
+
+                    </aside>
+
+
+                    <!-- RESULTS -->
+
+                    <div class="new-cars-results">
+
+                        <div
+                            class="new-cars-active-filters"
+                            id="new-cars-active-filters"
+                        ></div>
+
+                        <div
+                            class="new-cars-grid"
+                            id="new-cars-grid"
+                        >
+                            <div class="new-cars-loading">
+                                <span class="new-cars-loader"></span>
+                                <p>Loading available cars...</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="new-cars-empty-state"
+                            id="new-cars-empty-state"
+                            hidden
+                        >
+                            <div class="empty-state-icon">⌕</div>
+
+                            <h3>No Cars Found</h3>
+
+                            <p>
+                                Try changing your search or filters
+                                to discover more cars.
+                            </p>
+
+                            <button
+                                type="button"
+                                id="new-cars-empty-reset"
+                            >
+                                Clear Filters
+                            </button>
+                        </div>
+
+                        <div
+                            class="new-cars-pagination"
+                            id="new-cars-pagination"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             CLOSING BANNER
+        ====================================== -->
+
+        <section class="new-cars-closing">
+
+            <div class="new-cars-container">
+
+                <div class="new-cars-closing-content">
+
+                    <span class="new-cars-eyebrow">
+                        THE CARZAWY EXPERIENCE
+                    </span>
+
+                    <h2>
+                        Every Great Journey
+                        <span>Begins with the Right Car.</span>
+                    </h2>
+
+                    <p>
+                        Explore, compare and discover your next car
+                        with Carzawy.
+                    </p>
+
+                    <a href="#all-new-cars">
+                        Explore the Catalogue
+                        <span>→</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="new-cars-footer">
+        <div class="new-cars-container">
+            <p>
+                © <span id="new-cars-footer-year"></span>
+                Carzawy. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+
+    <!-- MOBILE FILTER OVERLAY -->
+
+    <div
+        class="new-cars-mobile-overlay"
+        id="new-cars-mobile-overlay"
+    ></div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/core/supabase.js"></script>
+
+    <script type="module" src="/js/modules/automotive/new-cars.js"></script>
+
+</body>
+</html>
