@@ -1,120 +1,932 @@
+
 <!DOCTYPE html>
 <html lang="en" dir="ltr" data-theme="light">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#F4F1EA"><title>Sign In | Carzawy</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/core/variables.css"><link rel="stylesheet" href="/css/core/reset.css"><link rel="stylesheet" href="/css/core/typography.css"><link rel="stylesheet" href="/css/core/themes.css"><link rel="stylesheet" href="/css/core/global.css">
-<style>
-:root{--gold:#C29A2B;--gold-light:#D5AE4D}
-*{box-sizing:border-box}
-[data-theme="light"]{--auth-bg:#F4F1EA;--auth-card:#fff;--auth-text:#183437;--auth-muted:#718181;--auth-input:#F8F9F7;--auth-border:#E2E8E4;--auth-shadow:0 22px 70px rgba(10,59,66,.09)}
-[data-theme="dark"]{--auth-bg:#10191B;--auth-card:#192729;--auth-text:#F4F1EA;--auth-muted:#A9B6B5;--auth-input:#10191B;--auth-border:#34494A;--auth-shadow:0 22px 70px rgba(0,0,0,.25)}
-body{min-height:100vh;margin:0;padding:35px 20px;display:flex;align-items:center;justify-content:center;background:var(--auth-bg);color:var(--auth-text);font-family:Manrope,Cairo,sans-serif;transition:background .25s,color .25s}
-.auth-layout{width:100%;max-width:1060px;min-height:620px;display:grid;grid-template-columns:.88fr 1.12fr;background:var(--auth-card);border:1px solid var(--auth-border);border-radius:24px;overflow:hidden;box-shadow:var(--auth-shadow)}
-.brand-panel{position:relative;overflow:hidden;padding:48px 40px;display:flex;flex-direction:column;justify-content:space-between;background:#0A3B42;color:#F4F1EA}
-.brand-panel:before,.brand-panel:after{content:"";position:absolute;border:1px solid rgba(213,174,77,.2);border-radius:50%;pointer-events:none}
-.brand-panel:before{width:440px;height:440px;top:20%;left:-240px}
-.brand-panel:after{width:320px;height:320px;top:32%;left:-180px}
-.brand-logo{position:relative;z-index:1;display:inline-flex;align-items:center;width:fit-content}
-.brand-logo img{display:block;width:145px;height:auto;max-height:52px;object-fit:contain;object-position:left center}
-.brand-content{position:relative;z-index:1;max-width:350px}
-.brand-title{display:flex;flex-direction:column;gap:2px;margin:0 0 18px;font-size:clamp(28px,3vw,39px);line-height:1.3;font-weight:800}
-.brand-title span:first-child{color:#fff}.brand-title span:last-child{color:#D5AE4D}
-.brand-content p{margin:0;color:rgba(244,241,234,.72);font-size:14px;line-height:2}
-.brand-features{position:relative;z-index:1;display:grid;gap:17px;margin-top:40px}
-.brand-feature{display:flex;align-items:center;gap:12px;color:rgba(244,241,234,.9);font-size:12px}
-.feature-icon{width:34px;height:34px;display:grid;place-items:center;flex-shrink:0;border:1px solid rgba(213,174,77,.3);border-radius:10px;color:#D5AE4D;font-size:15px}
-.brand-footer{position:relative;z-index:1;color:rgba(244,241,234,.45);font-size:10px}
-.form-panel{padding:48px clamp(25px,5vw,62px);display:flex;flex-direction:column;justify-content:center}
-.form-top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:32px}
-.form-top-label{color:var(--auth-muted);font-size:11px;font-weight:700;letter-spacing:1px}
-.home-link{color:var(--auth-muted);font-size:12px;text-decoration:none;transition:color .2s}.home-link:hover{color:var(--gold)}
-.form-heading{margin-bottom:28px}.form-heading h1{margin:0 0 10px;color:var(--auth-text);font-size:28px;font-weight:800;letter-spacing:-.5px}
-.form-heading p{margin:0;color:var(--auth-muted);font-size:13px;line-height:1.8}
-.field{margin-bottom:18px}.field label{display:block;margin-bottom:8px;color:var(--auth-text);font-size:12px;font-weight:700}
-.input-wrap{position:relative}.input-wrap input{width:100%;height:51px;padding:0 14px;border:1px solid var(--auth-border);border-radius:10px;outline:none;background:var(--auth-input);color:var(--auth-text);font-family:inherit;font-size:13px;transition:border .2s,box-shadow .2s}
-.input-wrap input::placeholder{color:var(--auth-muted);opacity:.75}.input-wrap input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(194,154,43,.12)}
-.password-wrap input{padding-inline-end:68px}
-.password-toggle{position:absolute;top:50%;inset-inline-end:13px;transform:translateY(-50%);padding:5px;border:0;background:transparent;color:var(--auth-muted);font:700 11px inherit;cursor:pointer}
-.password-toggle:hover{color:var(--gold)}
-.submit-btn{width:100%;min-height:51px;margin-top:7px;border:0;border-radius:10px;background:#C29A2B;color:#10191B;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:.2s}
-.submit-btn:hover{background:#D5AE4D;transform:translateY(-1px);box-shadow:0 8px 20px rgba(194,154,43,.17)}
-.submit-btn:disabled{opacity:.6;cursor:wait;transform:none;box-shadow:none}
-.message{display:none;padding:12px 14px;margin-bottom:18px;border-radius:9px;font-size:12px;line-height:1.8}
-.message.success{display:block;background:rgba(40,150,100,.10);border:1px solid rgba(40,150,100,.35);color:#27845D}
-.message.error{display:block;background:rgba(210,70,70,.09);border:1px solid rgba(210,70,70,.3);color:#D85B5B}
-[data-theme="dark"] .message.success{color:#8DDBB3}[data-theme="dark"] .message.error{color:#FFAAAA}
-.form-bottom{margin-top:23px;text-align:center;color:var(--auth-muted);font-size:12px;line-height:2}
-.form-bottom a{color:var(--gold);font-weight:800;text-decoration:none}.form-bottom a:hover{text-decoration:underline}
-.extra-link{display:block;text-align:end;margin-top:-5px;margin-bottom:18px;color:var(--gold);font-size:11px;font-weight:800;text-decoration:none}
-.extra-link:hover{text-decoration:underline}
-[dir=rtl] body{font-family:Cairo,Manrope,sans-serif}
-[dir=rtl] .form-heading h1{letter-spacing:0}[dir=rtl] .form-top-label{letter-spacing:0}
-@media(max-width:850px){.auth-layout{max-width:570px;min-height:0;grid-template-columns:1fr}.brand-panel{min-height:205px;padding:25px 30px}.brand-content{margin-top:24px}.brand-title{font-size:25px;margin-bottom:8px}.brand-content p{font-size:12px}.brand-features,.brand-footer{display:none}.form-panel{padding:35px 30px}}
-@media(max-width:480px){body{padding:12px}.auth-layout{border-radius:17px}.brand-panel{min-height:165px;padding:22px}.brand-logo img{width:130px;max-height:46px}.brand-content{margin-top:15px}.brand-title{font-size:22px}.form-panel{padding:27px 20px}.form-heading h1{font-size:24px}}
-</style></head>
-<body><main class="auth-layout">
-<aside class="brand-panel">
-  <a class="brand-logo" href="/" aria-label="Carzawy Home"><img src="/assets/images/branding/carzawy-logo-darkmode.png" alt="Carzawy"></a>
-  <div class="brand-content">
-    <h2 class="brand-title"><span data-auth="brandTitleFirst">Everything automotive.</span><span data-auth="brandTitleSecond">All in one place.</span></h2>
-    <p data-auth="brandDescription">Discover cars, find spare parts, connect with sellers and enjoy a smarter automotive marketplace.</p>
-    <div class="brand-features">
-      <div class="brand-feature"><span class="feature-icon">⌕</span><span data-auth="feature1">Explore cars and spare parts</span></div>
-      <div class="brand-feature"><span class="feature-icon">↗</span><span data-auth="feature2">Buy and sell with confidence</span></div>
-      <div class="brand-feature"><span class="feature-icon">◈</span><span data-auth="feature3">Connect with the automotive community</span></div>
-    </div>
-  </div>
-  <div class="brand-footer">© 2026 CARZAWY. ALL RIGHTS RESERVED.</div>
-</aside>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F4F1EA">
+<title>Sign In | Carzawy</title>
 
-<section class="form-panel">
-<div class="form-top"><span class="form-top-label" data-auth="formLabel"></span><a class="home-link" href="/" data-auth="home">Back to homepage ↗</a></div>
-<div class="form-heading"><h1 data-auth="heading"></h1><p data-auth="subtitle"></p></div>
-<div id="formMessage" class="message" role="status" aria-live="polite"></div>
-<form id="authForm">
-<div class="field"><label for="email" data-auth="emailLabel">Email address</label><div class="input-wrap"><input id="email" type="email" autocomplete="email" placeholder="name@example.com" required></div></div>
-<div class="field"><label for="password" data-auth="passwordLabel">Password</label><div class="input-wrap password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button class="password-toggle" type="button" id="togglePassword" data-auth="show">Show</button></div></div>
-<a class="extra-link" href="/pages/auth/reset-password.html" data-auth="forgot">Forgot password?</a>
-<button class="submit-btn" id="submitButton" type="submit" data-auth="submit">Sign In</button>
-</form>
-<div class="form-bottom" data-auth="bottom"></div>
-</section></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/js/core/supabase.js"></script>
+<link rel="icon" type="image/png" href="/assets/images/branding/favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/css/core/variables.css">
+<link rel="stylesheet" href="/css/core/reset.css">
+<link rel="stylesheet" href="/css/core/typography.css">
+<link rel="stylesheet" href="/css/core/themes.css">
+<link rel="stylesheet" href="/css/core/global.css">
+
+<style>
+:root {
+    --gold: #C29A2B;
+    --gold-light: #D5AE4D;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[data-theme="light"] {
+    --auth-bg: #F4F1EA;
+    --auth-card: #fff;
+    --auth-text: #183437;
+    --auth-muted: #718181;
+    --auth-input: #F8F9F7;
+    --auth-border: #E2E8E4;
+    --auth-shadow: 0 22px 70px rgba(10,59,66,.09);
+}
+
+[data-theme="dark"] {
+    --auth-bg: #10191B;
+    --auth-card: #192729;
+    --auth-text: #F4F1EA;
+    --auth-muted: #A9B6B5;
+    --auth-input: #10191B;
+    --auth-border: #34494A;
+    --auth-shadow: 0 22px 70px rgba(0,0,0,.25);
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 35px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--auth-bg);
+    color: var(--auth-text);
+    font-family: Manrope, Cairo, sans-serif;
+    transition: background .25s, color .25s;
+}
+
+.auth-layout {
+    width: 100%;
+    max-width: 1060px;
+    min-height: 620px;
+    display: grid;
+    grid-template-columns: .88fr 1.12fr;
+    background: var(--auth-card);
+    border: 1px solid var(--auth-border);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--auth-shadow);
+}
+
+/* Brand Panel */
+
+.brand-panel {
+    position: relative;
+    overflow: hidden;
+    padding: 48px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #0A3B42;
+    color: #F4F1EA;
+}
+
+.brand-panel:before,
+.brand-panel:after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(213,174,77,.2);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.brand-panel:before {
+    width: 440px;
+    height: 440px;
+    top: 20%;
+    left: -240px;
+}
+
+.brand-panel:after {
+    width: 320px;
+    height: 320px;
+    top: 32%;
+    left: -180px;
+}
+
+.brand-logo {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+}
+
+.brand-logo img {
+    display: block;
+    width: 145px;
+    height: auto;
+    max-height: 52px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.brand-content {
+    position: relative;
+    z-index: 1;
+    max-width: 350px;
+}
+
+.brand-title {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0 0 18px;
+    font-size: clamp(28px, 3vw, 39px);
+    line-height: 1.3;
+    font-weight: 800;
+}
+
+.brand-title span:first-child {
+    color: #fff;
+}
+
+.brand-title span:last-child {
+    color: #D5AE4D;
+}
+
+.brand-content p {
+    margin: 0;
+    color: rgba(244,241,234,.72);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.brand-features {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 17px;
+    margin-top: 40px;
+}
+
+.brand-feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(244,241,234,.9);
+    font-size: 12px;
+}
+
+.feature-icon {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: 1px solid rgba(213,174,77,.3);
+    border-radius: 10px;
+    color: #D5AE4D;
+    font-size: 15px;
+}
+
+.brand-footer {
+    position: relative;
+    z-index: 1;
+    color: rgba(244,241,234,.45);
+    font-size: 10px;
+}
+
+/* Form Panel */
+
+.form-panel {
+    padding: 48px clamp(25px, 5vw, 62px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 32px;
+}
+
+.form-top-label {
+    color: var(--auth-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.home-link {
+    color: var(--auth-muted);
+    font-size: 12px;
+    text-decoration: none;
+    transition: color .2s;
+}
+
+.home-link:hover {
+    color: var(--gold);
+}
+
+.form-heading {
+    margin-bottom: 28px;
+}
+
+.form-heading h1 {
+    margin: 0 0 10px;
+    color: var(--auth-text);
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -.5px;
+}
+
+.form-heading p {
+    margin: 0;
+    color: var(--auth-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--auth-text);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.input-wrap input {
+    width: 100%;
+    height: 51px;
+    padding: 0 14px;
+    border: 1px solid var(--auth-border);
+    border-radius: 10px;
+    outline: none;
+    background: var(--auth-input);
+    color: var(--auth-text);
+    font-family: inherit;
+    font-size: 13px;
+    transition: border .2s, box-shadow .2s;
+}
+
+.input-wrap input::placeholder {
+    color: var(--auth-muted);
+    opacity: .75;
+}
+
+.input-wrap input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(194,154,43,.12);
+}
+
+/* Password Eye Icon */
+
+.password-wrap input {
+    padding-inline-end: 52px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    inset-inline-end: 12px;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--auth-muted);
+    cursor: pointer;
+    transition: color .2s, background .2s;
+}
+
+.password-toggle svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.password-toggle:hover {
+    color: var(--gold);
+    background: rgba(194,154,43,.08);
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+/* Links & Buttons */
+
+.submit-btn {
+    width: 100%;
+    min-height: 51px;
+    margin-top: 7px;
+    border: 0;
+    border-radius: 10px;
+    background: #C29A2B;
+    color: #10191B;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.submit-btn:hover {
+    background: #D5AE4D;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(194,154,43,.17);
+}
+
+.submit-btn:disabled {
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+    box-shadow: none;
+}
+
+.message {
+    display: none;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.message.success {
+    display: block;
+    background: rgba(40,150,100,.10);
+    border: 1px solid rgba(40,150,100,.35);
+    color: #27845D;
+}
+
+.message.error {
+    display: block;
+    background: rgba(210,70,70,.09);
+    border: 1px solid rgba(210,70,70,.3);
+    color: #D85B5B;
+}
+
+[data-theme="dark"] .message.success {
+    color: #8DDBB3;
+}
+
+[data-theme="dark"] .message.error {
+    color: #FFAAAA;
+}
+
+.form-bottom {
+    margin-top: 23px;
+    text-align: center;
+    color: var(--auth-muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+.form-bottom a {
+    color: var(--gold);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.form-bottom a:hover {
+    text-decoration: underline;
+}
+
+.extra-link {
+    display: block;
+    text-align: end;
+    margin-top: -5px;
+    margin-bottom: 18px;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.extra-link:hover {
+    text-decoration: underline;
+}
+
+[dir="rtl"] body {
+    font-family: Cairo, Manrope, sans-serif;
+}
+
+[dir="rtl"] .form-heading h1 {
+    letter-spacing: 0;
+}
+
+[dir="rtl"] .form-top-label {
+    letter-spacing: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+    .auth-layout {
+        max-width: 570px;
+        min-height: 0;
+        grid-template-columns: 1fr;
+    }
+
+    .brand-panel {
+        min-height: 205px;
+        padding: 25px 30px;
+    }
+
+    .brand-content {
+        margin-top: 24px;
+    }
+
+    .brand-title {
+        font-size: 25px;
+        margin-bottom: 8px;
+    }
+
+    .brand-content p {
+        font-size: 12px;
+    }
+
+    .brand-features,
+    .brand-footer {
+        display: none;
+    }
+
+    .form-panel {
+        padding: 35px 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 12px;
+    }
+
+    .auth-layout {
+        border-radius: 17px;
+    }
+
+    .brand-panel {
+        min-height: 165px;
+        padding: 22px;
+    }
+
+    .brand-logo img {
+        width: 130px;
+        max-height: 46px;
+    }
+
+    .brand-content {
+        margin-top: 15px;
+    }
+
+    .brand-title {
+        font-size: 22px;
+    }
+
+    .form-panel {
+        padding: 27px 20px;
+    }
+
+    .form-heading h1 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+<main class="auth-layout">
+
+    <aside class="brand-panel">
+
+        <a class="brand-logo" href="/" aria-label="Carzawy Home">
+            <img src="/assets/images/branding/carzawy-logo-darkmode.png" alt="Carzawy">
+        </a>
+
+        <div class="brand-content">
+
+            <h2 class="brand-title">
+                <span data-auth="brandTitleFirst">Everything about Cars</span>
+                <span data-auth="brandTitleSecond">All in one place.</span>
+              </h2>
+
+            <p data-auth="brandDescription">
+                Discover cars, find spare parts, connect with sellers and enjoy a smarter automotive marketplace.
+            </p>
+
+            <div class="brand-features">
+                <div class="brand-feature">
+                    <span class="feature-icon">⌕</span>
+                    <span data-auth="feature1">Explore cars and spare parts</span>
+                </div>
+
+                <div class="brand-feature">
+                    <span class="feature-icon">↗</span>
+                    <span data-auth="feature2">Buy and sell with confidence</span>
+                </div>
+
+                <div class="brand-feature">
+                    <span class="feature-icon">◈</span>
+                    <span data-auth="feature3">Connect with the automotive community</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="brand-footer">
+            © 2026 CARZAWY. ALL RIGHTS RESERVED.
+        </div>
+
+    </aside>
+
+    <section class="form-panel">
+
+        <div class="form-top">
+            <span class="form-top-label" data-auth="formLabel"></span>
+            <a class="home-link" href="/" data-auth="home">Back to homepage ↗</a>
+        </div>
+
+        <div class="form-heading">
+            <h1 data-auth="heading"></h1>
+            <p data-auth="subtitle"></p>
+        </div>
+
+        <div id="formMessage" class="message" role="status" aria-live="polite"></div>
+
+        <form id="authForm">
+
+            <div class="field">
+                <label for="email" data-auth="emailLabel">Email address</label>
+
+                <div class="input-wrap">
+                    <input
+                        id="email"
+                        type="email"
+                        autocomplete="email"
+                        placeholder="name@example.com"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="password" data-auth="passwordLabel">Password</label>
+
+                <div class="input-wrap password-wrap">
+
+                    <input
+                        id="password"
+                        type="password"
+                        autocomplete="current-password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button
+                        class="password-toggle"
+                        type="button"
+                        id="togglePassword"
+                        aria-label="Show password"
+                        title="Show password"
+                    ></button>
+
+                </div>
+            </div>
+
+            <a class="extra-link" href="/pages/auth/reset-password.html" data-auth="forgot">
+                Forgot password?
+            </a>
+
+            <button class="submit-btn" id="submitButton" type="submit" data-auth="submit">
+                Sign In
+            </button>
+
+        </form>
+
+        <div class="form-bottom" data-auth="bottom"></div>
+
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/js/core/supabase.js"></script>
+
 <script type="module">
 import { initializeTheme } from "/js/core/theme.js";
 import { initializeLanguage, getLanguage } from "/js/core/language.js";
-initializeTheme(); initializeLanguage();
-const translations = {
-en:{brandTitleFirst:"Everything automotive.",brandTitleSecond:"All in one place.",brandDescription:"Discover cars, find spare parts, connect with sellers and enjoy a smarter automotive marketplace.",feature1:"Explore cars and spare parts",feature2:"Buy and sell with confidence",feature3:"Connect with the automotive community",formLabel:"WELCOME BACK",home:"Back to homepage ↗",heading:"Sign in to Carzawy",subtitle:"Access your account and continue your automotive journey.",emailLabel:"Email address",passwordLabel:"Password",emailPlaceholder:"name@example.com",passwordPlaceholder:"Enter your password",show:"Show",hide:"Hide",submit:"Sign In",loading:"Signing in...",bottom:'New to Carzawy? <a href="/pages/auth/register.html">Create an account</a>',forgot:"Forgot password?",invalidCredentials:"The email or password is incorrect. Please try again.",rateLimit:"Too many attempts. Please wait a moment and try again.",passwordError:"Please check your password and try again.",linkExpired:"This link is invalid or has expired.",genericError:"We couldn't sign you in. Please try again."},
-ar:{brandTitleFirst:"كل ما يخص السيارات",brandTitleSecond:"في مكان واحد.",brandDescription:"اكتشف السيارات وقطع الغيار، وتواصل مع البائعين واستمتع بتجربة سوق سيارات أكثر سهولة.",feature1:"اكتشف السيارات وقطع الغيار",feature2:"اشترِ وبِع بثقة",feature3:"تواصل مع مجتمع السيارات",formLabel:"مرحبًا بعودتك",home:"العودة للرئيسية ↗",heading:"تسجيل الدخول إلى كارزاوي",subtitle:"ادخل إلى حسابك واستكمل رحلتك في عالم السيارات.",emailLabel:"البريد الإلكتروني",passwordLabel:"كلمة المرور",emailPlaceholder:"name@example.com",passwordPlaceholder:"اكتب كلمة المرور",show:"إظهار",hide:"إخفاء",submit:"تسجيل الدخول",loading:"جارٍ تسجيل الدخول...",bottom:'ليس لديك حساب؟ <a href="/pages/auth/register.html">أنشئ حسابًا جديدًا</a>',forgot:"نسيت كلمة المرور؟",invalidCredentials:"البريد الإلكتروني أو كلمة المرور غير صحيحة. حاول مرة أخرى.",rateLimit:"عدد المحاولات كبير. انتظر قليلًا ثم حاول مرة أخرى.",passwordError:"راجع كلمة المرور وحاول مرة أخرى.",linkExpired:"الرابط غير صالح أو انتهت صلاحيته.",genericError:"تعذر تسجيل الدخول. حاول مرة أخرى."}
-};
-let currentLanguage = getLanguage() || localStorage.getItem("carzawy-language") || "en";
-const t = key => translations[currentLanguage]?.[key] || translations.en[key] || key;
-function applyAuthLanguage(){
- currentLanguage=localStorage.getItem("carzawy-language")||currentLanguage||"en";
- if(!translations[currentLanguage]) currentLanguage="en";
- document.documentElement.lang=currentLanguage; document.documentElement.dir=currentLanguage==="ar"?"rtl":"ltr";
- document.querySelectorAll("[data-auth]").forEach(el=>{const key=el.dataset.auth;if(translations[currentLanguage][key]){if(key==="bottom")el.innerHTML=translations[currentLanguage][key];else el.textContent=translations[currentLanguage][key];}});
- login_applyLanguage();
-}
-window.addEventListener("languageChanged",applyAuthLanguage);
-window.addEventListener("storage",e=>{if(e.key==="carzawy-language")applyAuthLanguage();if(e.key==="carzawy-theme")document.documentElement.dataset.theme=localStorage.getItem("carzawy-theme")||"light";});
-function showMessage(text,type){const box=document.getElementById("formMessage");box.textContent=text;box.className="message "+type;}
-function friendlyError(error){const s=(error?.message||"").toLowerCase();if(s.includes("invalid login")||s.includes("invalid credentials"))return t("invalidCredentials");if(s.includes("rate limit"))return t("rateLimit");if(s.includes("password"))return t("passwordError");if(s.includes("expired")||s.includes("invalid"))return t("linkExpired");return t("genericError");}
 
-function login_applyLanguage(){document.getElementById("email").placeholder=t("emailPlaceholder");document.getElementById("password").placeholder=t("passwordPlaceholder");document.getElementById("togglePassword").textContent=document.getElementById("password").type==="password"?t("show"):t("hide");}
-const form=document.getElementById("authForm"),button=document.getElementById("submitButton");
-document.getElementById("togglePassword").addEventListener("click",()=>{const p=document.getElementById("password");p.type=p.type==="password"?"text":"password";document.getElementById("togglePassword").textContent=p.type==="password"?t("show"):t("hide");});
-form.addEventListener("submit",async e=>{e.preventDefault();document.getElementById("formMessage").className="message";if(!window.supabaseClient){showMessage(t("genericError"),"error");return;}button.disabled=true;button.textContent=t("loading");
-try{const {data,error}=await window.supabaseClient.auth.signInWithPassword({email:document.getElementById("email").value.trim(),password:document.getElementById("password").value});if(error)throw error;
-const {data:profile}=await window.supabaseClient.from("profiles").select("is_active,deleted_at").eq("id",data.user.id).maybeSingle();
-if(!profile || profile.is_active===false || profile.deleted_at){await window.supabaseClient.auth.signOut();throw new Error("account disabled");}
-window.location.replace("/");
-}catch(error){console.error("Login error:",error);const msg=(error?.message||"").toLowerCase().includes("account disabled")?(currentLanguage==="ar"?"هذا الحساب غير نشط. يرجى التواصل مع الدعم.":"This account is inactive. Please contact support."):friendlyError(error);showMessage(msg,"error");}
-finally{button.disabled=false;button.textContent=t("submit");}});
+initializeTheme();
+initializeLanguage();
+
+const translations = {
+
+    en: {
+        brandTitleFirst: "Everything about Cars",
+        brandTitleSecond: "All in One Place.",
+        brandDescription: "Discover cars, find spare parts, connect with sellers and enjoy a smarter automotive marketplace.",
+        feature1: "Explore cars and spare parts",
+        feature2: "Buy and sell with confidence",
+        feature3: "Connect with the automotive community",
+        formLabel: "WELCOME BACK",
+        home: "Back to homepage ↗",
+        heading: "Sign in to Carzawy",
+        subtitle: "Access your account and continue your automotive journey.",
+        emailLabel: "Email address",
+        passwordLabel: "Password",
+        emailPlaceholder: "name@example.com",
+        passwordPlaceholder: "Enter your password",
+        show: "Show password",
+        hide: "Hide password",
+        submit: "Sign In",
+        loading: "Signing in...",
+        bottom: 'New to Carzawy? <a href="/pages/auth/register.html">Create an account</a>',
+        forgot: "Forgot password?",
+        invalidCredentials: "The email or password is incorrect. Please try again.",
+        rateLimit: "Too many attempts. Please wait a moment and try again.",
+        passwordError: "Please check your password and try again.",
+        linkExpired: "This link is invalid or has expired.",
+        genericError: "We couldn't sign you in. Please try again."
+    },
+
+    ar: {
+        brandTitleFirst: "كل ما يتعلق بالسيارات",
+        brandTitleSecond: "في مكان واحد.",
+        brandDescription: "اكتشف السيارات وقطع الغيار، وتواصل مع البائعين واستمتع بتجربة سوق سيارات أكثر سهولة.",
+        feature1: "اكتشف السيارات وقطع الغيار",
+        feature2: "اشترِ وبِع بثقة",
+        feature3: "تواصل مع مجتمع السيارات",
+        formLabel: "مرحبًا بعودتك",
+        home: "العودة للرئيسية ↗",
+        heading: "تسجيل الدخول إلى كارزاوي",
+        subtitle: "ادخل إلى حسابك واستكمل رحلتك في عالم السيارات.",
+        emailLabel: "البريد الإلكتروني",
+        passwordLabel: "كلمة المرور",
+        emailPlaceholder: "name@example.com",
+        passwordPlaceholder: "اكتب كلمة المرور",
+        show: "إظهار كلمة المرور",
+        hide: "إخفاء كلمة المرور",
+        submit: "تسجيل الدخول",
+        loading: "جارٍ تسجيل الدخول...",
+        bottom: 'ليس لديك حساب؟ <a href="/pages/auth/register.html">أنشئ حسابًا جديدًا</a>',
+        forgot: "نسيت كلمة المرور؟",
+        invalidCredentials: "البريد الإلكتروني أو كلمة المرور غير صحيحة. حاول مرة أخرى.",
+        rateLimit: "عدد المحاولات كبير. انتظر قليلًا ثم حاول مرة أخرى.",
+        passwordError: "راجع كلمة المرور وحاول مرة أخرى.",
+        linkExpired: "الرابط غير صالح أو انتهت صلاحيته.",
+        genericError: "تعذر تسجيل الدخول. حاول مرة أخرى."
+    }
+
+};
+
+let currentLanguage = getLanguage() || localStorage.getItem("carzawy-language") || "en";
+
+const t = key =>
+    translations[currentLanguage]?.[key] ||
+    translations.en[key] ||
+    key;
+
+/* Password Eye Icons */
+
+function updatePasswordToggle(btn, input) {
+
+    const isHidden = input.type === "password";
+
+    const eyeOpen = `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+    `;
+
+    const eyeClosed = `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 3l18 18"></path>
+            <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"></path>
+            <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15.8 15.8 0 0 1-3.1 3.8"></path>
+            <path d="M6.2 6.2C3.5 8.1 2 12 2 12s3.6 7 10 7c1.5 0 2.8-.4 4-1"></path>
+        </svg>
+    `;
+
+    // Hidden password = closed eye
+    // Visible password = open eye
+    btn.innerHTML = isHidden ? eyeClosed : eyeOpen;
+
+    const label = isHidden ? t("show") : t("hide");
+
+    btn.setAttribute("aria-label", label);
+    btn.setAttribute("title", label);
+}
+
+/* Language */
+
+function applyAuthLanguage() {
+
+    currentLanguage = localStorage.getItem("carzawy-language") || currentLanguage || "en";
+
+    if (!translations[currentLanguage]) {
+        currentLanguage = "en";
+    }
+
+    document.documentElement.lang = currentLanguage;
+    document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-auth]").forEach(el => {
+
+        const key = el.dataset.auth;
+
+        if (translations[currentLanguage][key]) {
+
+            if (key === "bottom") {
+                el.innerHTML = translations[currentLanguage][key];
+            } else {
+                el.textContent = translations[currentLanguage][key];
+            }
+
+        }
+
+    });
+
+    login_applyLanguage();
+}
+
+window.addEventListener("languageChanged", applyAuthLanguage);
+
+window.addEventListener("storage", e => {
+
+    if (e.key === "carzawy-language") {
+        applyAuthLanguage();
+    }
+
+    if (e.key === "carzawy-theme") {
+        document.documentElement.dataset.theme =
+            localStorage.getItem("carzawy-theme") || "light";
+    }
+
+});
+
+/* Messages & Errors */
+
+function showMessage(text, type) {
+
+    const box = document.getElementById("formMessage");
+
+    box.textContent = text;
+    box.className = "message " + type;
+
+}
+
+function friendlyError(error) {
+
+    const s = (error?.message || "").toLowerCase();
+
+    if (s.includes("invalid login") || s.includes("invalid credentials")) {
+        return t("invalidCredentials");
+    }
+
+    if (s.includes("rate limit")) {
+        return t("rateLimit");
+    }
+
+    if (s.includes("password")) {
+        return t("passwordError");
+    }
+
+    if (s.includes("expired") || s.includes("invalid")) {
+        return t("linkExpired");
+    }
+
+    return t("genericError");
+
+}
+
+/* Form Elements */
+
+function login_applyLanguage() {
+
+    document.getElementById("email").placeholder = t("emailPlaceholder");
+
+    document.getElementById("password").placeholder = t("passwordPlaceholder");
+
+    updatePasswordToggle(
+        document.getElementById("togglePassword"),
+        document.getElementById("password")
+    );
+
+}
+
+const form = document.getElementById("authForm");
+const button = document.getElementById("submitButton");
+
+/* Toggle Password Visibility */
+
+document.getElementById("togglePassword").addEventListener("click", () => {
+
+    const password = document.getElementById("password");
+
+    password.type = password.type === "password" ? "text" : "password";
+
+    updatePasswordToggle(
+        document.getElementById("togglePassword"),
+        password
+    );
+
+});
+
+/* Login */
+
+form.addEventListener("submit", async e => {
+
+    e.preventDefault();
+
+    document.getElementById("formMessage").className = "message";
+
+    if (!window.supabaseClient) {
+        showMessage(t("genericError"), "error");
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = t("loading");
+
+    try {
+
+        const { data, error } = await window.supabaseClient.auth.signInWithPassword({
+
+            email: document.getElementById("email").value.trim(),
+
+            password: document.getElementById("password").value
+
+        });
+
+        if (error) {
+            throw error;
+        }
+
+        const { data: profile } = await window.supabaseClient
+            .from("profiles")
+            .select("is_active,deleted_at")
+            .eq("id", data.user.id)
+            .maybeSingle();
+
+        if (!profile || profile.is_active === false || profile.deleted_at) {
+
+            await window.supabaseClient.auth.signOut();
+
+            throw new Error("account disabled");
+
+        }
+
+        window.location.replace("/");
+
+    } catch (error) {
+
+        console.error("Login error:", error);
+
+        const msg = (error?.message || "").toLowerCase().includes("account disabled")
+
+            ? (currentLanguage === "ar"
+                ? "هذا الحساب غير نشط. يرجى التواصل مع الدعم."
+                : "This account is inactive. Please contact support.")
+
+            : friendlyError(error);
+
+        showMessage(msg, "error");
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = t("submit");
+
+    }
+
+});
+
+/* Initialize */
 
 applyAuthLanguage();
-</script></body></html>
+
+</script>
+
+</body>
+</html>
