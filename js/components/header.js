@@ -77,6 +77,7 @@ export function renderHeader() {
                         id="mobile-menu-toggle"
                         type="button"
                         aria-label="Open menu"
+                        aria-expanded="false"
                     >
                         <span></span>
                         <span></span>
@@ -135,10 +136,49 @@ export function renderHeader() {
                 document.getElementById("mobile-navigation")
                     .classList.remove("active");
 
-                document.getElementById("mobile-menu-toggle")
-                    .classList.remove("active");
+                const button = document.getElementById("mobile-menu-toggle");
+
+                button.classList.remove("active");
+                button.setAttribute("aria-expanded", "false");
             });
         });
+
+    // Smart Fixed Header Scroll Behavior
+    const header = container.querySelector(".main-header");
+
+    // Reserve the header's original space in the page
+    const updateHeaderHeight = () => {
+        container.style.height = `${header.offsetHeight}px`;
+    };
+
+    updateHeaderHeight();
+
+    window.addEventListener("resize", updateHeaderHeight);
+
+    let lastScrollY = window.scrollY;
+
+    window.addEventListener("scroll", () => {
+        const currentScrollY = window.scrollY;
+
+        const menu = document.getElementById("mobile-navigation");
+        const isMenuOpen = menu?.classList.contains("active");
+
+        // Always show header at the top or while mobile menu is open
+        if (currentScrollY <= 5 || isMenuOpen) {
+            header.classList.remove("header-hidden");
+        }
+        // Hide immediately when scrolling down
+        else if (currentScrollY > lastScrollY) {
+            header.classList.add("header-hidden");
+        }
+        // Show immediately when scrolling up, even slightly
+        else if (currentScrollY < lastScrollY) {
+            header.classList.remove("header-hidden");
+        }
+
+        lastScrollY = currentScrollY;
+
+    }, { passive: true });
 }
 
 function updateHeaderControls() {
