@@ -1717,3 +1717,87 @@ html[data-theme="dark"] #home-brands-grid .brand-card {
 [data-theme="dark"] #home-brands-grid .brand-card span {
   color: #0A3B42 !important;
 }
+
+/* =========================================
+   CARZAWY - MOBILE BRANDS GRID
+   Refined spacing and responsive cards
+========================================= */
+
+@media (max-width: 700px) {
+
+  #home-brands-grid {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+
+      width: calc(100% - 32px) !important;
+      max-width: 480px !important;
+
+      margin: 0 auto !important;
+      padding: 0 !important;
+
+      column-gap: 12px !important;
+      row-gap: 14px !important;
+
+      justify-content: center !important;
+      justify-items: stretch !important;
+      box-sizing: border-box !important;
+  }
+
+  /* Card dimensions */
+  #home-brands-grid .brand-card {
+      width: 100% !important;
+      min-width: 0 !important;
+      height: 108px !important;
+      min-height: 108px !important;
+
+      padding: 10px 5px !important;
+      margin: 0 !important;
+
+      box-sizing: border-box !important;
+      border-radius: 12px !important;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      gap: 6px !important;
+      overflow: hidden;
+  }
+
+  /* Brand logos */
+  #home-brands-grid .brand-logo-image {
+      width: 62px !important;
+      height: 58px !important;
+      max-width: 85% !important;
+
+      object-fit: contain !important;
+  }
+
+  /* Brand names */
+  #home-brands-grid .brand-card span {
+      font-size: 11px !important;
+      line-height: 1.3 !important;
+      text-align: center;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+  }
+
+  /* Show exactly 6 brands before expansion */
+  #home-brands-grid:not(.show-all) .brand-card:nth-of-type(n+7) {
+      display: none !important;
+  }
+
+  /* Show all brands after See All */
+  #home-brands-grid.show-all .brand-card {
+      display: flex !important;
+  }
+
+  /* See All button */
+  #home-brands-grid .brands-see-all {
+      grid-column: 1 / -1 !important;
+      width: 100% !important;
+      margin-top: 4px !important;
+      box-sizing: border-box !important;
+  }
+}
