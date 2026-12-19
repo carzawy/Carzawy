@@ -110,6 +110,7 @@ function renderHomeBrandsGrid(brands) {
     if (!brandsGrid) return;
 
     const isArabic = isHomeArabic();
+    const isMobile = window.matchMedia("(max-width: 700px)").matches;
 
     if (!brands.length) {
         brandsGrid.textContent = isArabic
@@ -140,10 +141,14 @@ function renderHomeBrandsGrid(brands) {
         )
     );
 
+    // Mobile: 6 featured brands
+    // Desktop: 8 featured brands
+    const featuredLimit = isMobile ? 6 : 8;
+
     // Choose which list to display
     const displayBrands = homeBrandsExpanded
         ? alphabeticalBrands
-        : featuredBrands;
+        : featuredBrands.slice(0, featuredLimit);
 
     brandsGrid.className = homeBrandsExpanded
         ? "brands-grid show-all"
@@ -185,7 +190,7 @@ function renderHomeBrandsGrid(brands) {
     });
 
     // See All / See Less Button
-    if (brands.length > featuredBrands.length) {
+    if (brands.length > featuredLimit) {
         const seeAllButton = document.createElement("button");
 
         seeAllButton.className = "brands-see-all";
@@ -580,4 +585,21 @@ loadHomeNewCars();
 window.addEventListener("languageChanged", () => {
     loadHomeBrands();
     loadHomeNewCars();
+});
+
+
+/* =========================================
+   UPDATE BRANDS DISPLAY ON RESIZE
+========================================= */
+
+let homeBrandsResizeTimer = null;
+
+window.addEventListener("resize", () => {
+    clearTimeout(homeBrandsResizeTimer);
+
+    homeBrandsResizeTimer = setTimeout(() => {
+        if (homeBrandsCache) {
+            renderHomeBrandsGrid(homeBrandsCache);
+        }
+    }, 150);
 });

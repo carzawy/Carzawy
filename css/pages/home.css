@@ -1680,3 +1680,40 @@ html[data-theme="dark"] #home-brands-grid .brand-card {
       display: none;
   }
 }
+
+
+/* Mobile: 3 columns = 6 brands */
+@media (max-width: 700px) and (min-width: 381px) {
+  #home-brands-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      column-gap: 25px !important;
+      row-gap: 15px !important;
+  }
+
+  #home-brands-grid:not(.show-all) .brand-card:nth-of-type(n+7) {
+      display: none;
+  }
+
+  #home-brands-grid.show-all .brand-card {
+      display: flex;
+  }
+
+  #home-brands-grid .brands-see-all {
+      grid-column: 1 / -1;
+      width: 100%;
+  }
+}
+
+/* =========================================
+   CARZAWY - BRAND CARDS DARK MODE
+   Cream background for brand logos
+========================================= */
+
+[data-theme="dark"] #home-brands-grid .brand-card {
+  background: #F4F1EA !important;
+  border-color: #E5DFD2 !important;
+}
+
+[data-theme="dark"] #home-brands-grid .brand-card span {
+  color: #0A3B42 !important;
+}
