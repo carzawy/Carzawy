@@ -166,9 +166,11 @@ function renderHomeBrandsGrid(brands) {
             2
         );
 
-        const card = document.createElement("div");
+        const card = document.createElement("a");
+        card.href = `/pages/cars/brand.html?slug=${encodeURIComponent(brand.slug)}`;
         card.className = "brand-card";
         card.dataset.brandId = brand.id;
+        card.setAttribute("aria-label", brandName);
 
         const image = document.createElement("img");
         image.className = "brand-logo-image";

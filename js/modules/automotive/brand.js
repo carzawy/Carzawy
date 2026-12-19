@@ -179,7 +179,7 @@ async function loadBrandPage() {
     }
 
     const params = new URLSearchParams(window.location.search);
-    const brandSlug = params.get("brand");
+    const brandSlug = params.get("slug");
 
     if (!brandSlug) {
         showMessage(
