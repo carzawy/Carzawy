@@ -1,4 +1,3 @@
-
 import {
     getLanguage,
     setLanguage,
@@ -70,13 +69,33 @@ export function renderHeader() {
                         </span>
                     </button>
 
+                    <!-- Premium Theme Switch -->
                     <button
-                        class="header-icon-btn theme-toggle"
+                        class="theme-toggle"
                         id="theme-toggle"
                         type="button"
                         aria-label="Change theme"
+                        title="Toggle theme"
                     >
-                        <span id="theme-icon">☾</span>
+                        <span class="theme-toggle-thumb">
+
+                            <svg class="theme-sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <path d="M12 2v2"></path>
+                                <path d="M12 20v2"></path>
+                                <path d="m4.93 4.93 1.42 1.42"></path>
+                                <path d="m17.65 17.65 1.42 1.42"></path>
+                                <path d="M2 12h2"></path>
+                                <path d="M20 12h2"></path>
+                                <path d="m6.35 17.65-1.42 1.42"></path>
+                                <path d="m19.07 4.93-1.42 1.42"></path>
+                            </svg>
+
+                            <svg class="theme-moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>
+                            </svg>
+
+                        </span>
                     </button>
 
                     <div class="header-auth">
@@ -335,7 +354,7 @@ function updateHeaderControls() {
     const theme = getTheme();
 
     const languageButton = document.getElementById("language-toggle");
-    const themeIcon = document.getElementById("theme-icon");
+    const themeButton = document.getElementById("theme-toggle");
 
     if (languageButton) {
         languageButton.classList.toggle("is-ar", language === "ar");
@@ -346,7 +365,19 @@ function updateHeaderControls() {
         );
     }
 
-    if (themeIcon) {
-        themeIcon.textContent = theme === "light" ? "☾" : "☀";
+    if (themeButton) {
+        const isDark = theme === "dark";
+
+        themeButton.classList.toggle("is-dark", isDark);
+
+        themeButton.setAttribute(
+            "aria-label",
+            isDark ? "Switch to light mode" : "Switch to dark mode"
+        );
+
+        themeButton.setAttribute(
+            "title",
+            isDark ? "Switch to light mode" : "Switch to dark mode"
+        );
     }
 }

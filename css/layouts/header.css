@@ -274,8 +274,6 @@
     transform: translateY(-100%);
 }
 
-
-
 /* ==========================================
    CARZAWY - My Account Header Button
 ========================================== */
@@ -379,7 +377,6 @@
     color: var(--brand-gold);
 }
 
-
 /* ==========================================
    CARZAWY — SIGNATURE HEADER CONTROLS
    Luxury Automotive Interface
@@ -441,70 +438,141 @@
     transform: none;
 }
 
-/* THEME CONTROL */
+/* ==========================================
+   CARZAWY - PREMIUM AUTOMOTIVE THEME SWITCH
+========================================== */
+
 .header-actions .theme-toggle {
     position: relative;
-    width: 42px;
-    height: 42px;
-    padding: 0;
-
     display: inline-flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
 
-    border: 1px solid rgba(10, 59, 66, 0.12);
-    border-radius: 13px;
+    width: 68px;
+    min-width: 68px;
+    height: 38px;
+    padding: 3px;
 
-    background: linear-gradient(
-        145deg,
-        #104B52,
-        #0A3B42
-    );
+    border: 1px solid rgba(10, 59, 66, 0.18);
+    border-radius: 30px;
 
-    color: #F4F1EA;
+    background: #0A3B42;
+    cursor: pointer;
+    overflow: hidden;
+    flex-shrink: 0;
 
     box-shadow:
-        0 3px 9px rgba(10, 59, 66, 0.14),
-        inset 0 1px 0 rgba(255,255,255,0.12);
+        0 2px 6px rgba(10, 59, 66, 0.12),
+        inset 0 1px 1px rgba(255, 255, 255, 0.12);
 
     transition:
-        background 0.22s ease,
-        border-color 0.22s ease,
-        box-shadow 0.22s ease;
+        background 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
 }
 
-.header-actions .theme-toggle:hover {
-    background: linear-gradient(
-        145deg,
-        #15545B,
-        #10434A
-    );
+/* Moving Circular Thumb */
+.theme-toggle-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
 
-    border-color: #C29A2B;
-    color: #D5AE4D;
-    transform: none;
-    box-shadow: 0 3px 12px rgba(10, 59, 66, 0.18);
-}
+    width: 30px;
+    height: 30px;
 
-.header-actions #theme-icon {
     display: flex;
     align-items: center;
     justify-content: center;
 
-    width: 100%;
-    height: 100%;
+    border-radius: 50%;
+    background: #F4F1EA;
 
-    font-size: 20px;
-    line-height: 1;
+    box-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.16),
+        inset 0 1px 1px rgba(255, 255, 255, 0.8);
 
-    transition: color 0.2s ease;
+    transition:
+        transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+        background 0.35s ease,
+        box-shadow 0.35s ease;
 }
 
-.header-actions .theme-toggle:hover #theme-icon {
+/* Sun & Moon Icons */
+.theme-toggle-thumb svg {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+
+    fill: none;
+    stroke: #C29A2B;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.35s ease;
+}
+
+/* Light Mode */
+.theme-toggle:not(.is-dark) .theme-sun-icon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+.theme-toggle:not(.is-dark) .theme-moon-icon {
+    opacity: 0;
+    transform: rotate(-45deg) scale(0.5);
+}
+
+/* Dark Mode */
+[data-theme="dark"] .header-actions .theme-toggle {
+    background: #F4F1EA;
+    border-color: rgba(194, 154, 43, 0.5);
+
+    box-shadow:
+        0 2px 7px rgba(0, 0, 0, 0.12),
+        inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+.theme-toggle.is-dark .theme-toggle-thumb {
+    transform: translateX(30px);
+    background: #0A3B42;
+
+    box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+}
+
+.theme-toggle.is-dark .theme-sun-icon {
+    opacity: 0;
+    transform: rotate(45deg) scale(0.5);
+}
+
+.theme-toggle.is-dark .theme-moon-icon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+    stroke: #D5AE4D;
+}
+
+/* Hover */
+.header-actions .theme-toggle:hover {
     transform: none;
+    border-color: #C29A2B;
 }
 
-/* DARK MODE */
+.header-actions .theme-toggle:hover .theme-toggle-thumb {
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.2),
+        0 0 0 2px rgba(194, 154, 43, 0.12);
+}
+
+/* Active */
+.header-actions .theme-toggle:active {
+    transform: scale(0.96);
+}
+
+/* Dark mode - Language control */
 [data-theme="dark"] .header-actions .language-toggle {
     background: #192729;
     color: #F4F1EA;
@@ -519,32 +587,6 @@
     background: #223437;
     color: #FFFFFF;
     border-color: #C29A2B;
-}
-
-[data-theme="dark"] .header-actions .theme-toggle {
-    background: linear-gradient(
-        145deg,
-        #D5AE4D,
-        #B88D27
-    );
-
-    color: #102D30;
-    border-color: rgba(213, 174, 77, 0.45);
-
-    box-shadow:
-        0 3px 10px rgba(0,0,0,0.2),
-        inset 0 1px 0 rgba(255,255,255,0.3);
-}
-
-[data-theme="dark"] .header-actions .theme-toggle:hover {
-    background: linear-gradient(
-        145deg,
-        #E0BD65,
-        #C29A2B
-    );
-
-    color: #102D30;
-    border-color: #E0BD65;
 }
 
 /* ACCESSIBILITY */
@@ -566,14 +608,29 @@
     }
 
     .header-actions .theme-toggle {
-        width: 39px;
-        height: 39px;
-        border-radius: 12px;
+        width: 62px;
+        min-width: 62px;
+        height: 36px;
+    }
+
+    .theme-toggle-thumb {
+        width: 28px;
+        height: 28px;
+    }
+
+    .theme-toggle.is-dark .theme-toggle-thumb {
+        transform: translateX(26px);
+    }
+
+    .theme-toggle-thumb svg {
+        width: 17px;
+        height: 17px;
     }
 }
 
-
-/* CARZAWY - LANGUAGE SWITCH WITH FLAG THUMB */
+/* ==========================================
+   CARZAWY - LANGUAGE SWITCH WITH FLAG THUMB
+========================================== */
 
 .header-actions .language-switch {
     width: 86px;
