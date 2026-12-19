@@ -23,13 +23,16 @@ const homeTranslations = {
     searchTitle: "Search Cars",
     brandLabel: "Brand",
     allBrands: "All Brands",
+    modelLabel: "Model",
+    selectBrandFirst: "Select Brand First",
+    allModels: "All Models",
+    loadingModels: "Loading Models...",
+    noModels: "No Models Available",
     conditionLabel: "Condition",
     allConditions: "All Conditions",
     newCars: "New Cars",
     usedCars: "Used Cars",
-    priceLabel: "Maximum Price",
-    anyPrice: "Any Price",
-    searchButton: "Search",
+    searchButton: "Search Cars",
 
     brandsEyebrow: "EXPLORE BY BRAND",
     brandsTitle: "Popular Car Brands",
@@ -91,13 +94,16 @@ const homeTranslations = {
     searchTitle: "ابحث عن سيارة",
     brandLabel: "الماركة",
     allBrands: "كل الماركات",
+    modelLabel: "الموديل",
+    selectBrandFirst: "اختر الماركة أولاً",
+    allModels: "كل الموديلات",
+    loadingModels: "جاري تحميل الموديلات...",
+    noModels: "لا توجد موديلات متاحة",
     conditionLabel: "حالة السيارة",
     allConditions: "كل الحالات",
     newCars: "سيارات جديدة",
     usedCars: "سيارات مستعملة",
-    priceLabel: "الحد الأقصى للسعر",
-    anyPrice: "أي سعر",
-    searchButton: "ابحث الآن",
+    searchButton: "ابحث عن سيارة",
 
     brandsEyebrow: "اكتشف حسب الماركة",
     brandsTitle: "أشهر ماركات السيارات",
@@ -185,9 +191,9 @@ function applyHomeTranslations() {
   document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
 }
 
-
 /* =========================================
    HOME SEARCH
+   Brand → Model → Condition
 ========================================= */
 
 function initializeHomeSearch() {
@@ -195,21 +201,118 @@ function initializeHomeSearch() {
 
   if (!searchForm) return;
 
+  const brandSelect = document.getElementById("search-brand");
+  const modelSelect = document.getElementById("search-model");
+  const conditionSelect = document.getElementById("search-condition");
+
+  if (!brandSelect || !modelSelect || !conditionSelect) return;
+
+  function getTranslation(key) {
+    const language = getLanguage();
+    const dictionary = homeTranslations[language] || homeTranslations.en;
+
+    return dictionary[key] || homeTranslations.en[key] || "";
+  }
+
+  function setModelPlaceholder(key) {
+    modelSelect.innerHTML = "";
+
+    const option = document.createElement("option");
+    option.value = "";
+    option.textContent = getTranslation(key);
+
+    modelSelect.appendChild(option);
+  }
+
+  // Load models when a brand is selected
+  brandSelect.addEventListener("change", async () => {
+    const brandId = brandSelect.value;
+
+    modelSelect.disabled = true;
+    setModelPlaceholder("loadingModels");
+
+    if (!brandId) {
+      setModelPlaceholder("selectBrandFirst");
+      return;
+    }
+
+    const supabase = window.supabaseClient;
+
+    if (!supabase) {
+      console.error("Carzawy: Supabase client is not available.");
+      setModelPlaceholder("noModels");
+      return;
+    }
+
+    try {
+      const { data: models, error } = await supabase
+        .from("models")
+        .select("id, name, name_ar, sort_name")
+        .eq("make_id", brandId)
+        .eq("hidden", false)
+        .order("sort_name", { ascending: true });
+
+      if (error) throw error;
+
+      modelSelect.innerHTML = "";
+
+      const allModelsOption = document.createElement("option");
+      allModelsOption.value = "";
+      allModelsOption.textContent = getTranslation("allModels");
+
+      modelSelect.appendChild(allModelsOption);
+
+      if (!models || models.length === 0) {
+        modelSelect.innerHTML = "";
+
+        const emptyOption = document.createElement("option");
+        emptyOption.value = "";
+        emptyOption.textContent = getTranslation("noModels");
+
+        modelSelect.appendChild(emptyOption);
+        modelSelect.disabled = true;
+        return;
+      }
+
+      const language = getLanguage();
+
+      models.forEach(model => {
+        const option = document.createElement("option");
+
+        option.value = model.id;
+
+        option.textContent = language === "ar"
+          ? (model.name_ar || model.name)
+          : (model.name || model.name_ar);
+
+        modelSelect.appendChild(option);
+      });
+
+      modelSelect.disabled = false;
+
+    } catch (error) {
+      console.error("Carzawy: Failed to load models.", error);
+
+      setModelPlaceholder("noModels");
+      modelSelect.disabled = true;
+    }
+  });
+
+  // Search submission
   searchForm.addEventListener("submit", event => {
     event.preventDefault();
 
-    const brand = document.getElementById("search-brand").value;
-    const condition = document.getElementById("search-condition").value;
-    const maxPrice = document.getElementById("search-price").value;
+    const brand = brandSelect.value;
+    const model = modelSelect.value;
+    const condition = conditionSelect.value;
 
     const params = new URLSearchParams();
 
-    // Send database make UUID instead of brand name
     if (brand) params.set("brand_id", brand);
 
-    if (condition) params.set("condition", condition);
+    if (model) params.set("model_id", model);
 
-    if (maxPrice) params.set("max_price", maxPrice);
+    if (condition) params.set("condition", condition);
 
     const query = params.toString();
 
@@ -220,6 +323,31 @@ function initializeHomeSearch() {
     window.location.href = query
       ? `${destination}?${query}`
       : destination;
+  });
+
+  // Refresh translated model placeholder on language change
+  window.addEventListener("languageChanged", () => {
+    if (!brandSelect.value) {
+      setModelPlaceholder("selectBrandFirst");
+    } else if (modelSelect.disabled) {
+      setModelPlaceholder("noModels");
+    } else if (modelSelect.options.length > 0) {
+      modelSelect.options[0].textContent = getTranslation("allModels");
+    }
+
+    // Update currently loaded model names
+    if (brandSelect.value && !modelSelect.disabled) {
+      Array.from(modelSelect.options).forEach((option, index) => {
+        if (index === 0 || !option.value) return;
+
+        const selectedModel = option.value;
+
+        // Model labels are refreshed by reloading the selected brand
+        if (selectedModel) {
+          brandSelect.dispatchEvent(new Event("change"));
+        }
+      });
+    }
   });
 }
 

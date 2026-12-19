@@ -96,42 +96,38 @@
             <!-- BRAND -->
             <div class="search-field">
               <label for="search-brand" data-home="brandLabel">Brand</label>
-
               <select id="search-brand">
                 <option value="" data-home="allBrands">All Brands</option>
               </select>
             </div>
-
+          
+            <!-- MODEL -->
+            <div class="search-field">
+              <label for="search-model" data-home="modelLabel">Model</label>
+              <select id="search-model" disabled>
+                <option value="" data-home="selectBrandFirst">Select Brand First</option>
+              </select>
+            </div>
+          
             <!-- CONDITION -->
             <div class="search-field">
               <label for="search-condition" data-home="conditionLabel">Condition</label>
-
               <select id="search-condition">
                 <option value="" data-home="allConditions">All Conditions</option>
                 <option value="new" data-home="newCars">New Cars</option>
                 <option value="used" data-home="usedCars">Used Cars</option>
               </select>
             </div>
-
-            <!-- MAXIMUM PRICE -->
-            <div class="search-field">
-              <label for="search-price" data-home="priceLabel">Maximum Price</label>
-
-              <select id="search-price">
-                <option value="" data-home="anyPrice">Any Price</option>
-                <option value="500000">500,000 EGP</option>
-                <option value="1000000">1,000,000 EGP</option>
-                <option value="1500000">1,500,000 EGP</option>
-                <option value="2000000">2,000,000 EGP</option>
-                <option value="3000000">3,000,000 EGP</option>
-              </select>
-            </div>
-
+          
+            <!-- SEARCH BUTTON -->
             <button type="submit" class="btn btn-primary search-submit">
-              <span>⌕</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m16 16 4 4"></path>
+              </svg>
               <span data-home="searchButton">Search</span>
             </button>
-
+          
           </form>
         </div>
 
