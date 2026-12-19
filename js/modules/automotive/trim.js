@@ -63,6 +63,8 @@ const translations = {
         noSpecifications: "No specifications available.",
         noImages: "No images available.",
         image: "Image",
+        loading: "Loading...",
+        imageLoadError: "Unable to load image",
         errorTitle: "Unable to load car details",
         errorText: "Something went wrong while loading the data. Please try again.",
         invalidTrim: "No car trim was selected.",
@@ -135,6 +137,8 @@ const translations = {
         noSpecifications: "لا توجد مواصفات متاحة.",
         noImages: "لا توجد صور متاحة.",
         image: "صورة",
+        loading: "جاري تحميل الصورة...",
+        imageLoadError: "تعذر تحميل الصورة",
         errorTitle: "تعذر تحميل بيانات السيارة",
         errorText: "حدث خطأ أثناء تحميل البيانات. حاول مرة أخرى.",
         invalidTrim: "لم يتم تحديد فئة السيارة.",
@@ -256,6 +260,11 @@ let marketPriceData = null;
 let galleryImages = [];
 let currentGalleryView = "exterior";
 let currentImageIndex = 0;
+
+// Gallery image loading state
+let galleryRequestToken = 0;
+let displayedImageUrl = null;
+let galleryLoadingOverlay = null;
 
 /* =========================================
    LANGUAGE HELPERS
@@ -825,6 +834,7 @@ function equipmentItemLabel(item) {
 
 /* =========================================
    GALLERY
+   Preload before replacing the main image
 ========================================= */
 
 function getVisibleImages() {
@@ -832,6 +842,163 @@ function getVisibleImages() {
         String(photo.view || "exterior").toLowerCase() === currentGalleryView
     );
 }
+
+/* -----------------------------------------
+   CREATE LOADING OVERLAY
+----------------------------------------- */
+
+function getGalleryLoadingOverlay() {
+    if (galleryLoadingOverlay) {
+        return galleryLoadingOverlay;
+    }
+
+    const mainImage = document.getElementById("trim-main-image");
+    const galleryWrapper = mainImage.parentElement;
+
+    galleryWrapper.classList.add("trim-gallery-image-wrapper");
+
+    galleryLoadingOverlay = document.createElement("div");
+
+    galleryLoadingOverlay.className = "trim-gallery-loading-overlay";
+    galleryLoadingOverlay.hidden = true;
+    galleryLoadingOverlay.setAttribute("role", "status");
+    galleryLoadingOverlay.setAttribute("aria-live", "polite");
+
+    galleryLoadingOverlay.innerHTML = `
+        <span class="trim-gallery-loading-spinner"></span>
+        <span class="trim-gallery-loading-text"></span>
+    `;
+
+    galleryWrapper.appendChild(galleryLoadingOverlay);
+
+    return galleryLoadingOverlay;
+}
+
+/* -----------------------------------------
+   SHOW / HIDE LOADING
+----------------------------------------- */
+
+function setGalleryLoading(isLoading) {
+    const overlay = getGalleryLoadingOverlay();
+
+    overlay.hidden = !isLoading;
+
+    if (isLoading) {
+        overlay.querySelector(".trim-gallery-loading-text").textContent =
+            t("loading");
+    }
+}
+
+/* -----------------------------------------
+   PLACEHOLDER
+----------------------------------------- */
+
+function showGalleryPlaceholder() {
+    const mainImage = document.getElementById("trim-main-image");
+    const placeholder = document.getElementById("trim-gallery-placeholder");
+
+    if (!displayedImageUrl) {
+        mainImage.hidden = true;
+        placeholder.hidden = false;
+    }
+}
+
+/* -----------------------------------------
+   LOAD IMAGE SAFELY
+----------------------------------------- */
+
+function loadGalleryImage(photo, requestToken) {
+    const mainImage = document.getElementById("trim-main-image");
+    const placeholder = document.getElementById("trim-gallery-placeholder");
+
+    if (!photo?.url) {
+        setGalleryLoading(false);
+        showGalleryPlaceholder();
+        return;
+    }
+
+    // Keep the current main image visible during loading.
+    setGalleryLoading(true);
+
+    // If this image is already displayed, no reload is needed.
+    if (displayedImageUrl === photo.url) {
+        mainImage.alt = photo.alt_text ||
+            `${modelData.name} ${currentGalleryView}`;
+
+        mainImage.hidden = false;
+        placeholder.hidden = true;
+
+        setGalleryLoading(false);
+        return;
+    }
+
+    // Load the requested image separately first.
+    const preloader = new Image();
+
+    preloader.onload = () => {
+        // Ignore this result if the user selected another image.
+        if (requestToken !== galleryRequestToken) {
+            return;
+        }
+
+        // Prepare handlers before changing the visible image.
+        mainImage.onload = () => {
+            if (requestToken !== galleryRequestToken) {
+                return;
+            }
+
+            displayedImageUrl = photo.url;
+
+            mainImage.alt = photo.alt_text ||
+                `${modelData.name} ${currentGalleryView}`;
+
+            mainImage.hidden = false;
+            placeholder.hidden = true;
+
+            setGalleryLoading(false);
+        };
+
+        mainImage.onerror = () => {
+            if (requestToken !== galleryRequestToken) {
+                return;
+            }
+
+            // Keep the previously displayed image if replacement fails.
+            setGalleryLoading(false);
+
+            if (!displayedImageUrl) {
+                showGalleryPlaceholder();
+            }
+        };
+
+        // Only replace the main image after successful preloading.
+        mainImage.src = photo.url;
+    };
+
+    preloader.onerror = () => {
+        if (requestToken !== galleryRequestToken) {
+            return;
+        }
+
+        // Keep the old main image unchanged.
+        setGalleryLoading(false);
+
+        if (!displayedImageUrl) {
+            showGalleryPlaceholder();
+        }
+
+        console.warn(
+            "Carzawy Gallery: Image failed to load",
+            photo.url
+        );
+    };
+
+    preloader.src = photo.url;
+}
+
+/* -----------------------------------------
+   RENDER GALLERY
+----------------------------------------- */
 
 function renderGallery() {
     const images = getVisibleImages();
@@ -844,6 +1011,11 @@ function renderGallery() {
     const counter = document.getElementById("trim-gallery-counter");
 
     if (!images.length) {
+        // Cancel any pending image request.
+        galleryRequestToken++;
+
+        setGalleryLoading(false);
+
         mainImage.hidden = true;
         placeholder.hidden = false;
 
@@ -852,6 +1024,7 @@ function renderGallery() {
         counter.hidden = true;
 
         thumbnailsContainer.innerHTML = "";
+
         return;
     }
 
@@ -861,20 +1034,8 @@ function renderGallery() {
 
     const photo = images[currentImageIndex];
 
-    mainImage.onload = () => {
-        mainImage.hidden = false;
-        placeholder.hidden = true;
-    };
-
-    mainImage.onerror = () => {
-        mainImage.hidden = true;
-        placeholder.hidden = false;
-    };
-
-    mainImage.alt = photo.alt_text ||
-        `${modelData.name} ${currentGalleryView}`;
-
-    mainImage.src = photo.url;
+    // Every new selection gets a unique request token.
+    const requestToken = ++galleryRequestToken;
 
     previousButton.hidden = images.length < 2;
     nextButton.hidden = images.length < 2;
@@ -882,6 +1043,7 @@ function renderGallery() {
 
     counter.textContent = `${currentImageIndex + 1} / ${images.length}`;
 
+    // Update thumbnail selection immediately.
     thumbnailsContainer.innerHTML = images.map((image, index) => `
         <button
             type="button"
@@ -903,7 +1065,14 @@ function renderGallery() {
             renderGallery();
         });
     });
+
+    // Start loading without changing the currently displayed image.
+    loadGalleryImage(photo, requestToken);
 }
+
+/* -----------------------------------------
+   IMAGE NAVIGATION
+----------------------------------------- */
 
 function changeGalleryImage(direction) {
     const images = getVisibleImages();
@@ -915,6 +1084,10 @@ function changeGalleryImage(direction) {
 
     renderGallery();
 }
+
+/* -----------------------------------------
+   GALLERY CONTROLS
+----------------------------------------- */
 
 function initializeGalleryControls() {
     document.getElementById("trim-gallery-prev")

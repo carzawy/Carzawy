@@ -646,3 +646,58 @@
         right: 10px;
     }
 }
+
+
+
+/* =========================================
+   CARZAWY - GALLERY IMAGE LOADING
+========================================= */
+
+.trim-gallery-image-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+.trim-gallery-loading-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    color: #ffffff;
+    transition: opacity 0.2s ease;
+}
+
+.trim-gallery-loading-overlay[hidden] {
+    display: none;
+}
+
+.trim-gallery-loading-spinner {
+    width: 34px;
+    height: 34px;
+
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #D5AE4D;
+    border-radius: 50%;
+
+    animation: trimGallerySpin 0.75s linear infinite;
+}
+
+.trim-gallery-loading-text {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+@keyframes trimGallerySpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
