@@ -41,12 +41,33 @@ export function renderHeader() {
                 <div class="header-actions">
 
                     <button
-                        class="header-icon-btn language-toggle"
+                        class="language-switch"
                         id="language-toggle"
                         type="button"
                         aria-label="Change language"
                     >
-                        EN
+                        <span class="language-switch-track">
+
+                            <span class="language-switch-thumb">
+
+                                <img
+                                    src="/assets/images/flags/uk.png"
+                                    class="thumb-flag thumb-flag-en"
+                                    alt="English"
+                                >
+
+                                <img
+                                    src="/assets/images/flags/egypt.png"
+                                    class="thumb-flag thumb-flag-ar"
+                                    alt="Arabic"
+                                >
+
+                            </span>
+
+                            <span class="language-switch-label label-ar">EN</span>
+                            <span class="language-switch-label label-en">AR</span>
+
+                        </span>
                     </button>
 
                     <button
@@ -59,6 +80,7 @@ export function renderHeader() {
                     </button>
 
                     <div class="header-auth">
+
                         <a
                             href="/pages/auth/login.html"
                             class="login-btn"
@@ -70,6 +92,20 @@ export function renderHeader() {
                             class="register-btn"
                             data-i18n="createAccount"
                         ></a>
+
+                        <a
+                            href="/pages/account/my-account.html"
+                            class="account-btn"
+                            id="desktop-account-btn"
+                            hidden
+                        >
+                            <span class="account-avatar">
+                                <img alt="Account">
+                                <span class="account-avatar-fallback">👤</span>
+                            </span>
+                            <span class="account-label">My Account</span>
+                        </a>
+
                     </div>
 
                     <button
@@ -96,8 +132,23 @@ export function renderHeader() {
                 <a href="/pages/news/news.html" data-i18n="news"></a>
 
                 <div class="mobile-auth">
+
                     <a href="/pages/auth/login.html" data-i18n="signIn"></a>
                     <a href="/pages/auth/register.html" data-i18n="createAccount"></a>
+
+                    <a
+                        href="/pages/account/my-account.html"
+                        class="account-btn"
+                        id="mobile-account-btn"
+                        hidden
+                    >
+                        <span class="account-avatar">
+                            <img alt="Account">
+                            <span class="account-avatar-fallback">👤</span>
+                        </span>
+                        <span class="account-label">My Account</span>
+                    </a>
+
                 </div>
             </nav>
         </header>
@@ -106,10 +157,21 @@ export function renderHeader() {
     applyTranslations();
     updateHeaderControls();
 
+    // Check current authentication state
+    updateAuthUI();
+
+    // Listen for login and logout changes
+    if (window.supabaseClient) {
+        window.supabaseClient.auth.onAuthStateChange(() => {
+            updateAuthUI();
+        });
+    }
+
     document.getElementById("language-toggle")
         .addEventListener("click", () => {
             setLanguage(getLanguage() === "en" ? "ar" : "en");
             updateHeaderControls();
+            updateAccountLabels();
         });
 
     document.getElementById("theme-toggle")
@@ -146,7 +208,6 @@ export function renderHeader() {
     // Smart Fixed Header Scroll Behavior
     const header = container.querySelector(".main-header");
 
-    // Reserve the header's original space in the page
     const updateHeaderHeight = () => {
         container.style.height = `${header.offsetHeight}px`;
     };
@@ -163,15 +224,12 @@ export function renderHeader() {
         const menu = document.getElementById("mobile-navigation");
         const isMenuOpen = menu?.classList.contains("active");
 
-        // Always show header at the top or while mobile menu is open
         if (currentScrollY <= 5 || isMenuOpen) {
             header.classList.remove("header-hidden");
         }
-        // Hide immediately when scrolling down
         else if (currentScrollY > lastScrollY) {
             header.classList.add("header-hidden");
         }
-        // Show immediately when scrolling up, even slightly
         else if (currentScrollY < lastScrollY) {
             header.classList.remove("header-hidden");
         }
@@ -179,6 +237,97 @@ export function renderHeader() {
         lastScrollY = currentScrollY;
 
     }, { passive: true });
+}
+
+async function updateAuthUI() {
+    const client = window.supabaseClient;
+
+    if (!client) return;
+
+    const desktopAuth = document.querySelector(".header-auth");
+    const mobileAuth = document.querySelector(".mobile-auth");
+
+    if (!desktopAuth || !mobileAuth) return;
+
+    try {
+        const { data: { session }, error } = await client.auth.getSession();
+
+        if (error) throw error;
+
+        const isLoggedIn = !!session?.user;
+
+        const authLinks = [
+            ...desktopAuth.querySelectorAll(
+                'a[href="/pages/auth/login.html"], a[href="/pages/auth/register.html"]'
+            ),
+            ...mobileAuth.querySelectorAll(
+                'a[href="/pages/auth/login.html"], a[href="/pages/auth/register.html"]'
+            )
+        ];
+
+        authLinks.forEach(link => {
+            link.hidden = isLoggedIn;
+        });
+
+        const accountButtons = [
+            document.getElementById("desktop-account-btn"),
+            document.getElementById("mobile-account-btn")
+        ];
+
+        accountButtons.forEach(button => {
+            if (button) button.hidden = !isLoggedIn;
+        });
+
+        if (!isLoggedIn) return;
+
+        const user = session.user;
+
+        let avatarUrl = user.user_metadata?.avatar_url || "";
+
+        // Get the latest avatar from the user's profile
+        const { data: profile } = await client
+            .from("profiles")
+            .select("avatar_url")
+            .eq("id", user.id)
+            .maybeSingle();
+
+        if (profile?.avatar_url) {
+            avatarUrl = profile.avatar_url;
+        }
+
+        accountButtons.forEach(button => {
+            if (!button) return;
+
+            const image = button.querySelector(".account-avatar img");
+            const fallback = button.querySelector(".account-avatar-fallback");
+
+            const defaultAvatar = "/assets/images/branding/default-avatar.jpg";
+
+            image.onerror = () => {
+                image.onerror = null;
+                image.src = defaultAvatar;
+            };
+
+            image.src = avatarUrl || defaultAvatar;
+            image.style.display = "block";
+            fallback.style.display = "none";
+        });
+
+        updateAccountLabels();
+
+    } catch (error) {
+        console.error("Header authentication error:", error);
+    }
+}
+
+function updateAccountLabels() {
+    const label = getLanguage() === "ar"
+        ? "حسابي"
+        : "My Account";
+
+    document.querySelectorAll(".account-label").forEach(element => {
+        element.textContent = label;
+    });
 }
 
 function updateHeaderControls() {
@@ -189,7 +338,12 @@ function updateHeaderControls() {
     const themeIcon = document.getElementById("theme-icon");
 
     if (languageButton) {
-        languageButton.textContent = language === "en" ? "AR" : "EN";
+        languageButton.classList.toggle("is-ar", language === "ar");
+
+        languageButton.setAttribute(
+            "aria-label",
+            language === "en" ? "Switch to Arabic" : "Switch to English"
+        );
     }
 
     if (themeIcon) {

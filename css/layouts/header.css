@@ -273,3 +273,443 @@
 .main-header.header-hidden {
     transform: translateY(-100%);
 }
+
+
+
+/* ==========================================
+   CARZAWY - My Account Header Button
+========================================== */
+
+/* Hide elements using the hidden attribute */
+.header-auth [hidden],
+.mobile-auth [hidden] {
+    display: none !important;
+}
+
+/* Desktop account button */
+.header-auth .account-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 13px 6px 7px;
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: var(--transition-fast);
+}
+
+.header-auth .account-btn:hover {
+    border-color: var(--brand-gold);
+    color: var(--brand-gold);
+}
+
+/* Account avatar */
+.account-avatar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+}
+
+.account-avatar img {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.account-avatar-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: 17px;
+}
+
+/* Mobile account button */
+.mobile-auth .account-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    padding: 7px 14px;
+    border-radius: var(--radius-md);
+    background: var(--brand-primary);
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+.mobile-auth .account-btn:hover {
+    background: var(--brand-primary-hover);
+    color: #FFFFFF;
+}
+
+.mobile-auth .account-avatar {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.mobile-auth .account-avatar-fallback {
+    color: #FFFFFF;
+}
+
+/* Dark mode */
+[data-theme="dark"] .header-auth .account-btn {
+    color: #F4F1EA;
+    background: var(--bg-primary);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .header-auth .account-btn:hover {
+    border-color: var(--brand-gold);
+    color: var(--brand-gold);
+}
+
+
+/* ==========================================
+   CARZAWY — SIGNATURE HEADER CONTROLS
+   Luxury Automotive Interface
+========================================== */
+
+.header-actions {
+    gap: 13px;
+}
+
+/* LANGUAGE CONTROL */
+.header-actions .language-toggle {
+    position: relative;
+    width: 58px;
+    height: 38px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(10, 59, 66, 0.13);
+    border-radius: 11px;
+
+    background: #F4F1EA;
+    color: #0A3B42;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+
+    box-shadow:
+        0 2px 5px rgba(10, 59, 66, 0.035),
+        inset 0 1px 0 rgba(255,255,255,0.8);
+
+    transition:
+        background 0.22s ease,
+        border-color 0.22s ease,
+        color 0.22s ease;
+}
+
+.header-actions .language-toggle::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 9px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #C29A2B;
+}
+
+.header-actions .language-toggle:hover {
+    background: #FFFFFF;
+    color: #0A3B42;
+    border-color: #C29A2B;
+    transform: none;
+}
+
+.header-actions .language-toggle:active {
+    transform: none;
+}
+
+/* THEME CONTROL */
+.header-actions .theme-toggle {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(10, 59, 66, 0.12);
+    border-radius: 13px;
+
+    background: linear-gradient(
+        145deg,
+        #104B52,
+        #0A3B42
+    );
+
+    color: #F4F1EA;
+
+    box-shadow:
+        0 3px 9px rgba(10, 59, 66, 0.14),
+        inset 0 1px 0 rgba(255,255,255,0.12);
+
+    transition:
+        background 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease;
+}
+
+.header-actions .theme-toggle:hover {
+    background: linear-gradient(
+        145deg,
+        #15545B,
+        #10434A
+    );
+
+    border-color: #C29A2B;
+    color: #D5AE4D;
+    transform: none;
+    box-shadow: 0 3px 12px rgba(10, 59, 66, 0.18);
+}
+
+.header-actions #theme-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    font-size: 20px;
+    line-height: 1;
+
+    transition: color 0.2s ease;
+}
+
+.header-actions .theme-toggle:hover #theme-icon {
+    transform: none;
+}
+
+/* DARK MODE */
+[data-theme="dark"] .header-actions .language-toggle {
+    background: #192729;
+    color: #F4F1EA;
+    border-color: rgba(244, 241, 234, 0.13);
+
+    box-shadow:
+        0 2px 7px rgba(0,0,0,0.15),
+        inset 0 1px 0 rgba(255,255,255,0.035);
+}
+
+[data-theme="dark"] .header-actions .language-toggle:hover {
+    background: #223437;
+    color: #FFFFFF;
+    border-color: #C29A2B;
+}
+
+[data-theme="dark"] .header-actions .theme-toggle {
+    background: linear-gradient(
+        145deg,
+        #D5AE4D,
+        #B88D27
+    );
+
+    color: #102D30;
+    border-color: rgba(213, 174, 77, 0.45);
+
+    box-shadow:
+        0 3px 10px rgba(0,0,0,0.2),
+        inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
+[data-theme="dark"] .header-actions .theme-toggle:hover {
+    background: linear-gradient(
+        145deg,
+        #E0BD65,
+        #C29A2B
+    );
+
+    color: #102D30;
+    border-color: #E0BD65;
+}
+
+/* ACCESSIBILITY */
+.header-actions .language-toggle:focus-visible,
+.header-actions .theme-toggle:focus-visible {
+    outline: 2px solid #C29A2B;
+    outline-offset: 3px;
+}
+
+/* MOBILE */
+@media (max-width: 850px) {
+    .header-actions {
+        gap: 9px;
+    }
+
+    .header-actions .language-toggle {
+        width: 53px;
+        height: 36px;
+    }
+
+    .header-actions .theme-toggle {
+        width: 39px;
+        height: 39px;
+        border-radius: 12px;
+    }
+}
+
+
+/* CARZAWY - LANGUAGE SWITCH WITH FLAG THUMB */
+
+.header-actions .language-switch {
+    width: 86px;
+    height: 42px;
+    padding: 3px;
+    border: 1.5px solid #0A3B42;
+    border-radius: 30px;
+    background: #FFFFFF;
+    cursor: pointer;
+    flex-shrink: 0;
+    overflow: hidden;
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.language-switch-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.language-switch-label {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    font-family: "Manrope", sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1;
+    color: #0A3B42;
+    transition: opacity 0.2s ease;
+}
+
+.language-switch-label.label-ar {
+    right: 9px;
+}
+
+.language-switch-label.label-en {
+    left: 9px;
+}
+
+.language-switch-thumb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.language-switch-thumb img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: none;
+}
+
+.language-switch.is-ar .thumb-flag-ar {
+    display: block;
+}
+
+.language-switch:not(.is-ar) .thumb-flag-en {
+    display: block;
+}
+
+/* English: UK flag on the left, AR on the right */
+.language-switch:not(.is-ar) .language-switch-thumb {
+    transform: translateX(0);
+}
+
+/* Arabic: Egypt flag on the right, EN on the left */
+.language-switch.is-ar .language-switch-thumb {
+    transform: translateX(42px);
+}
+
+/* Dark mode */
+[data-theme="dark"] .header-actions .language-switch {
+    background: #0A3B42;
+    border-color: #FFFFFF;
+}
+
+[data-theme="dark"] .language-switch-label {
+    color: #FFFFFF;
+}
+
+/* Mobile */
+@media (max-width: 850px) {
+    .header-actions .language-switch {
+        width: 80px;
+        height: 38px;
+    }
+
+    .language-switch-thumb {
+        width: 30px;
+        height: 30px;
+    }
+
+    .language-switch.is-ar .language-switch-thumb {
+        transform: translateX(40px);
+    }
+
+    .language-switch-label.label-ar {
+        right: 8px;
+    }
+
+    .language-switch-label.label-en {
+        left: 8px;
+    }
+}
+
+/* Selected language moves toward the theme button */
+
+.language-switch:not(.is-ar) .language-switch-thumb {
+    transform: translateX(42px);
+}
+
+.language-switch.is-ar .language-switch-thumb {
+    transform: translateX(0);
+}
+
+/* Mobile */
+@media (max-width: 850px) {
+    .language-switch:not(.is-ar) .language-switch-thumb {
+        transform: translateX(40px);
+    }
+
+    .language-switch.is-ar .language-switch-thumb {
+        transform: translateX(0);
+    }
+}
