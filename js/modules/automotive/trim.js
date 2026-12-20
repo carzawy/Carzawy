@@ -603,14 +603,8 @@ function renderPrices() {
    SPECIFICATIONS
 ========================================= */
 
+
 function renderSpecifications() {
-    const lang = currentLanguage();
-
-    const extraSpecs = trimData.specifications &&
-        typeof trimData.specifications === "object"
-        ? trimData.specifications
-        : {};
-
     const renderedGroups = specificationGroups.map(group => {
         const rows = group.fields.map(([field, label, unit]) => {
             return `
@@ -630,33 +624,6 @@ function renderSpecifications() {
             </article>
         `;
     });
-
-    // Additional specifications stored in JSONB
-    const extraRows = flattenObject(extraSpecs);
-
-    if (extraRows.length) {
-        renderedGroups.push(`
-            <article class="trim-spec-group">
-                <h3 class="trim-spec-group-title">
-                    ${lang === "ar" ? "مواصفات إضافية" : "Additional Specifications"}
-                </h3>
-
-                <div class="trim-spec-list">
-                    ${extraRows.map(item => `
-                        <div class="trim-spec-row">
-                            <span class="trim-spec-label">
-                                ${escapeHtml(localizedObjectLabel(item.key))}
-                            </span>
-
-                            <strong class="trim-spec-value">
-                                ${escapeHtml(formatValue(item.value))}
-                            </strong>
-                        </div>
-                    `).join("")}
-                </div>
-            </article>
-        `);
-    }
 
     specificationsContainer.innerHTML = renderedGroups.join("");
 }
