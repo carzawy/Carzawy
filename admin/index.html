@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A3B42">
+    <title>Carzawy | Admin Dashboard</title>
+
+    <link rel="icon" type="image/png" href="/assets/images/branding/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/core/variables.css">
+    <link rel="stylesheet" href="/css/pages/admin.css">
+    <link rel="stylesheet" href="/css/core/global.css">
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-loading" id="adminLoading">
+        <div class="loading-brand">
+            <span class="loading-mark">C</span>
+            <span>CARZAWY</span>
+        </div>
+        <div class="loading-spinner"></div>
+        <p>Securing your workspace...</p>
+    </div>
+
+    <div class="admin-app" id="adminApp" hidden>
+
+        <aside class="admin-sidebar" id="adminSidebar">
+
+            <div class="sidebar-brand">
+                <a href="/admin/index.html" class="brand-logo">
+                    <span class="brand-symbol">C</span>
+                    <span class="brand-name">CARZAWY</span>
+                </a>
+                <span class="brand-subtitle">ADMINISTRATION</span>
+
+                <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">×</button>
+            </div>
+
+            <div class="sidebar-section">
+                <span class="sidebar-heading">WORKSPACE</span>
+
+                <button class="nav-item active" data-page="overview">
+                    <span class="nav-icon">◫</span>
+                    <span>Overview</span>
+                </button>
+
+                <button class="nav-item" data-page="customers">
+                    <span class="nav-icon">♙</span>
+                    <span>Users & Dealerships</span>
+                </button>
+
+                <button class="nav-item" data-page="automotive">
+                    <span class="nav-icon">▤</span>
+                    <span>Car Catalogue</span>
+                </button>
+
+                <button class="nav-item" data-page="marketplace">
+                    <span class="nav-icon">⌕</span>
+                    <span>Marketplace</span>
+                </button>
+
+                <button class="nav-item" data-page="spare-parts">
+                    <span class="nav-icon">⚙</span>
+                    <span>Spare Parts</span>
+                </button>
+            </div>
+
+            <div class="sidebar-section">
+                <span class="sidebar-heading">FINANCIAL</span>
+
+                <button class="nav-item" data-page="finance">
+                    <span class="nav-icon">◈</span>
+                    <span>Payments</span>
+                </button>
+
+                <button class="nav-item" data-page="subscriptions">
+                    <span class="nav-icon">▣</span>
+                    <span>Subscriptions</span>
+                </button>
+            </div>
+
+            <div class="sidebar-section">
+                <span class="sidebar-heading">MANAGEMENT</span>
+
+                <button class="nav-item" data-page="content">
+                    <span class="nav-icon">▧</span>
+                    <span>Content & Ads</span>
+                </button>
+
+                <button class="nav-item" data-page="support">
+                    <span class="nav-icon">✉</span>
+                    <span>Support Center</span>
+                </button>
+
+                <button class="nav-item" data-page="analytics">
+                    <span class="nav-icon">▥</span>
+                    <span>Analytics & Reports</span>
+                </button>
+
+                <button class="nav-item" data-page="settings">
+                    <span class="nav-icon">⚙</span>
+                    <span>Platform Settings</span>
+                </button>
+
+                <button class="nav-item" data-page="activity">
+                    <span class="nav-icon">◷</span>
+                    <span>Admin Activity</span>
+                </button>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-status">
+                    <span class="status-indicator"></span>
+                    <div>
+                        <strong>System Online</strong>
+                        <small>All systems operational</small>
+                    </div>
+                </div>
+
+                <button class="sidebar-logout" id="logoutButton">
+                    <span>↪</span>
+                    <span>Sign Out</span>
+                </button>
+            </div>
+
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <main class="admin-main">
+
+            <header class="admin-topbar">
+
+                <div class="topbar-left">
+                    <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+
+                    <div class="breadcrumb">
+                        <span>Carzawy</span>
+                        <span class="breadcrumb-divider">/</span>
+                        <strong id="breadcrumbCurrent">Overview</strong>
+                    </div>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <div class="topbar-date" id="currentDate"></div>
+
+                    <button class="icon-button" id="themeToggle" title="Toggle theme">
+                        ◐
+                    </button>
+
+                    <div class="admin-profile" id="adminProfile">
+                        <div class="profile-avatar" id="profileAvatar">A</div>
+                        <div class="profile-details">
+                            <strong id="profileName">Administrator</strong>
+                            <span>Platform Admin</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <div class="admin-content">
+
+                <section class="page-section active" id="page-overview">
+
+                    <div class="welcome-section">
+                        <div>
+                            <span class="eyebrow">ADMINISTRATION CENTER</span>
+                            <h1>Good day, <span id="welcomeName">Administrator</span></h1>
+                            <p>Here's what's happening across your Carzawy platform.</p>
+                        </div>
+
+                        <div class="welcome-date">
+                            <span class="welcome-date-icon">◷</span>
+                            <span id="welcomeDate"></span>
+                        </div>
+                    </div>
+
+                    <div class="section-title-row">
+                        <div>
+                            <h2>Platform Overview</h2>
+                            <p>Real-time snapshot of your platform</p>
+                        </div>
+
+                        <button class="refresh-button" id="refreshDashboard">
+                            <span>↻</span> Refresh Data
+                        </button>
+                    </div>
+
+                    <div class="stats-grid">
+
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span class="stat-label">Total Users</span>
+                                <span class="stat-icon teal">♙</span>
+                            </div>
+                            <strong class="stat-value" id="statUsers">—</strong>
+                            <span class="stat-description">Registered accounts</span>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span class="stat-label">Active Listings</span>
+                                <span class="stat-icon gold">▤</span>
+                            </div>
+                            <strong class="stat-value" id="statListings">—</strong>
+                            <span class="stat-description">Published vehicles</span>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span class="stat-label">Dealerships</span>
+                                <span class="stat-icon purple">⌂</span>
+                            </div>
+                            <strong class="stat-value" id="statDealerships">—</strong>
+                            <span class="stat-description">Registered dealerships</span>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span class="stat-label">Pending Payments</span>
+                                <span class="stat-icon orange">◈</span>
+                            </div>
+                            <strong class="stat-value" id="statPayments">—</strong>
+                            <span class="stat-description">Awaiting review</span>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span class="stat-label">Part Requests</span>
+                                <span class="stat-icon blue">⚙</span>
+                            </div>
+                            <strong class="stat-value" id="statParts">—</strong>
+                            <span class="stat-description">Open requests</span>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span class="stat-label">Support Tickets</span>
+                                <span class="stat-icon red">✉</span>
+                            </div>
+                            <strong class="stat-value" id="statSupport">—</strong>
+                            <span class="stat-description">Unresolved tickets</span>
+                        </article>
+
+                    </div>
+
+                    <div class="overview-grid">
+
+                        <section class="content-card activity-card">
+                            <div class="card-heading">
+                                <div>
+                                    <h3>Recent Admin Activity</h3>
+                                    <p>Latest recorded administrative actions</p>
+                                </div>
+                                <button class="text-button" data-page="activity">View All</button>
+                            </div>
+
+                            <div class="activity-list" id="recentActivity">
+                                <div class="empty-state">Loading recent activity...</div>
+                            </div>
+                        </section>
+
+                        <section class="content-card system-card">
+                            <div class="card-heading">
+                                <div>
+                                    <h3>System Status</h3>
+                                    <p>Platform connectivity</p>
+                                </div>
+                                <span class="live-badge">LIVE</span>
+                            </div>
+
+                            <div class="system-item">
+                                <span>Database Connection</span>
+                                <strong id="databaseStatus" class="system-value">Checking...</strong>
+                            </div>
+
+                            <div class="system-item">
+                                <span>Authentication</span>
+                                <strong class="system-value success-text">Protected</strong>
+                            </div>
+
+                            <div class="system-item">
+                                <span>Admin Authorization</span>
+                                <strong class="system-value success-text">Verified</strong>
+                            </div>
+
+                            <div class="system-footer">
+                                <span class="status-indicator"></span>
+                                Carzawy is operational
+                            </div>
+                        </section>
+
+                    </div>
+
+                </section>
+
+                <section class="page-section placeholder-section" id="page-placeholder">
+                    <div class="placeholder-icon">◫</div>
+                    <span class="eyebrow">ADMINISTRATION MODULE</span>
+                    <h2 id="placeholderTitle">Coming Soon</h2>
+                    <p id="placeholderDescription">
+                        This management module will be available in the next development stage.
+                    </p>
+                </section>
+
+                <footer class="admin-footer">
+                    <span>© 2026 Carzawy. All rights reserved.</span>
+                    <span>Administration Panel <b>•</b> Secure Workspace</span>
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <div class="admin-toast" id="adminToast"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/core/supabase.js"></script>
+    <script type="module" src="/js/admin/dashboard.js"></script>
+
+</body>
+</html>
