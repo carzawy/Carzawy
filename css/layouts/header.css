@@ -1212,3 +1212,94 @@
 .account-dropdown-name {
     color: #F4F1EA !important;
 }
+
+.account-signout-item,
+.account-signout-item [data-account-label="signOut"] {
+    color: #D32F2F !important;
+}
+
+.account-signout-item .account-dropdown-icon {
+    color: #D32F2F !important;
+    background: rgba(211, 47, 47, 0.09) !important;
+}
+
+.account-signout-item:hover {
+    color: #B71C1C !important;
+    background: rgba(211, 47, 47, 0.07) !important;
+}
+
+.account-signout-item:hover .account-dropdown-icon {
+    color: #B71C1C !important;
+}
+
+.account-dropdown-divider {
+    border: 0;
+    border-top: 1px solid #A98532;
+    margin: 12px 11px;
+}
+
+.account-avatar img {
+    display: block !important;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 1;
+    visibility: visible;
+}
+
+
+
+/* =========================================
+   CARZAWY - SIGN OUT LOADING SCREEN
+========================================= */
+
+.signout-loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 25, 27, 0.48);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    opacity: 0;
+    animation: signoutFadeIn 0.35s ease forwards;
+}
+
+.signout-loading-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 38px 55px;
+    border: 1px solid rgba(194, 154, 43, 0.25);
+    border-radius: 20px;
+    background: rgba(25, 39, 41, 0.88);
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.3);
+}
+
+.signout-spinner {
+    width: 48px;
+    height: 48px;
+    border: 3px solid rgba(194, 154, 43, 0.2);
+    border-top-color: #D5AE4D;
+    border-radius: 50%;
+    animation: signoutSpin 0.8s linear infinite;
+}
+
+.signout-loading-text {
+    color: #F4F1EA;
+    font-family: 'Manrope', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+@keyframes signoutSpin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes signoutFadeIn {
+    to { opacity: 1; }
+}

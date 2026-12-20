@@ -12,6 +12,8 @@ import {
 
 const DEFAULT_AVATAR = "/assets/images/branding/default-avatar.jpg";
 
+let isSigningOut = false;
+
 export function renderHeader() {
     const container = document.querySelector("#site-header");
 
@@ -183,6 +185,8 @@ export function renderHeader() {
                                             <path d="m9 18 6-6-6-6"></path>
                                         </svg>
                                     </a>
+
+                                    <hr class="account-dropdown-divider">
 
                                     <!-- SIGN OUT -->
                                     <button
@@ -413,33 +417,70 @@ export function renderHeader() {
             });
         });
 
-    // Sign Out
+    // Sign Out with full-screen loading animation
     document.querySelectorAll("[data-sign-out]")
         .forEach(button => {
             button.addEventListener("click", async () => {
+
                 const client = window.supabaseClient;
 
-                if (!client || button.disabled) return;
+                if (!client || isSigningOut) return;
 
-                button.disabled = true;
+                isSigningOut = true;
+
+                // Disable all sign out buttons
+                document.querySelectorAll("[data-sign-out]")
+                    .forEach(btn => {
+                        btn.disabled = true;
+                    });
+
+                // Create full-screen loading overlay
+                const overlay = document.createElement("div");
+
+                overlay.className = "signout-loading-screen";
+
+                overlay.innerHTML = `
+                    <div class="signout-loading-content">
+                        <div class="signout-spinner"></div>
+                        <div class="signout-loading-text">
+                            Signing Out
+                        </div>
+                    </div>
+                `;
+
+                document.body.appendChild(overlay);
 
                 try {
                     const { error } = await client.auth.signOut();
 
                     if (error) throw error;
 
-                    window.location.href = "/pages/auth/login.html";
+                    // Keep loading screen visible briefly
+                    await new Promise(resolve => {
+                        setTimeout(resolve, 1500);
+                    });
+
+                    // Redirect to homepage
+                    window.location.href = "/";
 
                 } catch (error) {
                     console.error("Sign out error:", error);
+
+                    // Remove loading screen if sign out fails
+                    overlay.remove();
+
+                    isSigningOut = false;
+
+                    document.querySelectorAll("[data-sign-out]")
+                        .forEach(btn => {
+                            btn.disabled = false;
+                        });
 
                     alert(
                         getLanguage() === "ar"
                             ? "تعذر تسجيل الخروج. حاول مرة أخرى."
                             : "Could not sign out. Please try again."
                     );
-
-                    button.disabled = false;
                 }
             });
         });
