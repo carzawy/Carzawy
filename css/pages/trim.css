@@ -701,3 +701,79 @@
         transform: rotate(360deg);
     }
 }
+
+
+/* =========================================
+   CARZAWY - TRIM PAGE DARK MODE FIX
+========================================= */
+
+[data-theme="dark"] .trim-gallery-main,
+[data-theme="dark"] .trim-gallery-placeholder,
+[data-theme="dark"] .trim-gallery-thumb,
+[data-theme="dark"] .trim-spec-group,
+[data-theme="dark"] .trim-equipment-group,
+[data-theme="dark"] .trim-price-card {
+    background: #192729 !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+/* Tables */
+[data-theme="dark"] .trim-spec-group table,
+[data-theme="dark"] .trim-equipment-group table,
+[data-theme="dark"] .trim-spec-group th,
+[data-theme="dark"] .trim-spec-group td,
+[data-theme="dark"] .trim-equipment-group th,
+[data-theme="dark"] .trim-equipment-group td {
+    background-color: #192729 !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+/* Headings and labels */
+[data-theme="dark"] .trim-spec-group *,
+[data-theme="dark"] .trim-equipment-group *,
+[data-theme="dark"] .trim-price-card *,
+[data-theme="dark"] .trim-gallery-placeholder * {
+    color: #ffffff;
+}
+
+/* Secondary text */
+[data-theme="dark"] .trim-spec-group .secondary,
+[data-theme="dark"] .trim-equipment-group .secondary,
+[data-theme="dark"] .trim-price-card .secondary {
+    color: #b8c5c5 !important;
+}
+
+/* =========================================
+   TRIM COMPLETE GALLERY DARK BACKGROUND
+========================================= */
+
+[data-theme="dark"] .trim-gallery-section {
+    background: #192729 !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+[data-theme="dark"] .trim-gallery-section * {
+    border-color: rgba(255, 255, 255, 0.10);
+}
+
+/* TRIM GALLERY TABS - DARK MODE */
+
+[data-theme="dark"] .trim-gallery-tabs button,
+[data-theme="dark"] .trim-gallery-nav button {
+    background: #192729 !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Active / Selected Button */
+[data-theme="dark"] .trim-gallery-tabs button.active,
+[data-theme="dark"] .trim-gallery-nav button.active,
+[data-theme="dark"] .trim-gallery-tabs button[aria-selected="true"],
+[data-theme="dark"] .trim-gallery-nav button[aria-selected="true"] {
+    background: #C29A2B !important;
+    color: #ffffff !important;
+    border-color: #C29A2B !important;
+}
