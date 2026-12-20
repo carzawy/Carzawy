@@ -1,3 +1,4 @@
+
 import {
     getLanguage,
     setLanguage,
@@ -8,6 +9,8 @@ import {
     getTheme,
     toggleTheme
 } from "../core/theme.js";
+
+const DEFAULT_AVATAR = "/assets/images/branding/default-avatar.jpg";
 
 export function renderHeader() {
     const container = document.querySelector("#site-header");
@@ -46,30 +49,20 @@ export function renderHeader() {
                         aria-label="Change language"
                     >
                         <span class="language-switch-track">
-
                             <span class="language-switch-thumb">
-
-                                <img
-                                    src="/assets/images/flags/uk.png"
-                                    class="thumb-flag thumb-flag-en"
-                                    alt="English"
-                                >
-
-                                <img
-                                    src="/assets/images/flags/egypt.png"
-                                    class="thumb-flag thumb-flag-ar"
-                                    alt="Arabic"
-                                >
-
+                                <img src="/assets/images/flags/uk.png"
+                                     class="thumb-flag thumb-flag-en"
+                                     alt="English">
+                                <img src="/assets/images/flags/egypt.png"
+                                     class="thumb-flag thumb-flag-ar"
+                                     alt="Arabic">
                             </span>
 
                             <span class="language-switch-label label-ar">EN</span>
                             <span class="language-switch-label label-en">AR</span>
-
                         </span>
                     </button>
 
-                    <!-- Premium Theme Switch -->
                     <button
                         class="theme-toggle"
                         id="theme-toggle"
@@ -78,7 +71,6 @@ export function renderHeader() {
                         title="Toggle theme"
                     >
                         <span class="theme-toggle-thumb">
-
                             <svg class="theme-sun-icon" viewBox="0 0 24 24" aria-hidden="true">
                                 <circle cx="12" cy="12" r="4"></circle>
                                 <path d="M12 2v2"></path>
@@ -94,37 +86,126 @@ export function renderHeader() {
                             <svg class="theme-moon-icon" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>
                             </svg>
-
                         </span>
                     </button>
 
                     <div class="header-auth">
 
-                        <a
-                            href="/pages/auth/login.html"
-                            class="login-btn"
-                            data-i18n="signIn"
-                        ></a>
+                        <a href="/pages/auth/login.html"
+                           class="login-btn"
+                           data-i18n="signIn"></a>
 
-                        <a
-                            href="/pages/auth/register.html"
-                            class="register-btn"
-                            data-i18n="createAccount"
-                        ></a>
+                        <a href="/pages/auth/register.html"
+                           class="register-btn"
+                           data-i18n="createAccount"></a>
 
-                        <a
-                            href="/pages/account/my-account.html"
-                            class="account-btn"
-                            id="desktop-account-btn"
-                            hidden
-                        >
-                            <span class="account-avatar">
-                                <img alt="Account">
-                                <span class="account-avatar-fallback">👤</span>
-                            </span>
-                            <span class="account-label">My Account</span>
-                        </a>
+                        <!-- DESKTOP ACCOUNT MENU -->
+                        <div class="account-menu" id="desktop-account-menu" hidden>
 
+                            <button
+                                class="account-btn account-menu-trigger"
+                                id="desktop-account-btn"
+                                type="button"
+                                aria-expanded="false"
+                                aria-haspopup="true"
+                            >
+                                <span class="account-avatar">
+                                    <img src="${DEFAULT_AVATAR}" alt="Account">
+                                    <span class="account-avatar-fallback">👤</span>
+                                </span>
+
+                                <span class="account-label">My Account</span>
+
+                                <svg class="account-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="m7 10 5 5 5-5"></path>
+                                </svg>
+                            </button>
+
+                            <div class="account-dropdown"
+                                 id="desktop-account-dropdown"
+                                 hidden>
+
+                                <div class="account-dropdown-header">
+
+                                    <div class="account-dropdown-avatar">
+                                        <img src="${DEFAULT_AVATAR}" alt="Account">
+                                    </div>
+
+                                    <div class="account-dropdown-identity">
+                                        <span class="account-dropdown-welcome">
+                                            Welcome back
+                                        </span>
+
+                                        <strong class="account-dropdown-name"></strong>
+                                    </div>
+                                </div>
+
+                                <div class="account-dropdown-links">
+
+                                    <a href="/pages/account/my-account.html"
+                                       class="account-dropdown-item">
+
+                                        <span class="account-dropdown-icon">
+                                            <svg viewBox="0 0 24 24">
+                                                <circle cx="12" cy="8" r="4"></circle>
+                                                <path d="M5 21a7 7 0 0 1 14 0"></path>
+                                            </svg>
+                                        </span>
+
+                                        <span data-account-label="myAccount">
+                                            My Account
+                                        </span>
+
+                                        <svg class="account-item-arrow" viewBox="0 0 24 24">
+                                            <path d="m9 18 6-6-6-6"></path>
+                                        </svg>
+                                    </a>
+
+                                    <a href="/admin/index.html"
+                                       class="account-dropdown-item admin-dashboard-item"
+                                       data-admin-only
+                                       hidden>
+
+                                        <span class="account-dropdown-icon dashboard-icon">
+                                            <svg viewBox="0 0 24 24">
+                                                <rect x="3" y="3" width="8" height="8" rx="2"></rect>
+                                                <rect x="13" y="3" width="8" height="5" rx="2"></rect>
+                                                <rect x="13" y="10" width="8" height="11" rx="2"></rect>
+                                                <rect x="3" y="13" width="8" height="8" rx="2"></rect>
+                                            </svg>
+                                        </span>
+
+                                        <span data-account-label="dashboard">
+                                            Dashboard
+                                        </span>
+
+                                        <svg class="account-item-arrow" viewBox="0 0 24 24">
+                                            <path d="m9 18 6-6-6-6"></path>
+                                        </svg>
+                                    </a>
+
+                                    <!-- SIGN OUT -->
+                                    <button
+                                        type="button"
+                                        class="account-dropdown-item account-signout-item"
+                                        data-sign-out
+                                    >
+                                        <span class="account-dropdown-icon signout-icon">
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M10 17l5-5-5-5"></path>
+                                                <path d="M15 12H3"></path>
+                                                <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path>
+                                            </svg>
+                                        </span>
+
+                                        <span data-account-label="signOut">
+                                            Sign Out
+                                        </span>
+                                    </button>
+
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <button
@@ -143,6 +224,7 @@ export function renderHeader() {
             </div>
 
             <nav class="mobile-navigation" id="mobile-navigation">
+
                 <a href="/" data-i18n="home"></a>
                 <a href="/pages/cars/new-cars.html" data-i18n="newCars"></a>
                 <a href="/pages/marketplace/used-cars.html" data-i18n="usedCars"></a>
@@ -155,18 +237,115 @@ export function renderHeader() {
                     <a href="/pages/auth/login.html" data-i18n="signIn"></a>
                     <a href="/pages/auth/register.html" data-i18n="createAccount"></a>
 
-                    <a
-                        href="/pages/account/my-account.html"
-                        class="account-btn"
-                        id="mobile-account-btn"
-                        hidden
-                    >
-                        <span class="account-avatar">
-                            <img alt="Account">
-                            <span class="account-avatar-fallback">👤</span>
-                        </span>
-                        <span class="account-label">My Account</span>
-                    </a>
+                    <!-- MOBILE ACCOUNT MENU -->
+                    <div class="account-menu mobile-account-menu"
+                         id="mobile-account-menu"
+                         hidden>
+
+                        <button
+                            class="account-btn account-menu-trigger"
+                            id="mobile-account-btn"
+                            type="button"
+                            aria-expanded="false"
+                            aria-haspopup="true"
+                        >
+                            <span class="account-avatar">
+                                <img src="${DEFAULT_AVATAR}" alt="Account">
+                                <span class="account-avatar-fallback">👤</span>
+                            </span>
+
+                            <span class="account-label">My Account</span>
+
+                            <svg class="account-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="m7 10 5 5 5-5"></path>
+                            </svg>
+                        </button>
+
+                        <div class="account-dropdown"
+                             id="mobile-account-dropdown"
+                             hidden>
+
+                            <div class="account-dropdown-header">
+
+                                <div class="account-dropdown-avatar">
+                                    <img src="${DEFAULT_AVATAR}" alt="Account">
+                                </div>
+
+                                <div class="account-dropdown-identity">
+                                    <span class="account-dropdown-welcome">
+                                        Welcome back
+                                    </span>
+
+                                    <strong class="account-dropdown-name"></strong>
+                                </div>
+                            </div>
+
+                            <div class="account-dropdown-links">
+
+                                <a href="/pages/account/my-account.html"
+                                   class="account-dropdown-item">
+
+                                    <span class="account-dropdown-icon">
+                                        <svg viewBox="0 0 24 24">
+                                            <circle cx="12" cy="8" r="4"></circle>
+                                            <path d="M5 21a7 7 0 0 1 14 0"></path>
+                                        </svg>
+                                    </span>
+
+                                    <span data-account-label="myAccount">
+                                        My Account
+                                    </span>
+
+                                    <svg class="account-item-arrow" viewBox="0 0 24 24">
+                                        <path d="m9 18 6-6-6-6"></path>
+                                    </svg>
+                                </a>
+
+                                <a href="/admin/index.html"
+                                   class="account-dropdown-item admin-dashboard-item"
+                                   data-admin-only
+                                   hidden>
+
+                                    <span class="account-dropdown-icon dashboard-icon">
+                                        <svg viewBox="0 0 24 24">
+                                            <rect x="3" y="3" width="8" height="8" rx="2"></rect>
+                                            <rect x="13" y="3" width="8" height="5" rx="2"></rect>
+                                            <rect x="13" y="10" width="8" height="11" rx="2"></rect>
+                                            <rect x="3" y="13" width="8" height="8" rx="2"></rect>
+                                        </svg>
+                                    </span>
+
+                                    <span data-account-label="dashboard">
+                                        Dashboard
+                                    </span>
+
+                                    <svg class="account-item-arrow" viewBox="0 0 24 24">
+                                        <path d="m9 18 6-6-6-6"></path>
+                                    </svg>
+                                </a>
+
+                                <!-- SIGN OUT -->
+                                <button
+                                    type="button"
+                                    class="account-dropdown-item account-signout-item"
+                                    data-sign-out
+                                >
+                                    <span class="account-dropdown-icon signout-icon">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M10 17l5-5-5-5"></path>
+                                            <path d="M15 12H3"></path>
+                                            <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path>
+                                        </svg>
+                                    </span>
+
+                                    <span data-account-label="signOut">
+                                        Sign Out
+                                    </span>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
 
                 </div>
             </nav>
@@ -175,30 +354,34 @@ export function renderHeader() {
 
     applyTranslations();
     updateHeaderControls();
+    updateAccountLabels();
 
-    // Check current authentication state
     updateAuthUI();
 
-    // Listen for login and logout changes
     if (window.supabaseClient) {
         window.supabaseClient.auth.onAuthStateChange(() => {
             updateAuthUI();
         });
     }
 
+    // Language
     document.getElementById("language-toggle")
         .addEventListener("click", () => {
             setLanguage(getLanguage() === "en" ? "ar" : "en");
+
+            applyTranslations();
             updateHeaderControls();
             updateAccountLabels();
         });
 
+    // Theme
     document.getElementById("theme-toggle")
         .addEventListener("click", () => {
             toggleTheme();
             updateHeaderControls();
         });
 
+    // Mobile navigation
     document.getElementById("mobile-menu-toggle")
         .addEventListener("click", () => {
             const menu = document.getElementById("mobile-navigation");
@@ -210,15 +393,82 @@ export function renderHeader() {
             button.setAttribute("aria-expanded", String(isOpen));
         });
 
+    // Account dropdowns
+    document.querySelectorAll(".account-menu-trigger")
+        .forEach(button => {
+            button.addEventListener("click", event => {
+                event.stopPropagation();
+
+                const menu = button.closest(".account-menu");
+                const dropdown = menu.querySelector(".account-dropdown");
+
+                const shouldOpen = dropdown.hidden;
+
+                closeAccountDropdowns();
+
+                dropdown.hidden = !shouldOpen;
+                button.setAttribute("aria-expanded", String(shouldOpen));
+
+                menu.classList.toggle("is-open", shouldOpen);
+            });
+        });
+
+    // Sign Out
+    document.querySelectorAll("[data-sign-out]")
+        .forEach(button => {
+            button.addEventListener("click", async () => {
+                const client = window.supabaseClient;
+
+                if (!client || button.disabled) return;
+
+                button.disabled = true;
+
+                try {
+                    const { error } = await client.auth.signOut();
+
+                    if (error) throw error;
+
+                    window.location.href = "/pages/auth/login.html";
+
+                } catch (error) {
+                    console.error("Sign out error:", error);
+
+                    alert(
+                        getLanguage() === "ar"
+                            ? "تعذر تسجيل الخروج. حاول مرة أخرى."
+                            : "Could not sign out. Please try again."
+                    );
+
+                    button.disabled = false;
+                }
+            });
+        });
+
+    // Close dropdown when clicking outside
+    document.addEventListener("click", event => {
+        if (!event.target.closest(".account-menu")) {
+            closeAccountDropdowns();
+        }
+    });
+
+    // Close dropdown with Escape
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            closeAccountDropdowns();
+        }
+    });
+
+    // Close mobile navigation when a link is clicked
     document.getElementById("mobile-navigation")
         .querySelectorAll("a")
         .forEach(link => {
             link.addEventListener("click", () => {
-                document.getElementById("mobile-navigation")
-                    .classList.remove("active");
+                closeAccountDropdowns();
 
+                const menu = document.getElementById("mobile-navigation");
                 const button = document.getElementById("mobile-menu-toggle");
 
+                menu.classList.remove("active");
                 button.classList.remove("active");
                 button.setAttribute("aria-expanded", "false");
             });
@@ -245,11 +495,9 @@ export function renderHeader() {
 
         if (currentScrollY <= 5 || isMenuOpen) {
             header.classList.remove("header-hidden");
-        }
-        else if (currentScrollY > lastScrollY) {
+        } else if (currentScrollY > lastScrollY) {
             header.classList.add("header-hidden");
-        }
-        else if (currentScrollY < lastScrollY) {
+        } else if (currentScrollY < lastScrollY) {
             header.classList.remove("header-hidden");
         }
 
@@ -257,6 +505,103 @@ export function renderHeader() {
 
     }, { passive: true });
 }
+
+
+// =========================================
+// ACCOUNT DROPDOWN
+// =========================================
+
+function closeAccountDropdowns() {
+    document.querySelectorAll(".account-menu").forEach(menu => {
+        const dropdown = menu.querySelector(".account-dropdown");
+        const button = menu.querySelector(".account-menu-trigger");
+
+        if (dropdown) dropdown.hidden = true;
+
+        if (button) {
+            button.setAttribute("aria-expanded", "false");
+        }
+
+        menu.classList.remove("is-open");
+    });
+}
+
+
+// =========================================
+// ACCOUNT NAME
+// =========================================
+
+function getAccountName(user) {
+    const metadata = user?.user_metadata || {};
+
+    const fullName =
+        metadata.full_name ||
+        metadata.name ||
+        metadata.display_name ||
+        metadata.displayName;
+
+    if (fullName && String(fullName).trim()) {
+        return String(fullName).trim();
+    }
+
+    const firstName =
+        metadata.first_name ||
+        metadata.firstName ||
+        "";
+
+    const lastName =
+        metadata.last_name ||
+        metadata.lastName ||
+        "";
+
+    const combinedName = `${firstName} ${lastName}`.trim();
+
+    if (combinedName) {
+        return combinedName;
+    }
+
+    return user?.email?.split("@")[0] || "Account";
+}
+
+
+// =========================================
+// ACCOUNT AVATARS
+// =========================================
+
+function setAccountAvatar(image, avatarUrl) {
+    if (!image) return;
+
+    image.onerror = () => {
+        if (image.src.endsWith(DEFAULT_AVATAR)) {
+            image.onerror = null;
+
+            const fallback = image
+                .closest(".account-avatar")
+                ?.querySelector(".account-avatar-fallback");
+
+            if (fallback) fallback.style.display = "flex";
+
+            return;
+        }
+
+        image.src = DEFAULT_AVATAR;
+    };
+
+    image.src = avatarUrl || DEFAULT_AVATAR;
+
+    const fallback = image
+        .closest(".account-avatar")
+        ?.querySelector(".account-avatar-fallback");
+
+    if (fallback) {
+        fallback.style.display = "none";
+    }
+}
+
+
+// =========================================
+// AUTHENTICATION UI
+// =========================================
 
 async function updateAuthUI() {
     const client = window.supabaseClient;
@@ -269,7 +614,10 @@ async function updateAuthUI() {
     if (!desktopAuth || !mobileAuth) return;
 
     try {
-        const { data: { session }, error } = await client.auth.getSession();
+        const {
+            data: { session },
+            error
+        } = await client.auth.getSession();
 
         if (error) throw error;
 
@@ -288,48 +636,71 @@ async function updateAuthUI() {
             link.hidden = isLoggedIn;
         });
 
-        const accountButtons = [
-            document.getElementById("desktop-account-btn"),
-            document.getElementById("mobile-account-btn")
+        const accountMenus = [
+            document.getElementById("desktop-account-menu"),
+            document.getElementById("mobile-account-menu")
         ];
 
-        accountButtons.forEach(button => {
-            if (button) button.hidden = !isLoggedIn;
+        accountMenus.forEach(menu => {
+            if (menu) menu.hidden = !isLoggedIn;
         });
 
-        if (!isLoggedIn) return;
+        if (!isLoggedIn) {
+            closeAccountDropdowns();
+
+            document.querySelectorAll("[data-admin-only]").forEach(element => {
+                element.hidden = true;
+            });
+
+            return;
+        }
 
         const user = session.user;
 
         let avatarUrl = user.user_metadata?.avatar_url || "";
+        let userRole = "";
 
-        // Get the latest avatar from the user's profile
-        const { data: profile } = await client
+        // Load latest profile data
+        const { data: profile, error: profileError } = await client
             .from("profiles")
-            .select("avatar_url")
+            .select("avatar_url, role")
             .eq("id", user.id)
             .maybeSingle();
+
+        if (profileError) {
+            console.error("Could not load account profile:", profileError);
+        }
 
         if (profile?.avatar_url) {
             avatarUrl = profile.avatar_url;
         }
 
-        accountButtons.forEach(button => {
-            if (!button) return;
+        if (profile?.role) {
+            userRole = profile.role;
+        }
 
-            const image = button.querySelector(".account-avatar img");
-            const fallback = button.querySelector(".account-avatar-fallback");
+        const isAdmin = userRole === "admin";
 
-            const defaultAvatar = "/assets/images/branding/default-avatar.jpg";
+        // Dashboard visibility
+        document.querySelectorAll("[data-admin-only]")
+            .forEach(element => {
+                element.hidden = !isAdmin;
+            });
 
-            image.onerror = () => {
-                image.onerror = null;
-                image.src = defaultAvatar;
-            };
+        // Display account name
+        const accountName = getAccountName(user);
 
-            image.src = avatarUrl || defaultAvatar;
-            image.style.display = "block";
-            fallback.style.display = "none";
+        document.querySelectorAll(".account-dropdown-name")
+            .forEach(element => {
+                element.textContent = accountName;
+                element.title = user.email || "";
+            });
+
+        // Account avatars: header and dropdown, desktop and mobile
+        document.querySelectorAll(
+            ".account-avatar img, .account-dropdown-avatar img"
+        ).forEach(image => {
+            setAccountAvatar(image, avatarUrl);
         });
 
         updateAccountLabels();
@@ -339,15 +710,46 @@ async function updateAuthUI() {
     }
 }
 
-function updateAccountLabels() {
-    const label = getLanguage() === "ar"
-        ? "حسابي"
-        : "My Account";
 
-    document.querySelectorAll(".account-label").forEach(element => {
-        element.textContent = label;
-    });
+// =========================================
+// ACCOUNT LABELS
+// =========================================
+
+function updateAccountLabels() {
+    const language = getLanguage();
+
+    const labels = {
+        myAccount: language === "ar" ? "حسابي" : "My Account",
+        dashboard: language === "ar" ? "لوحة التحكم" : "Dashboard",
+        signOut: language === "ar" ? "تسجيل الخروج" : "Sign Out"
+    };
+
+    document.querySelectorAll("[data-account-label]")
+        .forEach(element => {
+            const key = element.dataset.accountLabel;
+
+            if (labels[key]) {
+                element.textContent = labels[key];
+            }
+        });
+
+    document.querySelectorAll(".account-dropdown-welcome")
+        .forEach(element => {
+            element.textContent = language === "ar"
+                ? "أهلاً بعودتك"
+                : "Welcome back";
+        });
+
+    document.querySelectorAll(".account-dropdown")
+        .forEach(dropdown => {
+            dropdown.dir = language === "ar" ? "rtl" : "ltr";
+        });
 }
+
+
+// =========================================
+// HEADER CONTROLS
+// =========================================
 
 function updateHeaderControls() {
     const language = getLanguage();
