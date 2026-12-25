@@ -1,8 +1,8 @@
 
-/* =========================================
-   CARZAWY - ADMIN DASHBOARD
-   OVERVIEW & AUTHENTICATION
-========================================= */
+/* =========================================================
+   CARZAWY ADMIN DASHBOARD
+   OVERVIEW • AUTHENTICATION • ANALYTICS
+========================================================= */
 
 const supabase = window.supabaseClient;
 const LOGIN_URL = "/pages/auth/login.html";
@@ -17,9 +17,15 @@ const elements = {
 
 let currentAdmin = null;
 
-/* =========================================
+const chartInstances = {
+    activity: null,
+    distribution: null
+};
+
+
+/* =========================================================
    HELPERS
-========================================= */
+========================================================= */
 
 function showToast(message, type = "success") {
     const toast = elements.toast;
@@ -34,9 +40,11 @@ function showToast(message, type = "success") {
     }, 3500);
 }
 
+
 function formatNumber(value) {
     return Number(value || 0).toLocaleString("en-US");
 }
+
 
 function formatDate(date) {
     return new Intl.DateTimeFormat("en-US", {
@@ -45,6 +53,7 @@ function formatDate(date) {
         year: "numeric"
     }).format(date);
 }
+
 
 function formatDateTime(date) {
     if (!date) return "Unknown date";
@@ -64,6 +73,7 @@ function formatDateTime(date) {
     }).format(parsedDate);
 }
 
+
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, character => ({
         "&": "&amp;",
@@ -74,18 +84,36 @@ function escapeHTML(value) {
     })[character]);
 }
 
+
 function showDashboard() {
     elements.loading.style.display = "none";
     elements.app.hidden = false;
 }
 
+
 function redirectToLogin() {
     window.location.replace(LOGIN_URL);
 }
 
-/* =========================================
+
+function getThemeColors() {
+    const isDark = document.body.classList.contains("dark-theme");
+
+    return {
+        text: isDark ? "#D5E0DF" : "#526365",
+        muted: isDark ? "#91A4A3" : "#879594",
+        grid: isDark ? "rgba(255,255,255,0.08)" : "rgba(10,59,66,0.09)",
+        tooltipBackground: isDark ? "#192729" : "#FFFFFF",
+        tooltipText: isDark ? "#F4F1EA" : "#20292A",
+        gold: "#C29A2B",
+        teal: "#0A3B42"
+    };
+}
+
+
+/* =========================================================
    AUTHENTICATION & ADMIN AUTHORIZATION
-========================================= */
+========================================================= */
 
 async function verifyAdmin() {
     if (!supabase) {
@@ -114,7 +142,10 @@ async function verifyAdmin() {
 
     if (profileError) {
         console.error("Admin profile verification:", profileError);
-        throw new Error("Unable to verify administrator permissions.");
+
+        throw new Error(
+            "Unable to verify administrator permissions."
+        );
     }
 
     if (
@@ -137,9 +168,10 @@ async function verifyAdmin() {
     return true;
 }
 
-/* =========================================
+
+/* =========================================================
    ADMIN PROFILE
-========================================= */
+========================================================= */
 
 function renderAdminProfile() {
     const name = currentAdmin.name;
@@ -151,10 +183,10 @@ function renderAdminProfile() {
         name.trim().charAt(0).toUpperCase() || "A";
 }
 
-/* =========================================
-   DASHBOARD STATISTICS
-========================================= */
 
+/* =========================================================
+   DATABASE COUNT HELPER
+========================================================= */
 
 async function getCount(table, configureQuery) {
     let query = supabase
@@ -168,17 +200,15 @@ async function getCount(table, configureQuery) {
         query = configureQuery(query);
     }
 
-    const { count, error, status, statusText } = await query;
+    const { count, error, status } = await query;
 
     if (error) {
-        console.log("PAYMENT ERROR DETAILS:", JSON.stringify(error, null, 2));
         console.error(`Statistics error (${table}):`, {
             code: error.code,
             message: error.message,
             details: error.details,
             hint: error.hint,
-            status,
-            statusText
+            status
         });
 
         return {
@@ -193,32 +223,31 @@ async function getCount(table, configureQuery) {
     };
 }
 
+
+/* =========================================================
+   DASHBOARD STATISTICS
+========================================================= */
+
 async function loadStatistics() {
     const queries = [
-        // Registered users excluding deleted accounts
         getCount("profiles", query =>
             query.is("deleted_at", null)
         ),
 
-        // Published vehicle listings
         getCount("listings", query =>
             query.eq("status", "published")
         ),
 
-        // Registered dealerships
         getCount("dealerships"),
 
-        // Payments awaiting admin review
         getCount("payment_transactions", query =>
             query.in("status", ["pending", "under_review"])
         ),
 
-        // Open spare-part requests
         getCount("part_requests", query =>
             query.in("status", ["open", "quoted"])
         ),
 
-        // Unresolved support tickets
         getCount("support_tickets", query =>
             query.in("status", [
                 "open",
@@ -261,9 +290,549 @@ async function loadStatistics() {
     };
 }
 
-/* =========================================
+
+/* =========================================================
+   CHART LOADING STATES
+========================================================= */
+
+function setChartLoading(elementId, message, visible = true) {
+    const element = document.getElementById(elementId);
+
+    if (!element) return;
+
+    element.textContent = message;
+    element.style.display = visible ? "flex" : "none";
+}
+
+
+function showChartError(elementId, message) {
+    setChartLoading(elementId, message, true);
+}
+
+
+/* =========================================================
+   PLATFORM ACTIVITY DATA
+   LAST 7 DAYS
+========================================================= */
+
+function getLocalDayRange(date) {
+    const start = new Date(date);
+
+    start.setHours(0, 0, 0, 0);
+
+    const end = new Date(start);
+    end.setDate(end.getDate() + 1);
+
+    return {
+        start: start.toISOString(),
+        end: end.toISOString()
+    };
+}
+
+
+async function loadPlatformActivityData() {
+    const days = [];
+
+    const today = new Date();
+
+    for (let i = 6; i >= 0; i--) {
+        const date = new Date(today);
+
+        date.setDate(today.getDate() - i);
+
+        const range = getLocalDayRange(date);
+
+        days.push({
+            date,
+            label: new Intl.DateTimeFormat("en-US", {
+                weekday: "short"
+            }).format(date),
+            start: range.start,
+            end: range.end
+        });
+    }
+
+    const results = await Promise.all(
+        days.map(day =>
+            getCount("listings", query =>
+                query
+                    .gte("created_at", day.start)
+                    .lt("created_at", day.end)
+            )
+        )
+    );
+
+    if (results.some(result => result.error)) {
+        throw new Error(
+            "Unable to retrieve listing activity from the database."
+        );
+    }
+
+    return {
+        labels: days.map(day => day.label),
+        values: results.map(result => result.value)
+    };
+}
+
+
+/* =========================================================
+   LISTING DISTRIBUTION DATA
+========================================================= */
+
+const listingStatuses = [
+    {
+        value: "published",
+        label: "Published"
+    },
+    {
+        value: "pending",
+        label: "Pending"
+    },
+    {
+        value: "draft",
+        label: "Draft"
+    },
+    {
+        value: "sold",
+        label: "Sold"
+    },
+    {
+        value: "rejected",
+        label: "Rejected"
+    },
+    {
+        value: "archived",
+        label: "Archived"
+    },
+    {
+        value: "expired",
+        label: "Expired"
+    }
+];
+
+
+async function loadListingDistributionData() {
+    const results = await Promise.all(
+        listingStatuses.map(status =>
+            getCount("listings", query =>
+                query.eq("status", status.value)
+            )
+        )
+    );
+
+    if (results.some(result => result.error)) {
+        throw new Error(
+            "Unable to retrieve listing status information."
+        );
+    }
+
+    return {
+        labels: listingStatuses.map(status => status.label),
+        values: results.map(result => result.value)
+    };
+}
+
+
+/* =========================================================
+   CHART CONFIGURATION
+========================================================= */
+
+function createActivityChart(data) {
+    const canvas = document.getElementById(
+        "platformActivityChart"
+    );
+
+    if (!canvas || !window.Chart) {
+        throw new Error("Chart.js is unavailable.");
+    }
+
+    if (chartInstances.activity) {
+        chartInstances.activity.destroy();
+    }
+
+    const colors = getThemeColors();
+
+    chartInstances.activity = new Chart(canvas, {
+        type: "line",
+
+        data: {
+            labels: data.labels,
+
+            datasets: [
+                {
+                    label: "New Listings",
+
+                    data: data.values,
+
+                    borderColor: colors.gold,
+                    backgroundColor: "rgba(194,154,43,0.12)",
+
+                    borderWidth: 3,
+
+                    pointBackgroundColor: colors.gold,
+                    pointBorderColor: "#FFFFFF",
+                    pointBorderWidth: 2,
+                    pointRadius: 5,
+                    pointHoverRadius: 7,
+
+                    tension: 0.38,
+                    fill: true
+                }
+            ]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            interaction: {
+                intersect: false,
+                mode: "index"
+            },
+
+            plugins: {
+                legend: {
+                    display: false
+                },
+
+                tooltip: {
+                    backgroundColor: colors.tooltipBackground,
+                    titleColor: colors.tooltipText,
+                    bodyColor: colors.tooltipText,
+
+                    borderColor: colors.grid,
+                    borderWidth: 1,
+
+                    padding: 12,
+
+                    displayColors: false
+                }
+            },
+
+            scales: {
+                x: {
+                    grid: {
+                        display: false
+                    },
+
+                    border: {
+                        display: false
+                    },
+
+                    ticks: {
+                        color: colors.muted,
+                        font: {
+                            family: "Manrope",
+                            size: 11
+                        }
+                    }
+                },
+
+                y: {
+                    beginAtZero: true,
+
+                    ticks: {
+                        precision: 0,
+                        color: colors.muted,
+                        font: {
+                            family: "Manrope",
+                            size: 11
+                        }
+                    },
+
+                    grid: {
+                        color: colors.grid,
+                        drawBorder: false
+                    },
+
+                    border: {
+                        display: false,
+                        dash: [4, 4]
+                    }
+                }
+            }
+        }
+    });
+}
+
+
+/* =========================================================
+   LISTING DISTRIBUTION CHART
+========================================================= */
+
+function createDistributionChart(data) {
+    const canvas = document.getElementById(
+        "listingDistributionChart"
+    );
+
+    if (!canvas || !window.Chart) {
+        throw new Error("Chart.js is unavailable.");
+    }
+
+    if (chartInstances.distribution) {
+        chartInstances.distribution.destroy();
+    }
+
+    const colors = getThemeColors();
+
+    const hasData = data.values.some(value => value > 0);
+
+    if (!hasData) {
+        setChartLoading(
+            "listingChartLoading",
+            "No vehicle listings available yet.",
+            true
+        );
+
+        return;
+    }
+
+    chartInstances.distribution = new Chart(canvas, {
+        type: "doughnut",
+
+        data: {
+            labels: data.labels,
+
+            datasets: [
+                {
+                    data: data.values,
+
+                    backgroundColor: [
+                        "#0A7C70",
+                        "#D49B35",
+                        "#6686D8",
+                        "#8B70BD",
+                        "#C65D5D",
+                        "#839392",
+                        "#B1A78E"
+                    ],
+
+                    borderColor: document.body.classList.contains("dark-theme")
+                        ? "#192729"
+                        : "#FFFFFF",
+
+                    borderWidth: 3,
+                    hoverOffset: 7
+                }
+            ]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            cutout: "70%",
+
+            plugins: {
+                legend: {
+                    position: "bottom",
+
+                    labels: {
+                        color: colors.text,
+
+                        padding: 15,
+
+                        usePointStyle: true,
+                        pointStyle: "circle",
+
+                        boxWidth: 8,
+                        boxHeight: 8,
+
+                        font: {
+                            family: "Manrope",
+                            size: 10
+                        }
+                    }
+                },
+
+                tooltip: {
+                    backgroundColor: colors.tooltipBackground,
+                    titleColor: colors.tooltipText,
+                    bodyColor: colors.tooltipText,
+
+                    borderColor: colors.grid,
+                    borderWidth: 1,
+
+                    padding: 12
+                }
+            }
+        }
+    });
+}
+
+
+/* =========================================================
+   ANALYTICS THEME UPDATE
+========================================================= */
+
+function updateChartsTheme() {
+    const colors = getThemeColors();
+
+    if (chartInstances.activity) {
+        const chart = chartInstances.activity;
+
+        chart.options.scales.x.ticks.color = colors.muted;
+        chart.options.scales.y.ticks.color = colors.muted;
+        chart.options.scales.y.grid.color = colors.grid;
+
+        chart.options.plugins.tooltip.backgroundColor =
+            colors.tooltipBackground;
+
+        chart.options.plugins.tooltip.titleColor =
+            colors.tooltipText;
+
+        chart.options.plugins.tooltip.bodyColor =
+            colors.tooltipText;
+
+        chart.update();
+    }
+
+    if (chartInstances.distribution) {
+        const chart = chartInstances.distribution;
+
+        chart.options.plugins.legend.labels.color = colors.text;
+
+        chart.options.plugins.tooltip.backgroundColor =
+            colors.tooltipBackground;
+
+        chart.options.plugins.tooltip.titleColor =
+            colors.tooltipText;
+
+        chart.options.plugins.tooltip.bodyColor =
+            colors.tooltipText;
+
+        chart.data.datasets[0].borderColor =
+            document.body.classList.contains("dark-theme")
+                ? "#192729"
+                : "#FFFFFF";
+
+        chart.update();
+    }
+}
+
+
+/* =========================================================
+   LOAD ANALYTICS CHARTS
+========================================================= */
+
+async function loadAnalyticsCharts() {
+    if (!window.Chart) {
+        showChartError(
+            "platformChartLoading",
+            "Chart library could not be loaded."
+        );
+
+        showChartError(
+            "listingChartLoading",
+            "Chart library could not be loaded."
+        );
+
+        return false;
+    }
+
+    setChartLoading(
+        "platformChartLoading",
+        "Loading platform activity..."
+    );
+
+    setChartLoading(
+        "listingChartLoading",
+        "Loading listing distribution..."
+    );
+
+    const results = await Promise.allSettled([
+        loadPlatformActivityData(),
+        loadListingDistributionData()
+    ]);
+
+    let success = true;
+
+    // Platform Activity
+    if (results[0].status === "fulfilled") {
+        try {
+            createActivityChart(results[0].value);
+
+            setChartLoading(
+                "platformChartLoading",
+                "",
+                false
+            );
+
+        } catch (error) {
+            console.error("Platform chart rendering:", error);
+
+            showChartError(
+                "platformChartLoading",
+                "Unable to display platform activity."
+            );
+
+            success = false;
+        }
+
+    } else {
+        console.error(
+            "Platform activity loading:",
+            results[0].reason
+        );
+
+        showChartError(
+            "platformChartLoading",
+            "Unable to load platform activity."
+        );
+
+        success = false;
+    }
+
+
+    // Listing Distribution
+    if (results[1].status === "fulfilled") {
+        try {
+            createDistributionChart(results[1].value);
+
+            const hasData = results[1].value.values.some(
+                value => value > 0
+            );
+
+            if (hasData) {
+                setChartLoading(
+                    "listingChartLoading",
+                    "",
+                    false
+                );
+            }
+
+        } catch (error) {
+            console.error("Listing chart rendering:", error);
+
+            showChartError(
+                "listingChartLoading",
+                "Unable to display listing distribution."
+            );
+
+            success = false;
+        }
+
+    } else {
+        console.error(
+            "Listing distribution loading:",
+            results[1].reason
+        );
+
+        showChartError(
+            "listingChartLoading",
+            "Unable to load listing distribution."
+        );
+
+        success = false;
+    }
+
+    return success;
+}
+
+
+/* =========================================================
    RECENT ADMIN ACTIVITY
-========================================= */
+========================================================= */
 
 function formatActivityDetails(details) {
     if (!details) return "";
@@ -272,12 +841,21 @@ function formatActivityDetails(details) {
 
     if (typeof details === "string") {
         value = details;
+
     } else {
         try {
             value = Object.entries(details)
                 .slice(0, 3)
-                .map(([key, item]) => `${key}: ${item}`)
+                .map(([key, item]) => {
+                    const formattedItem =
+                        typeof item === "object" && item !== null
+                            ? JSON.stringify(item)
+                            : String(item);
+
+                    return `${key}: ${formattedItem}`;
+                })
                 .join(" · ");
+
         } catch {
             value = "";
         }
@@ -287,6 +865,7 @@ function formatActivityDetails(details) {
 
     return escapeHTML(value.slice(0, 150));
 }
+
 
 async function loadRecentActivity() {
     const container = document.getElementById("recentActivity");
@@ -328,7 +907,9 @@ async function loadRecentActivity() {
 
                 <div class="activity-text">
                     <strong>${action} · ${entity}</strong>
+
                     ${details ? `<small>${details}</small>` : ""}
+
                     <small>${date}</small>
                 </div>
             </div>
@@ -338,9 +919,10 @@ async function loadRecentActivity() {
     return true;
 }
 
-/* =========================================
+
+/* =========================================================
    DASHBOARD REFRESH
-========================================= */
+========================================================= */
 
 async function refreshDashboard() {
     const button = document.getElementById("refreshDashboard");
@@ -349,16 +931,26 @@ async function refreshDashboard() {
     button.style.opacity = ".6";
 
     try {
-        const [statisticsResult, activityResult] = await Promise.all([
+        const [
+            statisticsResult,
+            activityResult,
+            chartsResult
+        ] = await Promise.all([
             loadStatistics(),
-            loadRecentActivity()
+            loadRecentActivity(),
+            loadAnalyticsCharts()
         ]);
 
-        if (!statisticsResult.success || !activityResult) {
+        if (
+            !statisticsResult.success ||
+            !activityResult ||
+            !chartsResult
+        ) {
             showToast(
                 "Some dashboard data could not be loaded.",
                 "error"
             );
+
             return;
         }
 
@@ -366,7 +958,11 @@ async function refreshDashboard() {
 
     } catch (error) {
         console.error("Dashboard refresh:", error);
-        showToast("Unable to refresh dashboard data.", "error");
+
+        showToast(
+            "Unable to refresh dashboard data.",
+            "error"
+        );
 
     } finally {
         button.disabled = false;
@@ -374,9 +970,10 @@ async function refreshDashboard() {
     }
 }
 
-/* =========================================
+
+/* =========================================================
    NAVIGATION
-========================================= */
+========================================================= */
 
 const pageNames = {
     overview: "Overview",
@@ -392,6 +989,7 @@ const pageNames = {
     settings: "Platform Settings",
     activity: "Admin Activity"
 };
+
 
 function navigateTo(page) {
     const title = pageNames[page];
@@ -413,6 +1011,7 @@ function navigateTo(page) {
     if (page === "overview") {
         overview.classList.add("active");
         placeholder.classList.remove("active");
+
     } else {
         overview.classList.remove("active");
         placeholder.classList.add("active");
@@ -426,23 +1025,26 @@ function navigateTo(page) {
     closeMobileSidebar();
 }
 
-/* =========================================
+
+/* =========================================================
    MOBILE SIDEBAR
-========================================= */
+========================================================= */
 
 function openMobileSidebar() {
     elements.sidebar.classList.add("open");
     elements.overlay.classList.add("show");
 }
 
+
 function closeMobileSidebar() {
     elements.sidebar.classList.remove("open");
     elements.overlay.classList.remove("show");
 }
 
-/* =========================================
+
+/* =========================================================
    THEME
-========================================= */
+========================================================= */
 
 function initializeTheme() {
     const savedTheme = localStorage.getItem("carzawy-admin-theme");
@@ -458,12 +1060,15 @@ function initializeTheme() {
             "carzawy-admin-theme",
             isDark ? "dark" : "light"
         );
+
+        updateChartsTheme();
     });
 }
 
-/* =========================================
+
+/* =========================================================
    DATE
-========================================= */
+========================================================= */
 
 function initializeDate() {
     const today = new Date();
@@ -475,9 +1080,10 @@ function initializeDate() {
         formatDate(today);
 }
 
-/* =========================================
+
+/* =========================================================
    DATABASE STATUS
-========================================= */
+========================================================= */
 
 async function checkDatabaseStatus() {
     const status = document.getElementById("databaseStatus");
@@ -506,9 +1112,10 @@ async function checkDatabaseStatus() {
     return true;
 }
 
-/* =========================================
+
+/* =========================================================
    EVENT LISTENERS
-========================================= */
+========================================================= */
 
 function initializeEvents() {
     document.querySelectorAll("[data-page]").forEach(button => {
@@ -564,21 +1171,23 @@ function initializeEvents() {
     });
 }
 
-/* =========================================
+
+/* =========================================================
    AUTH SESSION MONITOR
-========================================= */
+========================================================= */
 
 function monitorAuthSession() {
-    supabase.auth.onAuthStateChange((event) => {
+    supabase.auth.onAuthStateChange(event => {
         if (event === "SIGNED_OUT") {
             redirectToLogin();
         }
     });
 }
 
-/* =========================================
+
+/* =========================================================
    INITIALIZATION
-========================================= */
+========================================================= */
 
 async function initializeDashboard() {
     try {
@@ -594,19 +1203,27 @@ async function initializeDashboard() {
 
         showDashboard();
 
-        const [statisticsResult, activityResult, databaseResult] =
-            await Promise.all([
-                loadStatistics(),
-                loadRecentActivity(),
-                checkDatabaseStatus()
-            ]);
+        const [
+            statisticsResult,
+            activityResult,
+            databaseResult,
+            chartsResult
+        ] = await Promise.all([
+            loadStatistics(),
+            loadRecentActivity(),
+            checkDatabaseStatus(),
+            loadAnalyticsCharts()
+        ]);
 
         if (
             !statisticsResult.success ||
             !activityResult ||
-            !databaseResult
+            !databaseResult ||
+            !chartsResult
         ) {
-            console.warn("Dashboard initialized with partial data.");
+            console.warn(
+                "Dashboard initialized with partial data."
+            );
         }
 
     } catch (error) {
@@ -619,7 +1236,9 @@ async function initializeDashboard() {
             </div>
 
             <p style="color:#D84C4C;text-align:center;max-width:320px;line-height:1.8">
-                ${escapeHTML(error.message || "Unable to initialize dashboard.")}
+                ${escapeHTML(
+                    error.message || "Unable to initialize dashboard."
+                )}
             </p>
 
             <button
@@ -631,5 +1250,6 @@ async function initializeDashboard() {
         `;
     }
 }
+
 
 initializeDashboard();
