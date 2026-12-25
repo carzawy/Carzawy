@@ -1,10 +1,10 @@
 
 /* =========================================
    CARZAWY - ADMIN DASHBOARD
+   OVERVIEW & AUTHENTICATION
 ========================================= */
 
 const supabase = window.supabaseClient;
-
 const LOGIN_URL = "/pages/auth/login.html";
 
 const elements = {
@@ -49,13 +49,29 @@ function formatDate(date) {
 function formatDateTime(date) {
     if (!date) return "Unknown date";
 
+    const parsedDate = new Date(date);
+
+    if (Number.isNaN(parsedDate.getTime())) {
+        return "Unknown date";
+    }
+
     return new Intl.DateTimeFormat("en-US", {
         day: "numeric",
         month: "short",
         year: "numeric",
         hour: "2-digit",
         minute: "2-digit"
-    }).format(new Date(date));
+    }).format(parsedDate);
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
 }
 
 function showDashboard() {
@@ -139,45 +155,76 @@ function renderAdminProfile() {
    DASHBOARD STATISTICS
 ========================================= */
 
+
 async function getCount(table, configureQuery) {
     let query = supabase
         .from(table)
-        .select("*", { count: "exact", head: true });
+        .select("*", {
+            count: "exact",
+            head: true
+        });
 
     if (configureQuery) {
         query = configureQuery(query);
     }
 
-    const { count, error } = await query;
+    const { count, error, status, statusText } = await query;
 
     if (error) {
-        console.error(`Statistics error (${table}):`, error.message);
-        return null;
+        console.log("PAYMENT ERROR DETAILS:", JSON.stringify(error, null, 2));
+        console.error(`Statistics error (${table}):`, {
+            code: error.code,
+            message: error.message,
+            details: error.details,
+            hint: error.hint,
+            status,
+            statusText
+        });
+
+        return {
+            value: null,
+            error: true
+        };
     }
 
-    return count ?? 0;
+    return {
+        value: count ?? 0,
+        error: false
+    };
 }
 
 async function loadStatistics() {
     const queries = [
-        getCount("profiles"),
+        // Registered users excluding deleted accounts
+        getCount("profiles", query =>
+            query.is("deleted_at", null)
+        ),
 
+        // Published vehicle listings
         getCount("listings", query =>
             query.eq("status", "published")
         ),
 
+        // Registered dealerships
         getCount("dealerships"),
 
+        // Payments awaiting admin review
         getCount("payment_transactions", query =>
             query.in("status", ["pending", "under_review"])
         ),
 
+        // Open spare-part requests
         getCount("part_requests", query =>
             query.in("status", ["open", "quoted"])
         ),
 
+        // Unresolved support tickets
         getCount("support_tickets", query =>
-            query.in("status", ["open", "in_progress", "waiting_customer"])
+            query.in("status", [
+                "open",
+                "in_progress",
+                "waiting_customer"
+            ])
         )
     ];
 
@@ -192,17 +239,54 @@ async function loadStatistics() {
         "statSupport"
     ];
 
-    results.forEach((value, index) => {
+    let failedQueries = 0;
+
+    results.forEach((result, index) => {
         const element = document.getElementById(ids[index]);
 
-        element.textContent =
-            value === null ? "—" : formatNumber(value);
+        if (!element) return;
+
+        if (result.error) {
+            element.textContent = "—";
+            failedQueries++;
+            return;
+        }
+
+        element.textContent = formatNumber(result.value);
     });
+
+    return {
+        success: failedQueries === 0,
+        failedQueries
+    };
 }
 
 /* =========================================
    RECENT ADMIN ACTIVITY
 ========================================= */
+
+function formatActivityDetails(details) {
+    if (!details) return "";
+
+    let value = "";
+
+    if (typeof details === "string") {
+        value = details;
+    } else {
+        try {
+            value = Object.entries(details)
+                .slice(0, 3)
+                .map(([key, item]) => `${key}: ${item}`)
+                .join(" · ");
+        } catch {
+            value = "";
+        }
+    }
+
+    if (!value) return "";
+
+    return escapeHTML(value.slice(0, 150));
+}
 
 async function loadRecentActivity() {
     const container = document.getElementById("recentActivity");
@@ -222,45 +306,36 @@ async function loadRecentActivity() {
         container.innerHTML =
             '<div class="empty-state">Unable to load recent activity.</div>';
 
-        return;
+        return false;
     }
 
     if (!data || data.length === 0) {
         container.innerHTML =
             '<div class="empty-state">No administrative activity recorded yet.</div>';
 
-        return;
+        return true;
     }
 
     container.innerHTML = data.map(item => {
         const action = escapeHTML(item.action || "Action");
         const entity = escapeHTML(item.entity_type || "Platform");
-        const date = formatDateTime(item.created_at);
+        const date = escapeHTML(formatDateTime(item.created_at));
+        const details = formatActivityDetails(item.details);
 
         return `
             <div class="activity-item">
                 <span class="activity-dot"></span>
+
                 <div class="activity-text">
                     <strong>${action} · ${entity}</strong>
+                    ${details ? `<small>${details}</small>` : ""}
                     <small>${date}</small>
                 </div>
             </div>
         `;
     }).join("");
-}
 
-/* =========================================
-   SAFE HTML
-========================================= */
-
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, character => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-    })[character]);
+    return true;
 }
 
 /* =========================================
@@ -274,15 +349,25 @@ async function refreshDashboard() {
     button.style.opacity = ".6";
 
     try {
-        await Promise.all([
+        const [statisticsResult, activityResult] = await Promise.all([
             loadStatistics(),
             loadRecentActivity()
         ]);
 
+        if (!statisticsResult.success || !activityResult) {
+            showToast(
+                "Some dashboard data could not be loaded.",
+                "error"
+            );
+            return;
+        }
+
         showToast("Dashboard data refreshed successfully.");
+
     } catch (error) {
-        console.error(error);
+        console.error("Dashboard refresh:", error);
         showToast("Unable to refresh dashboard data.", "error");
+
     } finally {
         button.disabled = false;
         button.style.opacity = "1";
@@ -397,6 +482,9 @@ function initializeDate() {
 async function checkDatabaseStatus() {
     const status = document.getElementById("databaseStatus");
 
+    status.textContent = "Checking...";
+    status.style.color = "";
+
     const { error } = await supabase
         .from("profiles")
         .select("id")
@@ -404,13 +492,18 @@ async function checkDatabaseStatus() {
         .maybeSingle();
 
     if (error) {
+        console.error("Database status check:", error);
+
         status.textContent = "Connection Issue";
         status.style.color = "#D84C4C";
-        return;
+
+        return false;
     }
 
     status.textContent = "Connected";
     status.style.color = "#23865B";
+
+    return true;
 }
 
 /* =========================================
@@ -472,6 +565,18 @@ function initializeEvents() {
 }
 
 /* =========================================
+   AUTH SESSION MONITOR
+========================================= */
+
+function monitorAuthSession() {
+    supabase.auth.onAuthStateChange((event) => {
+        if (event === "SIGNED_OUT") {
+            redirectToLogin();
+        }
+    });
+}
+
+/* =========================================
    INITIALIZATION
 ========================================= */
 
@@ -485,14 +590,24 @@ async function initializeDashboard() {
         initializeDate();
         initializeTheme();
         initializeEvents();
+        monitorAuthSession();
 
         showDashboard();
 
-        await Promise.all([
-            loadStatistics(),
-            loadRecentActivity(),
-            checkDatabaseStatus()
-        ]);
+        const [statisticsResult, activityResult, databaseResult] =
+            await Promise.all([
+                loadStatistics(),
+                loadRecentActivity(),
+                checkDatabaseStatus()
+            ]);
+
+        if (
+            !statisticsResult.success ||
+            !activityResult ||
+            !databaseResult
+        ) {
+            console.warn("Dashboard initialized with partial data.");
+        }
 
     } catch (error) {
         console.error("Carzawy Admin:", error);
@@ -502,10 +617,15 @@ async function initializeDashboard() {
                 <span class="loading-mark">C</span>
                 <span>CARZAWY</span>
             </div>
+
             <p style="color:#D84C4C;text-align:center;max-width:320px;line-height:1.8">
                 ${escapeHTML(error.message || "Unable to initialize dashboard.")}
             </p>
-            <button onclick="location.reload()" style="padding:11px 20px;border:0;border-radius:8px;background:#0A3B42;color:white;cursor:pointer">
+
+            <button
+                onclick="location.reload()"
+                style="padding:11px 20px;border:0;border-radius:8px;background:#0A3B42;color:white;cursor:pointer"
+            >
                 Try Again
             </button>
         `;
