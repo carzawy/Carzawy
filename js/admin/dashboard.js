@@ -97,7 +97,7 @@ function redirectToLogin() {
 
 
 function getThemeColors() {
-    const isDark = document.body.classList.contains("dark-theme");
+    const isDark = document.documentElement.dataset.theme === "dark";
 
     return {
         text: isDark ? "#D5E0DF" : "#526365",
@@ -109,6 +109,7 @@ function getThemeColors() {
         teal: "#0A3B42"
     };
 }
+
 
 
 /* =========================================================
@@ -971,10 +972,10 @@ async function refreshDashboard() {
 }
 
 
+
 /* =========================================================
    NAVIGATION
 ========================================================= */
-
 
 const placeholderElement = document.getElementById("page-placeholder");
 
@@ -982,6 +983,7 @@ const defaultPlaceholderHTML = placeholderElement.innerHTML;
 
 let financePageHTML = null;
 let subscriptionsPageHTML = null;
+let customersPageHTML = null;
 
 let activeModuleRequest = 0;
 
@@ -998,6 +1000,38 @@ const pageNames = {
     analytics: "Analytics & Reports",
     settings: "Platform Settings",
     activity: "Admin Activity"
+};
+
+const pageModules = {
+    finance: {
+        name: "Payments",
+        html: "/admin/pages/finance/index.html",
+        module: "./pages/finance.js",
+        getCache: () => financePageHTML,
+        setCache: html => {
+            financePageHTML = html;
+        }
+    },
+
+    subscriptions: {
+        name: "Subscriptions",
+        html: "/admin/pages/subscriptions/index.html",
+        module: "./pages/subscriptions.js",
+        getCache: () => subscriptionsPageHTML,
+        setCache: html => {
+            subscriptionsPageHTML = html;
+        }
+    },
+
+    customers: {
+        name: "Users & Dealerships",
+        html: "/admin/pages/customers/index.html",
+        module: "./pages/customers.js",
+        getCache: () => customersPageHTML,
+        setCache: html => {
+            customersPageHTML = html;
+        }
+    }
 };
 
 
@@ -1033,8 +1067,11 @@ async function navigateTo(page) {
     overview.classList.remove("active");
     placeholder.classList.add("active");
 
+    // MODULE CONFIGURATION
+    const config = pageModules[page];
+
     // TEMPORARY PLACEHOLDER MODULES
-    if (!["finance", "subscriptions"].includes(page)) {
+    if (!config) {
         placeholder.innerHTML = defaultPlaceholderHTML;
 
         document.getElementById("placeholderTitle").textContent = title;
@@ -1045,17 +1082,7 @@ async function navigateTo(page) {
         return;
     }
 
-    const isFinance = page === "finance";
-
-    const moduleName = isFinance ? "Payments" : "Subscriptions";
-
-    const pagePath = isFinance
-        ? "/admin/pages/finance/index.html"
-        : "/admin/pages/subscriptions/index.html";
-
-    const modulePath = isFinance
-        ? "./pages/finance.js"
-        : "./pages/subscriptions.js";
+    const moduleName = config.name;
 
     placeholder.innerHTML = `
         <div class="module-loading">
@@ -1065,12 +1092,11 @@ async function navigateTo(page) {
     `;
 
     try {
-        let cachedHTML = isFinance
-            ? financePageHTML
-            : subscriptionsPageHTML;
+        let cachedHTML = config.getCache();
 
+        // LOAD HTML
         if (!cachedHTML) {
-            const response = await fetch(pagePath, {
+            const response = await fetch(config.html, {
                 method: "GET",
                 cache: "no-cache"
             });
@@ -1083,20 +1109,25 @@ async function navigateTo(page) {
 
             cachedHTML = await response.text();
 
-            if (isFinance) {
-                financePageHTML = cachedHTML;
-            } else {
-                subscriptionsPageHTML = cachedHTML;
-            }
+            config.setCache(cachedHTML);
         }
 
+        // IGNORE OUTDATED REQUESTS
         if (requestId !== activeModuleRequest) return;
 
         placeholder.innerHTML = cachedHTML;
 
-        const module = await import(modulePath);
+        // LOAD MODULE
+        const module = await import(config.module);
 
+        // IGNORE OUTDATED REQUESTS
         if (requestId !== activeModuleRequest) return;
+
+        if (typeof module.init !== "function") {
+            throw new Error(
+                `${moduleName} module does not export an init() function.`
+            );
+        }
 
         await module.init();
 
@@ -1107,7 +1138,7 @@ async function navigateTo(page) {
 
         placeholder.innerHTML = `
             <div class="empty-state module-error">
-                <h2>Unable to Load ${moduleName}</h2>
+                <h2>Unable to Load ${escapeHTML(moduleName)}</h2>
                 <p>${escapeHTML(error.message)}</p>
 
                 <button
@@ -1145,22 +1176,50 @@ function closeMobileSidebar() {
    THEME
 ========================================================= */
 
+
+/* =========================================================
+   THEME — SHARED CARZAWY THEME SYSTEM
+========================================================= */
+
 function initializeTheme() {
-    const savedTheme = localStorage.getItem("carzawy-admin-theme");
+    const root = document.documentElement;
+    const body = document.body;
+    const themeToggle = document.getElementById("themeToggle");
 
-    if (savedTheme === "dark") {
-        document.body.classList.add("dark-theme");
-    }
+    function applyTheme(theme) {
+        if (!["light", "dark"].includes(theme)) return;
 
-    document.getElementById("themeToggle").addEventListener("click", () => {
-        const isDark = document.body.classList.toggle("dark-theme");
+        // Keep both theme systems synchronized
+        root.dataset.theme = theme;
+        body.classList.toggle("dark-theme", theme === "dark");
 
-        localStorage.setItem(
-            "carzawy-admin-theme",
-            isDark ? "dark" : "light"
-        );
+        localStorage.setItem("carzawy-theme", theme);
+        localStorage.setItem("carzawy-admin-theme", theme);
 
         updateChartsTheme();
+    }
+
+    // Load saved theme
+    const savedTheme =
+        localStorage.getItem("carzawy-theme") ||
+        localStorage.getItem("carzawy-admin-theme") ||
+        "light";
+
+    applyTheme(savedTheme);
+
+    if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+            const newTheme = root.dataset.theme === "dark"
+                ? "light"
+                : "dark";
+
+            applyTheme(newTheme);
+        });
+    }
+
+    // Listen for theme changes from other components
+    window.addEventListener("themeChanged", event => {
+        applyTheme(event.detail?.theme);
     });
 }
 

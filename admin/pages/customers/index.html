@@ -1,0 +1,743 @@
+
+<div class="customers-page">
+
+    <!-- PAGE HEADER -->
+    <div class="finance-page-header">
+        <div>
+            <span class="eyebrow">CUSTOMER & ACCOUNT MANAGEMENT</span>
+            <h1>Users & Dealerships</h1>
+            <p>Manage individual accounts, dealerships, account status and verification requests.</p>
+        </div>
+
+        <button class="refresh-button" id="refreshCustomers" type="button">
+            <span>↻</span>
+            Refresh Data
+        </button>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="customers-summary-grid">
+
+        <article class="customers-summary-card">
+            <span class="summary-label">Total Accounts</span>
+            <strong id="customersTotalCount">—</strong>
+            <small>All registered accounts</small>
+        </article>
+
+        <article class="customers-summary-card">
+            <span class="summary-label">Individual Accounts</span>
+            <strong id="customersIndividualsCount">—</strong>
+            <small>Private customer accounts</small>
+        </article>
+
+        <article class="customers-summary-card">
+            <span class="summary-label">Dealership Accounts</span>
+            <strong id="customersDealershipsCount">—</strong>
+            <small>Registered dealerships</small>
+        </article>
+
+        <article class="customers-summary-card">
+            <span class="summary-label">Active Accounts</span>
+            <strong id="customersActiveCount">—</strong>
+            <small>Currently active accounts</small>
+        </article>
+
+        <article class="customers-summary-card">
+            <span class="summary-label">Suspended Accounts</span>
+            <strong id="customersSuspendedCount">—</strong>
+            <small>Inactive or suspended accounts</small>
+        </article>
+
+    </div>
+
+    <!-- ACCOUNT STATUS -->
+    <section class="content-card customers-status-card">
+
+        <div class="card-heading">
+            <div>
+                <h3>Account Overview</h3>
+                <p>Current account distribution across the platform</p>
+            </div>
+        </div>
+
+        <div class="customers-status-grid">
+
+            <div class="customers-status-item">
+                <span class="status-dot active"></span>
+                <span>Active</span>
+                <strong id="customerStatusActive">—</strong>
+            </div>
+
+            <div class="customers-status-item">
+                <span class="status-dot suspended"></span>
+                <span>Suspended</span>
+                <strong id="customerStatusSuspended">—</strong>
+            </div>
+
+            <div class="customers-status-item">
+                <span class="status-dot pending"></span>
+                <span>Pending Verification</span>
+                <strong id="customerStatusPending">—</strong>
+            </div>
+
+            <div class="customers-status-item">
+                <span class="status-dot expired"></span>
+                <span>Deleted Accounts</span>
+                <strong id="customerStatusDeleted">—</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TABS -->
+    <div class="customers-tabs" role="tablist">
+
+        <button
+            class="customers-tab active"
+            type="button"
+            data-customer-tab="all"
+            role="tab"
+            aria-selected="true">
+            <span>▣</span>
+            All Accounts
+        </button>
+
+        <button
+            class="customers-tab"
+            type="button"
+            data-customer-tab="individuals"
+            role="tab"
+            aria-selected="false">
+            <span>♙</span>
+            Individuals
+        </button>
+
+        <button
+            class="customers-tab"
+            type="button"
+            data-customer-tab="dealerships"
+            role="tab"
+            aria-selected="false">
+            <span>⌂</span>
+            Dealerships
+        </button>
+
+        <button
+            class="customers-tab"
+            type="button"
+            data-customer-tab="verification"
+            role="tab"
+            aria-selected="false">
+            <span>✓</span>
+            Verification Requests
+            <span class="customers-tab-count" id="pendingVerificationTabCount">0</span>
+        </button>
+
+    </div>
+
+    <!-- ACCOUNTS TAB -->
+    <section
+        class="customers-tab-content active"
+        id="customersAccountsContent"
+        role="tabpanel">
+
+        <div class="content-card">
+
+            <div class="card-heading customers-section-heading">
+                <div>
+                    <h3 id="customersTableTitle">All Accounts</h3>
+                    <p id="customersTableDescription">
+                        Search and manage all registered platform accounts.
+                    </p>
+                </div>
+
+                <span class="table-count" id="customersTableCount">
+                    0 accounts
+                </span>
+            </div>
+
+            <!-- FILTERS -->
+            <div class="customers-filters">
+
+                <div class="customers-search">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        id="customersSearch"
+                        placeholder="Search by name, email or phone..."
+                        autocomplete="off">
+                </div>
+
+                <select id="customersAccountStatusFilter">
+                    <option value="">All Account Statuses</option>
+                    <option value="active">Active</option>
+                    <option value="suspended">Suspended</option>
+                    <option value="deleted">Deleted</option>
+                </select>
+
+                <select id="customersVerificationFilter">
+                    <option value="">All Verification Statuses</option>
+                    <option value="pending">Pending</option>
+                    <option value="approved">Approved</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+
+                <select id="customersPlanFilter">
+                    <option value="">All Subscription Plans</option>
+                </select>
+
+                <select id="customersDateFilter">
+                    <option value="all">All Time</option>
+                    <option value="today">Today</option>
+                    <option value="7days">Last 7 Days</option>
+                    <option value="30days">Last 30 Days</option>
+                    <option value="month">This Month</option>
+                </select>
+
+                <button
+                    class="clear-filters-button"
+                    id="clearCustomersFilters"
+                    type="button">
+                    Clear Filters
+                </button>
+
+            </div>
+
+            <!-- TABLE -->
+            <div class="admin-table-wrapper">
+
+                <table class="admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>ACCOUNT</th>
+                            <th>EMAIL</th>
+                            <th>PHONE</th>
+                            <th>ACCOUNT TYPE</th>
+                            <th>STATUS</th>
+                            <th>SUBSCRIPTION</th>
+                            <th>JOINED DATE</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="customersTableBody">
+                        <tr>
+                            <td colspan="8">
+                                <div class="table-loading" id="customersLoading">
+                                    Loading accounts...
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- EMPTY STATE -->
+            <div class="table-empty-state" id="customersEmpty" hidden>
+                <span>♙</span>
+                <h3>No Accounts Found</h3>
+                <p>No accounts match your current filters.</p>
+            </div>
+
+            <!-- PAGINATION -->
+            <div class="table-pagination">
+
+                <span id="customersPaginationInfo">
+                    Showing 0 accounts
+                </span>
+
+                <div class="pagination-controls">
+
+                    <button
+                        id="customersPreviousPage"
+                        type="button"
+                        disabled>
+                        Previous
+                    </button>
+
+                    <span id="customersCurrentPage">1</span>
+
+                    <button
+                        id="customersNextPage"
+                        type="button"
+                        disabled>
+                        Next
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- VERIFICATION TAB -->
+    <section
+        class="customers-tab-content"
+        id="customersVerificationContent"
+        role="tabpanel">
+
+        <div class="content-card">
+
+            <div class="card-heading customers-section-heading">
+                <div>
+                    <h3>Dealership Verification Requests</h3>
+                    <p>Review dealership information and manage verification decisions.</p>
+                </div>
+
+                <span class="table-count" id="verificationRequestsCount">
+                    0 requests
+                </span>
+            </div>
+
+            <div class="customers-verification-filters">
+
+                <div class="customers-search">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        id="verificationSearch"
+                        placeholder="Search dealership name or owner..."
+                        autocomplete="off">
+                </div>
+
+                <select id="verificationStatusFilter">
+                    <option value="">All Requests</option>
+                    <option value="pending">Pending</option>
+                    <option value="approved">Approved</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+
+            </div>
+
+            <div class="admin-table-wrapper">
+
+                <table class="admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>DEALERSHIP</th>
+                            <th>OWNER</th>
+                            <th>EMAIL</th>
+                            <th>PHONE</th>
+                            <th>LOCATION</th>
+                            <th>REQUEST DATE</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="verificationTableBody">
+                        <tr>
+                            <td colspan="8">
+                                <div class="table-loading">
+                                    Loading verification requests...
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="table-empty-state" id="verificationEmpty" hidden>
+                <span>✓</span>
+                <h3>No Verification Requests</h3>
+                <p>There are no dealership requests matching your filters.</p>
+            </div>
+
+            <div class="table-pagination">
+
+                <span id="verificationPaginationInfo">
+                    Showing 0 requests
+                </span>
+
+                <div class="pagination-controls">
+
+                    <button
+                        id="verificationPreviousPage"
+                        type="button"
+                        disabled>
+                        Previous
+                    </button>
+
+                    <span id="verificationCurrentPage">1</span>
+
+                    <button
+                        id="verificationNextPage"
+                        type="button"
+                        disabled>
+                        Next
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- ACCOUNT DETAILS MODAL -->
+<div
+    class="admin-modal"
+    id="customerDetailsModal"
+    aria-hidden="true"
+    hidden>
+
+    <div
+        class="admin-modal-backdrop"
+        id="dismissCustomerDetails">
+    </div>
+
+    <div
+        class="admin-modal-dialog customer-details-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="customerDetailsTitle">
+
+        <div class="admin-modal-header">
+
+            <div>
+                <span class="eyebrow">ACCOUNT INFORMATION</span>
+                <h2 id="customerDetailsTitle">Account Details</h2>
+            </div>
+
+            <button
+                class="admin-modal-close"
+                id="closeCustomerDetails"
+                type="button"
+                aria-label="Close">
+                ×
+            </button>
+
+        </div>
+
+        <div
+            class="admin-modal-body"
+            id="customerDetailsContent">
+        </div>
+
+        <div
+            class="admin-modal-footer"
+            id="customerDetailsActions">
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- EDIT ACCOUNT MODAL -->
+<div
+    class="admin-modal"
+    id="customerEditModal"
+    aria-hidden="true"
+    hidden>
+
+    <div
+        class="admin-modal-backdrop"
+        id="dismissCustomerEdit">
+    </div>
+
+    <div
+        class="admin-modal-dialog customer-edit-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="customerEditTitle">
+
+        <div class="admin-modal-header">
+
+            <div>
+                <span class="eyebrow">ACCOUNT CONFIGURATION</span>
+                <h2 id="customerEditTitle">Edit Account</h2>
+            </div>
+
+            <button
+                class="admin-modal-close"
+                id="closeCustomerEdit"
+                type="button"
+                aria-label="Close">
+                ×
+            </button>
+
+        </div>
+
+        <form id="customerEditForm">
+
+            <div class="admin-modal-body">
+
+                <input type="hidden" id="customerEditId">
+
+                <!-- ACCOUNT INFORMATION -->
+                <div class="form-section">
+
+                    <div class="form-section-heading">
+                        <h3>Personal Information</h3>
+                        <p>Update the account's basic contact information.</p>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-field">
+                            <label for="customerEditName">Full Name</label>
+                            <input
+                                type="text"
+                                id="customerEditName"
+                                required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="customerEditPhone">Phone Number</label>
+                            <input
+                                type="tel"
+                                id="customerEditPhone">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="customerEditCity">City</label>
+                            <input
+                                type="text"
+                                id="customerEditCity">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="customerEditGovernorate">Governorate</label>
+                            <input
+                                type="text"
+                                id="customerEditGovernorate">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- DEALERSHIP INFORMATION -->
+                <div class="form-section" id="customerEditDealershipSection" hidden>
+
+                    <div class="form-section-heading">
+                        <h3>Dealership Information</h3>
+                        <p>Update the dealership's business information.</p>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-field">
+                            <label for="customerEditDealershipName">
+                                Dealership Name
+                            </label>
+                            <input
+                                type="text"
+                                id="customerEditDealershipName">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="customerEditDealershipPhone">
+                                Business Phone
+                            </label>
+                            <input
+                                type="tel"
+                                id="customerEditDealershipPhone">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="customerEditDealershipEmail">
+                                Business Email
+                            </label>
+                            <input
+                                type="email"
+                                id="customerEditDealershipEmail">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="customerEditDealershipWhatsapp">
+                                WhatsApp
+                            </label>
+                            <input
+                                type="tel"
+                                id="customerEditDealershipWhatsapp">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="customerEditDealershipCity">
+                                City
+                            </label>
+                            <input
+                                type="text"
+                                id="customerEditDealershipCity">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="customerEditDealershipGovernorate">
+                                Governorate
+                            </label>
+                            <input
+                                type="text"
+                                id="customerEditDealershipGovernorate">
+                        </div>
+
+                    </div>
+
+                    <div class="form-field">
+                        <label for="customerEditDealershipAddress">
+                            Business Address
+                        </label>
+                        <textarea
+                            id="customerEditDealershipAddress"
+                            rows="2">
+                        </textarea>
+                    </div>
+
+                </div>
+
+                <!-- ACCOUNT STATUS -->
+                <div class="form-section">
+
+                    <div class="form-section-heading">
+                        <h3>Account Status</h3>
+                        <p>
+                            Control whether this account can access the platform.
+                        </p>
+                    </div>
+
+                    <label class="admin-switch-field">
+
+                        <span>
+                            <strong>Active Account</strong>
+                            <small>
+                                Inactive accounts cannot access their accounts.
+                            </small>
+                        </span>
+
+                        <input
+                            type="checkbox"
+                            id="customerEditIsActive">
+
+                        <span class="admin-switch"></span>
+
+                    </label>
+
+                </div>
+
+                <!-- DEALERSHIP LISTING STATUS -->
+                <div class="form-section" id="customerEditPublicStatusSection" hidden>
+
+                    <div class="form-section-heading">
+                        <h3>Dealership Visibility</h3>
+                        <p>
+                            Control whether the dealership appears publicly on Carzawy.
+                        </p>
+                    </div>
+
+                    <label class="admin-switch-field">
+
+                        <span>
+                            <strong>Publicly Visible</strong>
+                            <small>
+                                This setting controls public dealership visibility,
+                                independently of the owner's account status.
+                            </small>
+                        </span>
+
+                        <input
+                            type="checkbox"
+                            id="customerEditDealershipIsActive">
+
+                        <span class="admin-switch"></span>
+
+                    </label>
+
+                </div>
+
+                <div
+                    class="form-error-message"
+                    id="customerEditFormError"
+                    hidden>
+                </div>
+
+            </div>
+
+            <div class="admin-modal-footer">
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="cancelCustomerEdit">
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                    id="saveCustomerChanges">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- DEALERSHIP VERIFICATION MODAL -->
+<div
+    class="admin-modal"
+    id="dealershipVerificationModal"
+    aria-hidden="true"
+    hidden>
+
+    <div
+        class="admin-modal-backdrop"
+        id="dismissDealershipVerification">
+    </div>
+
+    <div
+        class="admin-modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="dealershipVerificationTitle">
+
+        <div class="admin-modal-header">
+
+            <div>
+                <span class="eyebrow">DEALERSHIP REVIEW</span>
+                <h2 id="dealershipVerificationTitle">
+                    Verification Review
+                </h2>
+            </div>
+
+            <button
+                class="admin-modal-close"
+                id="closeDealershipVerification"
+                type="button"
+                aria-label="Close">
+                ×
+            </button>
+
+        </div>
+
+        <div
+            class="admin-modal-body"
+            id="dealershipVerificationContent">
+        </div>
+
+        <div
+            class="admin-modal-footer"
+            id="dealershipVerificationActions">
+        </div>
+
+    </div>
+
+</div>

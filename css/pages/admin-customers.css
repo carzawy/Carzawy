@@ -1,0 +1,2691 @@
+
+/* =========================================================
+   CARZAWY ADMIN — USERS & DEALERSHIPS
+   ACCOUNT MANAGEMENT • VERIFICATION • CUSTOMER DETAILS
+========================================================= */
+
+.customers-page {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    color: var(--text-primary, #20292A);
+}
+
+.customers-page *,
+.customer-details-dialog *,
+.customer-edit-dialog *,
+#dealershipVerificationModal * {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.customers-page .finance-page-header {
+    align-items: center;
+    gap: 20px;
+}
+
+.customers-page .finance-page-header h1 {
+    margin: 5px 0 7px;
+    font-size: clamp(23px, 2.2vw, 30px);
+    font-weight: 750;
+    letter-spacing: -0.7px;
+}
+
+.customers-page .finance-page-header p {
+    margin: 0;
+    color: var(--text-secondary, #778184);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   SUMMARY CARDS
+========================================================= */
+
+.customers-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.customers-summary-card {
+    min-width: 0;
+    min-height: 135px;
+    padding: 20px 19px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    background: var(--card-bg, #FFFFFF);
+    border: 1px solid var(--border-color, #E8E9E6);
+    border-radius: 13px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.customers-summary-card:hover {
+    border-color: rgba(194, 154, 43, 0.45);
+    transform: translateY(-2px);
+}
+
+.customers-summary-card .summary-label {
+    color: var(--text-secondary, #788184);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.customers-summary-card strong {
+    color: var(--text-primary, #20292A);
+    font-size: 29px;
+    font-weight: 750;
+    line-height: 1;
+    letter-spacing: -0.8px;
+}
+
+.customers-summary-card small {
+    color: var(--text-secondary, #929A9C);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   ACCOUNT OVERVIEW
+========================================================= */
+
+.customers-status-card {
+    padding: 22px;
+}
+
+.customers-status-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.customers-status-item {
+    min-height: 65px;
+    padding: 13px 15px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--surface-bg, #F8F9F7);
+    border: 1px solid var(--border-color, #ECEDEA);
+    border-radius: 9px;
+}
+
+.customers-status-item > span:not(.status-dot) {
+    color: var(--text-secondary, #687477);
+    font-size: 12px;
+    font-weight: 550;
+}
+
+.customers-status-item strong {
+    margin-left: auto;
+    color: var(--text-primary, #20292A);
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.customers-status-item .status-dot {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    border-radius: 50%;
+}
+
+/* =========================================================
+   TABS
+========================================================= */
+
+.customers-tabs {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px;
+    background: var(--card-bg, #FFFFFF);
+    border: 1px solid var(--border-color, #E8E9E6);
+    border-radius: 11px;
+    overflow-x: auto;
+}
+
+.customers-tab {
+    min-height: 43px;
+    padding: 0 17px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    flex: 0 0 auto;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-secondary, #778184);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.customers-tab > span:first-child {
+    font-size: 15px;
+}
+
+.customers-tab:hover {
+    color: var(--text-primary, #20292A);
+    background: var(--surface-bg, #F5F6F3);
+}
+
+.customers-tab.active {
+    color: var(--primary-color, #0A3B42);
+    background: rgba(10, 59, 66, 0.08);
+    border-color: rgba(10, 59, 66, 0.12);
+}
+
+.customers-tab-count {
+    min-width: 21px;
+    height: 21px;
+    padding: 0 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: rgba(194, 154, 43, 0.15);
+    color: #9B761C;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+/* =========================================================
+   TAB CONTENT
+========================================================= */
+
+.customers-tab-content {
+    display: none;
+    width: 100%;
+    min-width: 0;
+}
+
+.customers-tab-content.active {
+    display: block;
+}
+
+.customers-tab-content > .content-card {
+    min-width: 0;
+    padding: 22px;
+}
+
+.customers-section-heading {
+    align-items: center;
+    margin-bottom: 21px;
+}
+
+.customers-section-heading h3 {
+    margin: 0 0 6px;
+    color: var(--text-primary, #20292A);
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.customers-section-heading p {
+    margin: 0;
+    color: var(--text-secondary, #858E90);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   FILTERS
+========================================================= */
+
+.customers-filters,
+.customers-verification-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 19px;
+}
+
+.customers-search {
+    min-width: 220px;
+    min-height: 42px;
+    flex: 1 1 230px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+    background: var(--input-bg, #FFFFFF);
+    border: 1px solid var(--border-color, #E5E8E5);
+    border-radius: 8px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.customers-search:focus-within {
+    border-color: var(--primary-color, #0A3B42);
+    box-shadow: 0 0 0 3px rgba(10, 59, 66, 0.07);
+}
+
+.customers-search > span {
+    color: var(--text-secondary, #8B9597);
+    font-size: 19px;
+    line-height: 1;
+}
+
+.customers-search input {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text-primary, #20292A);
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.customers-search input::placeholder {
+    color: var(--text-secondary, #A1A8A9);
+}
+
+.customers-filters select,
+.customers-verification-filters select {
+    min-width: 135px;
+    height: 42px;
+    padding: 0 30px 0 11px;
+    border: 1px solid var(--border-color, #E5E8E5);
+    border-radius: 8px;
+    outline: none;
+    background-color: var(--input-bg, #FFFFFF);
+    color: var(--text-primary, #303A3B);
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.customers-filters select:focus,
+.customers-verification-filters select:focus {
+    border-color: var(--primary-color, #0A3B42);
+}
+
+.customers-filters .clear-filters-button {
+    min-height: 42px;
+    padding: 0 13px;
+    flex: 0 0 auto;
+}
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.customers-page .admin-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.customers-page .admin-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+}
+
+.customers-page .admin-table th {
+    white-space: nowrap;
+}
+
+.customers-page .admin-table td {
+    vertical-align: middle;
+}
+
+.customers-page .admin-table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.customers-page .admin-table tbody tr:hover {
+    background: var(--surface-bg, #F8F9F7);
+}
+
+/* Account identity cell */
+
+.customer-table-account {
+    min-width: 170px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.customer-table-avatar {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: rgba(10, 59, 66, 0.09);
+    color: var(--primary-color, #0A3B42);
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.customer-table-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.customer-table-identity {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.customer-table-identity strong {
+    max-width: 190px;
+    overflow: hidden;
+    color: var(--text-primary, #20292A);
+    font-size: 12px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.customer-table-identity small {
+    color: var(--text-secondary, #90999B);
+    font-size: 10px;
+}
+
+/* Contact cells */
+
+.customer-contact-cell {
+    max-width: 190px;
+    overflow: hidden;
+    color: var(--text-secondary, #667275);
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Account type */
+
+.customer-type-badge,
+.customer-status-badge,
+.customer-verification-badge {
+    width: fit-content;
+    min-height: 25px;
+    padding: 5px 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.customer-type-badge.individual {
+    background: rgba(10, 59, 66, 0.09);
+    color: #17606A;
+}
+
+.customer-type-badge.dealership {
+    background: rgba(194, 154, 43, 0.15);
+    color: #98721A;
+}
+
+.customer-status-badge.active,
+.customer-verification-badge.approved {
+    background: rgba(37, 151, 100, 0.11);
+    color: #21885A;
+}
+
+.customer-status-badge.suspended,
+.customer-verification-badge.rejected {
+    background: rgba(207, 74, 74, 0.10);
+    color: #C34D4D;
+}
+
+.customer-status-badge.deleted {
+    background: rgba(115, 123, 126, 0.12);
+    color: #7D8588;
+}
+
+.customer-verification-badge.pending {
+    background: rgba(194, 154, 43, 0.15);
+    color: #98721A;
+}
+
+/* Subscription cell */
+
+.customer-plan-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.customer-plan-cell strong {
+    color: var(--text-primary, #303A3B);
+    font-size: 11px;
+}
+
+.customer-plan-cell small {
+    color: var(--text-secondary, #929A9C);
+    font-size: 10px;
+}
+
+/* Table actions */
+
+.customer-table-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.customer-action-button {
+    width: 31px;
+    height: 31px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-color, #E7EAE7);
+    border-radius: 7px;
+    background: var(--card-bg, #FFFFFF);
+    color: var(--text-secondary, #697577);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.customer-action-button:hover {
+    border-color: rgba(10, 59, 66, 0.3);
+    background: rgba(10, 59, 66, 0.07);
+    color: var(--primary-color, #0A3B42);
+}
+
+.customer-action-button.danger:hover {
+    border-color: rgba(195, 77, 77, 0.25);
+    background: rgba(195, 77, 77, 0.08);
+    color: #C34D4D;
+}
+
+/* =========================================================
+   VERIFICATION TABLE
+========================================================= */
+
+.customers-verification-filters {
+    margin-bottom: 20px;
+}
+
+.customers-verification-filters .customers-search {
+    max-width: 430px;
+}
+
+.customers-page #customersVerificationContent .admin-table {
+    min-width: 1100px;
+}
+
+/* =========================================================
+   EMPTY STATES
+========================================================= */
+
+.customers-page .table-empty-state {
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.customers-page .table-empty-state > span {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--surface-bg, #F2F4F1);
+    color: var(--text-secondary, #7E898B);
+    font-size: 21px;
+}
+
+.customers-page .table-empty-state h3 {
+    margin: 0 0 7px;
+    color: var(--text-primary, #303A3B);
+    font-size: 15px;
+}
+
+.customers-page .table-empty-state p {
+    margin: 0;
+    color: var(--text-secondary, #899294);
+    font-size: 12px;
+}
+
+/* =========================================================
+   PAGINATION
+========================================================= */
+
+.customers-page .table-pagination {
+    margin-top: 20px;
+}
+
+/* =========================================================
+   MODAL SHARED
+========================================================= */
+
+.customer-details-dialog,
+.customer-edit-dialog {
+    width: min(760px, calc(100% - 30px));
+    max-width: 760px;
+    max-height: min(88vh, 900px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.customer-details-dialog .admin-modal-body,
+.customer-edit-dialog .admin-modal-body,
+#dealershipVerificationModal .admin-modal-body {
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.customer-details-dialog .admin-modal-footer,
+.customer-edit-dialog .admin-modal-footer,
+#dealershipVerificationModal .admin-modal-footer {
+    flex-shrink: 0;
+}
+
+/* =========================================================
+   DETAILS MODAL
+========================================================= */
+
+.customer-details-dialog {
+    width: min(790px, calc(100% - 30px));
+    max-width: 790px;
+}
+
+.customer-details-content {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.customer-profile-header {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border: 1px solid var(--border-color, #E8EAE7);
+    border-radius: 12px;
+    background: var(--surface-bg, #F8F9F7);
+}
+
+.customer-profile-avatar {
+    width: 65px;
+    height: 65px;
+    flex: 0 0 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: rgba(10, 59, 66, 0.1);
+    color: var(--primary-color, #0A3B42);
+    font-size: 22px;
+    font-weight: 750;
+}
+
+.customer-profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.customer-profile-info {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.customer-profile-info h3 {
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: var(--text-primary, #20292A);
+    font-size: 18px;
+    font-weight: 750;
+}
+
+.customer-profile-info p {
+    margin: 0;
+    color: var(--text-secondary, #7D898B);
+    font-size: 12px;
+}
+
+.customer-profile-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 3px;
+}
+
+/* Details sections */
+
+.customer-details-section {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.customer-details-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color, #E9EBE8);
+}
+
+.customer-details-section-heading h3 {
+    margin: 0;
+    color: var(--text-primary, #303A3B);
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.customer-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.customer-detail-item {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.customer-detail-item > span {
+    color: var(--text-secondary, #929A9C);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.customer-detail-item strong {
+    overflow-wrap: anywhere;
+    color: var(--text-primary, #303A3B);
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.6;
+}
+
+.customer-detail-item.full-width {
+    grid-column: 1 / -1;
+}
+
+/* =========================================================
+   DEALERSHIP DETAILS
+========================================================= */
+
+.customer-dealership-profile {
+    padding: 17px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid var(--border-color, #E8EAE7);
+    border-radius: 11px;
+}
+
+.customer-dealership-logo {
+    width: 58px;
+    height: 58px;
+    flex: 0 0 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid var(--border-color, #E8EAE7);
+    border-radius: 10px;
+    background: var(--surface-bg, #F7F8F6);
+    color: var(--text-secondary, #7E898B);
+    font-size: 21px;
+}
+
+.customer-dealership-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.customer-dealership-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.customer-dealership-info h4 {
+    margin: 0 0 6px;
+    color: var(--text-primary, #20292A);
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.customer-dealership-info p {
+    margin: 0;
+    color: var(--text-secondary, #899294);
+    font-size: 11px;
+}
+
+/* =========================================================
+   EDIT FORM
+========================================================= */
+
+.customer-edit-dialog {
+    width: min(720px, calc(100% - 30px));
+    max-width: 720px;
+}
+
+.customer-edit-dialog .form-section {
+    padding-bottom: 23px;
+    margin-bottom: 23px;
+    border-bottom: 1px solid var(--border-color, #EAEBE8);
+}
+
+.customer-edit-dialog .form-section:last-of-type {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: 0;
+}
+
+.customer-edit-dialog .form-section-heading {
+    margin-bottom: 17px;
+}
+
+.customer-edit-dialog .form-section-heading h3 {
+    margin: 0 0 6px;
+    color: var(--text-primary, #303A3B);
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.customer-edit-dialog .form-section-heading p {
+    margin: 0;
+    color: var(--text-secondary, #899294);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.customer-edit-dialog .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.customer-edit-dialog .form-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 14px;
+}
+
+.customer-edit-dialog .form-field label {
+    color: var(--text-primary, #4B5658);
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.customer-edit-dialog .form-field input,
+.customer-edit-dialog .form-field textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color, #E3E7E3);
+    border-radius: 8px;
+    outline: none;
+    background: var(--input-bg, #FFFFFF);
+    color: var(--text-primary, #303A3B);
+    font-family: inherit;
+    font-size: 12px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.customer-edit-dialog .form-field textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+.customer-edit-dialog .form-field input:focus,
+.customer-edit-dialog .form-field textarea:focus {
+    border-color: var(--primary-color, #0A3B42);
+    box-shadow: 0 0 0 3px rgba(10, 59, 66, 0.07);
+}
+
+/* =========================================================
+   SWITCH FIELDS
+========================================================= */
+
+.customer-edit-dialog .admin-switch-field {
+    min-height: 67px;
+    padding: 13px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border: 1px solid var(--border-color, #E8EAE7);
+    border-radius: 9px;
+    background: var(--surface-bg, #F8F9F7);
+    cursor: pointer;
+}
+
+.customer-edit-dialog .admin-switch-field > span:first-child {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.customer-edit-dialog .admin-switch-field strong {
+    color: var(--text-primary, #303A3B);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.customer-edit-dialog .admin-switch-field small {
+    color: var(--text-secondary, #899294);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.customer-edit-dialog .admin-switch-field input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.customer-edit-dialog .admin-switch-field .admin-switch {
+    position: relative;
+    width: 40px;
+    height: 22px;
+    flex: 0 0 40px;
+    border-radius: 20px;
+    background: #B9C0C0;
+    transition: background 0.2s ease;
+}
+
+.customer-edit-dialog .admin-switch-field .admin-switch::after {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    content: "";
+    transition: transform 0.2s ease;
+}
+
+.customer-edit-dialog .admin-switch-field input:checked + .admin-switch {
+    background: var(--primary-color, #0A3B42);
+}
+
+.customer-edit-dialog .admin-switch-field input:checked + .admin-switch::after {
+    transform: translateX(18px);
+}
+
+.customer-edit-dialog .admin-switch-field input:focus-visible + .admin-switch {
+    outline: 3px solid rgba(10, 59, 66, 0.18);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   VERIFICATION MODAL
+========================================================= */
+
+#dealershipVerificationModal .admin-modal-dialog {
+    width: min(680px, calc(100% - 30px));
+    max-width: 680px;
+    max-height: min(88vh, 850px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.dealership-review-header {
+    padding: 17px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 1px solid var(--border-color, #E8EAE7);
+    border-radius: 10px;
+    background: var(--surface-bg, #F8F9F7);
+}
+
+.dealership-review-header h3 {
+    margin: 0 0 5px;
+    color: var(--text-primary, #303A3B);
+    font-size: 15px;
+}
+
+.dealership-review-header p {
+    margin: 0;
+    color: var(--text-secondary, #899294);
+    font-size: 11px;
+}
+
+.dealership-review-note {
+    width: 100%;
+    min-height: 90px;
+    padding: 12px;
+    border: 1px solid var(--border-color, #E3E7E3);
+    border-radius: 8px;
+    outline: none;
+    background: var(--input-bg, #FFFFFF);
+    color: var(--text-primary, #303A3B);
+    font-family: inherit;
+    font-size: 12px;
+    resize: vertical;
+}
+
+.dealership-review-note:focus {
+    border-color: var(--primary-color, #0A3B42);
+}
+
+.dealership-review-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* =========================================================
+   FORM ERRORS
+========================================================= */
+
+.customer-edit-dialog .form-error-message {
+    margin-top: 15px;
+    padding: 11px 13px;
+    border: 1px solid rgba(195, 77, 77, 0.2);
+    border-radius: 8px;
+    background: rgba(195, 77, 77, 0.07);
+    color: #C34D4D;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
+[data-theme="dark"] .customers-summary-card,
+[data-theme="dark"] .customers-tabs,
+[data-theme="dark"] .customers-tab-content > .content-card {
+    background: var(--card-bg, #182426);
+    border-color: var(--border-color, #2B393B);
+}
+
+[data-theme="dark"] .customers-summary-card strong,
+[data-theme="dark"] .customers-status-item strong,
+[data-theme="dark"] .customers-section-heading h3,
+[data-theme="dark"] .customers-page .table-empty-state h3 {
+    color: var(--text-primary, #F0F3F1);
+}
+
+[data-theme="dark"] .customers-status-item,
+[data-theme="dark"] .customer-profile-header,
+[data-theme="dark"] .customer-edit-dialog .admin-switch-field {
+    background: var(--surface-bg, #202D2F);
+    border-color: var(--border-color, #344244);
+}
+
+[data-theme="dark"] .customers-tab.active {
+    background: rgba(194, 154, 43, 0.12);
+    border-color: rgba(194, 154, 43, 0.2);
+    color: #E4C56E;
+}
+
+[data-theme="dark"] .customers-search,
+[data-theme="dark"] .customers-filters select,
+[data-theme="dark"] .customers-verification-filters select,
+[data-theme="dark"] .customer-edit-dialog .form-field input,
+[data-theme="dark"] .customer-edit-dialog .form-field textarea,
+[data-theme="dark"] .dealership-review-note {
+    background-color: var(--input-bg, #202D2F);
+    border-color: var(--border-color, #344244);
+    color: var(--text-primary, #F0F3F1);
+}
+
+[data-theme="dark"] .customer-action-button {
+    background: #202D2F;
+    border-color: #344244;
+    color: #C5CECE;
+}
+
+[data-theme="dark"] .customer-profile-info h3,
+[data-theme="dark"] .customer-details-section-heading h3,
+[data-theme="dark"] .customer-detail-item strong,
+[data-theme="dark"] .customer-dealership-info h4,
+[data-theme="dark"] .customer-edit-dialog .form-section-heading h3,
+[data-theme="dark"] .customer-edit-dialog .admin-switch-field strong,
+[data-theme="dark"] .dealership-review-header h3 {
+    color: #F0F3F1;
+}
+
+[data-theme="dark"] .customer-dealership-profile,
+[data-theme="dark"] .dealership-review-header {
+    border-color: #344244;
+    background: #202D2F;
+}
+
+[data-theme="dark"] .customer-dealership-logo {
+    border-color: #344244;
+    background: #182426;
+}
+
+/* =========================================================
+   RESPONSIVE — TABLET
+========================================================= */
+
+@media (max-width: 1200px) {
+    .customers-summary-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .customers-status-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .customers-filters select {
+        flex: 1 1 140px;
+    }
+}
+
+@media (max-width: 850px) {
+    .customers-page {
+        gap: 20px;
+    }
+
+    .customers-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .customers-summary-card {
+        min-height: 120px;
+    }
+
+    .customers-tabs {
+        border-radius: 9px;
+    }
+
+    .customers-tab-content > .content-card {
+        padding: 17px;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+    .customers-page {
+        gap: 17px;
+    }
+
+    .customers-page .finance-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .customers-page .finance-page-header .refresh-button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .customers-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .customers-summary-card {
+        min-height: 108px;
+        padding: 15px 13px;
+        gap: 8px;
+        border-radius: 10px;
+    }
+
+    .customers-summary-card strong {
+        font-size: 25px;
+    }
+
+    .customers-summary-card .summary-label {
+        font-size: 10px;
+    }
+
+    .customers-summary-card small {
+        font-size: 10px;
+    }
+
+    .customers-status-card {
+        padding: 16px;
+    }
+
+    .customers-status-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .customers-status-item {
+        min-height: 58px;
+        padding: 10px;
+        gap: 7px;
+    }
+
+    .customers-status-item > span:not(.status-dot) {
+        font-size: 10px;
+    }
+
+    .customers-status-item strong {
+        font-size: 14px;
+    }
+
+    .customers-tabs {
+        gap: 4px;
+        padding: 5px;
+    }
+
+    .customers-tab {
+        min-height: 39px;
+        padding: 0 12px;
+        gap: 6px;
+        font-size: 11px;
+    }
+
+    .customers-tab-content > .content-card {
+        padding: 14px 11px;
+    }
+
+    .customers-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .customers-filters,
+    .customers-verification-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .customers-search {
+        width: 100%;
+        min-width: 0;
+        flex: none;
+    }
+
+    .customers-filters select,
+    .customers-verification-filters select,
+    .customers-filters .clear-filters-button {
+        width: 100%;
+        flex: none;
+    }
+
+    .customer-details-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .customer-detail-item.full-width {
+        grid-column: auto;
+    }
+
+    .customer-profile-header {
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .customer-profile-avatar {
+        width: 52px;
+        height: 52px;
+        flex-basis: 52px;
+    }
+
+    .customer-profile-info h3 {
+        font-size: 15px;
+    }
+
+    .customer-edit-dialog .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .customer-edit-dialog .admin-modal-footer {
+        flex-wrap: wrap;
+    }
+
+    .customer-edit-dialog .admin-modal-footer button {
+        flex: 1;
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+.customers-page button:focus-visible,
+.customers-page select:focus-visible,
+.customers-page input:focus-visible,
+.customers-page textarea:focus-visible {
+    outline: 2px solid rgba(194, 154, 43, 0.75);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .customers-page *,
+    .customer-details-dialog *,
+    .customer-edit-dialog * {
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================================
+   ALL ACCOUNTS — TABLE LAYOUT FIX
+========================================================= */
+
+.customers-page .admin-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-radius: 12px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.customers-page .admin-table {
+    width: 100%;
+    min-width: 1250px;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+/* COLUMN WIDTHS */
+
+.customers-page .admin-table th:nth-child(1),
+.customers-page .admin-table td:nth-child(1) {
+    width: 205px;
+}
+
+.customers-page .admin-table th:nth-child(2),
+.customers-page .admin-table td:nth-child(2) {
+    width: 220px;
+}
+
+.customers-page .admin-table th:nth-child(3),
+.customers-page .admin-table td:nth-child(3) {
+    width: 135px;
+}
+
+.customers-page .admin-table th:nth-child(4),
+.customers-page .admin-table td:nth-child(4) {
+    width: 125px;
+}
+
+.customers-page .admin-table th:nth-child(5),
+.customers-page .admin-table td:nth-child(5) {
+    width: 115px;
+}
+
+.customers-page .admin-table th:nth-child(6),
+.customers-page .admin-table td:nth-child(6) {
+    width: 165px;
+}
+
+.customers-page .admin-table th:nth-child(7),
+.customers-page .admin-table td:nth-child(7) {
+    width: 145px;
+}
+
+.customers-page .admin-table th:nth-child(8),
+.customers-page .admin-table td:nth-child(8) {
+    width: 120px;
+}
+
+/* HEADER */
+
+.customers-page .admin-table thead th {
+    padding: 16px 14px;
+    white-space: nowrap;
+    text-align: left;
+    vertical-align: middle;
+    font-size: 11px;
+    letter-spacing: 0.45px;
+}
+
+/* BODY CELLS */
+
+.customers-page .admin-table tbody td {
+    padding: 15px 14px;
+    height: 76px;
+    vertical-align: middle;
+    text-align: left;
+    overflow: hidden;
+}
+
+/* ACCOUNT CELL */
+
+.customers-page .customer-account-cell {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    width: 100%;
+}
+
+.customers-page .customer-avatar {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.customers-page .customer-account-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+    width: 100%;
+}
+
+.customers-page .customer-account-info > * {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.customers-page .customer-account-info strong {
+    font-size: 13px;
+    font-weight: 650;
+}
+
+/* EMAIL & PHONE */
+
+.customers-page .admin-table td:nth-child(2),
+.customers-page .admin-table td:nth-child(3) {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* BADGES */
+
+.customers-page .account-type-badge,
+.customers-page .status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    min-height: 27px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    line-height: 1;
+}
+
+/* SUBSCRIPTION */
+
+.customers-page .customer-subscription-cell {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 5px;
+    min-width: 0;
+}
+
+.customers-page .customer-subscription-cell > * {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ACTIONS */
+
+.customers-page .customer-row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.customers-page .table-action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* DATE */
+
+.customers-page .admin-table td:nth-child(7) {
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .customers-page .admin-table {
+        min-width: 1250px;
+    }
+}
+
+
+/* =========================================================
+   ALL ACCOUNTS — PREMIUM ACCOUNT CARDS
+========================================================= */
+
+/* TABLE LAYOUT */
+
+.customers-page .admin-table-wrapper {
+    overflow-x: auto;
+    padding: 4px 3px 12px;
+}
+
+.customers-page .admin-table {
+    width: 100%;
+    min-width: 1250px;
+    border-collapse: separate !important;
+    border-spacing: 0 11px !important;
+    table-layout: fixed;
+    background: transparent;
+}
+
+/* TABLE HEADER */
+
+.customers-page .admin-table thead th {
+    border: none !important;
+    padding: 13px 16px;
+    background: transparent !important;
+    color: var(--text-secondary, #879293);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* ACCOUNT CARD */
+
+.customers-page .admin-table tbody tr {
+    transition: transform .2s ease, filter .2s ease;
+}
+
+.customers-page .admin-table tbody td {
+    height: 82px;
+    padding: 14px 16px;
+    vertical-align: middle;
+    background: var(--card-bg, #ffffff);
+    border-top: 1px solid var(--border-color, #e9eeee);
+    border-bottom: 1px solid var(--border-color, #e9eeee);
+    color: var(--text-primary, #263536);
+    transition: background .2s ease;
+}
+
+.customers-page .admin-table tbody td:first-child {
+    border-left: 1px solid var(--border-color, #e9eeee);
+    border-radius: 12px 0 0 12px;
+}
+
+.customers-page .admin-table tbody td:last-child {
+    border-right: 1px solid var(--border-color, #e9eeee);
+    border-radius: 0 12px 12px 0;
+}
+
+.customers-page .admin-table tbody tr {
+    filter: drop-shadow(0 3px 5px rgba(20, 40, 40, .035));
+}
+
+.customers-page .admin-table tbody tr:hover {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 7px 10px rgba(20, 40, 40, .08));
+}
+
+.customers-page .admin-table tbody tr:hover td {
+    background: var(--hover-bg, #f9fbfa);
+}
+
+/* ACCOUNT IDENTITY */
+
+.customers-page .customer-account-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.customers-page .customer-avatar {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    border-radius: 13px;
+    object-fit: cover;
+    border: 1px solid var(--border-color, #e9eeee);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .06);
+}
+
+.customers-page .customer-account-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.customers-page .customer-account-info strong {
+    color: var(--text-primary, #263536);
+    font-size: 13px;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.customers-page .customer-account-info span {
+    color: var(--text-secondary, #899596);
+    font-size: 11px;
+}
+
+/* EMAIL & PHONE */
+
+.customers-page .admin-table tbody td:nth-child(2),
+.customers-page .admin-table tbody td:nth-child(3) {
+    font-size: 12px;
+    font-weight: 550;
+    color: var(--text-secondary, #667575);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* TYPE BADGES */
+
+.customers-page .account-type-badge,
+.customers-page .status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 28px;
+    padding: 6px 11px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: .2px;
+    white-space: nowrap;
+}
+
+/* SUBSCRIPTION */
+
+.customers-page .customer-subscription-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 5px;
+}
+
+.customers-page .customer-subscription-cell strong {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.customers-page .customer-subscription-cell span {
+    font-size: 10px;
+    color: var(--text-secondary, #899596);
+}
+
+/* ACTION BUTTONS */
+
+.customers-page .customer-row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.customers-page .customer-row-actions button,
+.customers-page .customer-row-actions .table-action-button {
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-color, #e5ebea);
+    border-radius: 9px;
+    background: var(--card-bg, #ffffff);
+    color: var(--text-secondary, #627272);
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.customers-page .customer-row-actions button:hover,
+.customers-page .customer-row-actions .table-action-button:hover {
+    background: #0A3B42;
+    border-color: #0A3B42;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 9px rgba(10, 59, 66, .17);
+}
+
+.customers-page .customer-row-actions button:active {
+    transform: scale(.96);
+}
+
+/* JOINED DATE */
+
+.customers-page .admin-table tbody td:nth-child(7) {
+    font-size: 11px;
+    font-weight: 550;
+    color: var(--text-secondary, #788585);
+    white-space: nowrap;
+}
+
+/* DARK MODE */
+
+[data-theme="dark"] .customers-page .admin-table tbody td {
+    background: #172426;
+    border-color: #29393b;
+}
+
+[data-theme="dark"] .customers-page .admin-table tbody tr:hover td {
+    background: #1c2c2e;
+}
+
+[data-theme="dark"] .customers-page .customer-row-actions button,
+[data-theme="dark"] .customers-page .customer-row-actions .table-action-button {
+    background: #1d2d2f;
+    border-color: #344547;
+    color: #d0dada;
+}
+
+[data-theme="dark"] .customers-page .customer-row-actions button:hover,
+[data-theme="dark"] .customers-page .customer-row-actions .table-action-button:hover {
+    background: #C29A2B;
+    border-color: #C29A2B;
+    color: #10191B;
+}
+
+[data-theme="dark"] .customers-page .admin-table tbody td:first-child,
+[data-theme="dark"] .customers-page .admin-table tbody td:last-child {
+    border-color: #29393b;
+}
+
+.customers-page .customer-avatar {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    border-radius: 13px;
+    object-fit: cover;
+    display: block;
+    background: #eef2f1;
+    border: 1px solid var(--border-color, #e5ebea);
+}
+
+/* CUSTOMER MODALS VISIBILITY FIX */
+
+.customers-page ~ .admin-modal,
+.admin-modal {
+    display: none;
+}
+
+.admin-modal.active {
+    display: flex !important;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.admin-modal[hidden] {
+    display: none !important;
+}
+
+.admin-modal.active .admin-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 25, 27, 0.65);
+    backdrop-filter: blur(5px);
+}
+
+.admin-modal.active .admin-modal-dialog {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 760px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--card-bg, #fff);
+    border-radius: 18px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.22);
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+
+
+/* =========================================================
+   CARZAWY — PREMIUM CUSTOMER PROFILE MODAL
+========================================================= */
+
+#customerDetailsModal {
+    padding: 24px;
+    align-items: center;
+    justify-content: center;
+}
+
+#customerDetailsModal .customer-details-dialog {
+    width: min(820px, 100%);
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border-color, #e5ebea);
+    border-radius: 22px;
+    background: var(--card-bg, #fff);
+    box-shadow: 0 28px 90px rgba(0, 0, 0, .25);
+}
+
+#customerDetailsModal .admin-modal-header {
+    flex-shrink: 0;
+    padding: 23px 28px;
+    border-bottom: 1px solid var(--border-color, #e9eeec);
+}
+
+#customerDetailsModal .admin-modal-header h2 {
+    margin: 5px 0 0;
+    font-size: 19px;
+    font-weight: 750;
+    color: var(--text-primary, #172b2c);
+}
+
+#customerDetailsModal .admin-modal-body {
+    padding: 26px 28px;
+    overflow-y: auto;
+}
+
+#customerDetailsModal .admin-modal-footer {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 17px 28px;
+    border-top: 1px solid var(--border-color, #e9eeec);
+    background: var(--card-bg, #fff);
+}
+
+/* PROFILE HERO */
+
+.customer-profile {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.customer-profile-hero {
+    display: flex;
+    align-items: center;
+    gap: 21px;
+    padding: 23px;
+    border: 1px solid rgba(10, 59, 66, .10);
+    border-radius: 17px;
+    background:
+        linear-gradient(120deg, rgba(10, 59, 66, .07), rgba(194, 154, 43, .06));
+}
+
+.customer-profile-avatar {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 3px solid #fff;
+    background: #e9efed;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .10);
+}
+
+.customer-profile-identity {
+    min-width: 0;
+}
+
+.customer-profile-eyebrow {
+    color: #a47c1d;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.customer-profile-identity h2 {
+    margin: 7px 0 5px;
+    color: var(--text-primary, #172b2c);
+    font-size: 23px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.customer-profile-identity p {
+    margin: 0;
+    color: var(--text-secondary, #718080);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.customer-profile-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 13px;
+}
+
+.customer-profile-badges span {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 11px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.customer-profile-type.individual {
+    color: #315d8b;
+    background: #eaf2fc;
+}
+
+.customer-profile-type.dealership {
+    color: #89651b;
+    background: #f8f0dc;
+}
+
+.customer-profile-status.active {
+    color: #18784c;
+    background: #e6f5ed;
+}
+
+.customer-profile-status.inactive {
+    color: #b44b4b;
+    background: #fceaea;
+}
+
+/* ACCOUNT META */
+
+.customer-profile-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.customer-profile-meta > div {
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--border-color, #e9eeec);
+    border-radius: 12px;
+    background: var(--input-bg, #fafcfb);
+}
+
+.customer-profile-meta span,
+.customer-profile-field span {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--text-secondary, #829090);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: .65px;
+}
+
+.customer-profile-meta strong {
+    display: block;
+    color: var(--text-primary, #253536);
+    font-size: 12px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+/* INFORMATION SECTIONS */
+
+.customer-profile-section {
+    padding-top: 4px;
+}
+
+.customer-profile-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 14px;
+}
+
+.customer-profile-section-heading h3 {
+    margin: 0;
+    color: var(--text-primary, #203233);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.customer-section-icon {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    color: #a47c1d;
+    background: rgba(194, 154, 43, .12);
+    font-size: 10px;
+    font-weight: 850;
+}
+
+.customer-profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.customer-profile-field {
+    min-width: 0;
+    padding: 14px 15px;
+    border: 1px solid var(--border-color, #e9eeec);
+    border-radius: 11px;
+    background: var(--card-bg, #fff);
+}
+
+.customer-profile-field strong {
+    display: block;
+    color: var(--text-primary, #293a3b);
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* MODAL BUTTONS */
+
+.customer-modal-button {
+    min-height: 43px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 19px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.customer-modal-button.secondary {
+    color: var(--text-secondary, #627272);
+    background: var(--card-bg, #fff);
+    border-color: var(--border-color, #dfe7e5);
+}
+
+.customer-modal-button.secondary:hover {
+    background: var(--input-bg, #f3f6f5);
+}
+
+.customer-modal-button.primary {
+    color: #fff;
+    background: #0a3b42;
+    box-shadow: 0 4px 12px rgba(10, 59, 66, .15);
+}
+
+.customer-modal-button.primary:hover {
+    background: #164f55;
+    transform: translateY(-1px);
+}
+
+/* DARK MODE */
+
+[data-theme="dark"] #customerDetailsModal .customer-details-dialog {
+    background: #142123;
+    border-color: #2b3b3c;
+}
+
+[data-theme="dark"] #customerDetailsModal .admin-modal-header,
+[data-theme="dark"] #customerDetailsModal .admin-modal-footer {
+    border-color: #2b3b3c;
+    background: #142123;
+}
+
+[data-theme="dark"] .customer-profile-hero {
+    background: linear-gradient(120deg, rgba(35, 90, 91, .22), rgba(194, 154, 43, .08));
+    border-color: #344849;
+}
+
+[data-theme="dark"] .customer-profile-meta > div,
+[data-theme="dark"] .customer-profile-field {
+    background: #192a2c;
+    border-color: #304243;
+}
+
+[data-theme="dark"] .customer-profile-identity h2,
+[data-theme="dark"] .customer-profile-section-heading h3,
+[data-theme="dark"] .customer-profile-field strong,
+[data-theme="dark"] .customer-profile-meta strong {
+    color: #edf3f1;
+}
+
+[data-theme="dark"] .customer-modal-button.secondary {
+    color: #e2e9e7;
+    background: #192a2c;
+    border-color: #394b4c;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    #customerDetailsModal {
+        padding: 10px;
+    }
+
+    #customerDetailsModal .customer-details-dialog {
+        max-height: 94vh;
+        border-radius: 17px;
+    }
+
+    #customerDetailsModal .admin-modal-header,
+    #customerDetailsModal .admin-modal-body,
+    #customerDetailsModal .admin-modal-footer {
+        padding-left: 17px;
+        padding-right: 17px;
+    }
+
+    .customer-profile-hero {
+        align-items: flex-start;
+        padding: 16px;
+        gap: 14px;
+    }
+
+    .customer-profile-avatar {
+        width: 72px;
+        height: 72px;
+        border-radius: 15px;
+    }
+
+    .customer-profile-identity h2 {
+        font-size: 17px;
+    }
+
+    .customer-profile-grid,
+    .customer-profile-meta {
+        grid-template-columns: 1fr;
+    }
+
+    #customerDetailsModal .admin-modal-footer {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.customer-profile-avatar {
+    width: 100px;
+    height: 100px;
+    min-width: 100px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 18px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+
+
+/* =========================================================
+   CARZAWY CUSTOMERS — COMPLETE DARK MODE OVERRIDE
+   Based on actual customers HTML structure
+========================================================= */
+
+html[data-theme="dark"] .customers-page {
+    color: #E8EFED;
+}
+
+/* PAGE HEADER */
+html[data-theme="dark"] .customers-page .finance-page-header h1,
+html[data-theme="dark"] .customers-page .card-heading h3,
+html[data-theme="dark"] .customers-page .customers-section-heading h3 {
+    color: #F1F5F4;
+}
+
+html[data-theme="dark"] .customers-page .finance-page-header p,
+html[data-theme="dark"] .customers-page .card-heading p,
+html[data-theme="dark"] .customers-page .summary-label,
+html[data-theme="dark"] .customers-page .customers-summary-card small {
+    color: #9BAEAA;
+}
+
+/* SUMMARY CARDS */
+html[data-theme="dark"] .customers-page .customers-summary-card,
+html[data-theme="dark"] .customers-page .customers-status-card,
+html[data-theme="dark"] .customers-page .customers-tab-content > .content-card {
+    background: #172426;
+    border-color: #2A3B3D;
+    color: #E8EFED;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .16);
+}
+
+html[data-theme="dark"] .customers-page .customers-summary-card strong {
+    color: #F4F7F6;
+}
+
+html[data-theme="dark"] .customers-page .customers-status-item {
+    background: #1D2D2F;
+    border-color: #304346;
+    color: #B9C9C5;
+}
+
+html[data-theme="dark"] .customers-page .customers-status-item strong {
+    color: #F1F5F4;
+}
+
+/* TABS */
+html[data-theme="dark"] .customers-page .customers-tabs {
+    background: #172426;
+    border-color: #2A3B3D;
+}
+
+html[data-theme="dark"] .customers-page .customers-tab {
+    color: #A9BBB7;
+}
+
+html[data-theme="dark"] .customers-page .customers-tab:hover {
+    background: #223436;
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] .customers-page .customers-tab.active {
+    background: rgba(194, 154, 43, .14);
+    color: #E4C56E;
+    border-color: rgba(194, 154, 43, .3);
+}
+
+html[data-theme="dark"] .customers-page .customers-tab-count {
+    background: #2A3D3F;
+    color: #E4C56E;
+}
+
+/* FILTERS */
+html[data-theme="dark"] .customers-page .customers-search,
+html[data-theme="dark"] .customers-page .customers-filters select,
+html[data-theme="dark"] .customers-page .customers-verification-filters select {
+    background: #101B1D;
+    border-color: #34494B;
+    color: #E8EFED;
+}
+
+html[data-theme="dark"] .customers-page .customers-search input {
+    background: transparent;
+    color: #F1F5F4;
+}
+
+html[data-theme="dark"] .customers-page .customers-search input::placeholder {
+    color: #718783;
+}
+
+html[data-theme="dark"] .customers-page .customers-filters select option,
+html[data-theme="dark"] .customers-page .customers-verification-filters select option {
+    background: #172426;
+    color: #E8EFED;
+}
+
+html[data-theme="dark"] .customers-page .clear-filters-button {
+    background: #293B3D;
+    border-color: #3B5153;
+    color: #D6E2DE;
+}
+
+/* TABLE */
+html[data-theme="dark"] .customers-page .admin-table-wrapper {
+    background: #172426;
+    border-color: #2A3B3D;
+}
+
+html[data-theme="dark"] .customers-page .admin-table {
+    background: #172426;
+    color: #DCE7E3;
+}
+
+html[data-theme="dark"] .customers-page .admin-table thead th {
+    background: #203234;
+    color: #AFC2BD;
+    border-color: #34494B;
+}
+
+html[data-theme="dark"] .customers-page .admin-table tbody td {
+    background: #172426;
+    color: #DCE7E3;
+    border-color: #2A3B3D;
+}
+
+html[data-theme="dark"] .customers-page .admin-table tbody tr:hover td {
+    background: #203234;
+}
+
+html[data-theme="dark"] .customers-page .admin-table tbody td strong {
+    color: #F1F5F4;
+}
+
+html[data-theme="dark"] .customers-page .admin-table tbody td small {
+    color: #91A7A1;
+}
+
+html[data-theme="dark"] .customers-page .table-count,
+html[data-theme="dark"] .customers-page .table-pagination {
+    color: #A9BBB7;
+}
+
+html[data-theme="dark"] .customers-page .table-pagination button {
+    background: #203234;
+    border-color: #3A5052;
+    color: #E4ECE9;
+}
+
+html[data-theme="dark"] .customers-page .table-pagination button:disabled {
+    opacity: .4;
+}
+
+html[data-theme="dark"] .customers-page .table-empty-state {
+    color: #A9BBB7;
+}
+
+html[data-theme="dark"] .customers-page .table-empty-state h3 {
+    color: #E8EFED;
+}
+
+/* MODALS — VISIBILITY */
+.admin-modal[hidden] {
+    display: none !important;
+}
+
+html[data-theme="dark"] .admin-modal:not([hidden]) {
+    color: #E8EFED;
+}
+
+html[data-theme="dark"] .admin-modal .admin-modal-dialog {
+    background: #172426;
+    border: 1px solid #304446;
+    color: #E8EFED;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .45);
+}
+
+html[data-theme="dark"] .admin-modal .admin-modal-header {
+    background: #1B2B2D;
+    border-color: #304446;
+}
+
+html[data-theme="dark"] .admin-modal .admin-modal-header h2 {
+    color: #F2F6F4;
+}
+
+html[data-theme="dark"] .admin-modal .admin-modal-header .eyebrow {
+    color: #D5B45D;
+}
+
+html[data-theme="dark"] .admin-modal .admin-modal-close {
+    background: #293D3F;
+    color: #DCE7E3;
+    border-color: #3B5254;
+}
+
+html[data-theme="dark"] .admin-modal .admin-modal-close:hover {
+    background: #3A5052;
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] .admin-modal .admin-modal-body {
+    background: #172426;
+    color: #DCE7E3;
+}
+
+html[data-theme="dark"] .admin-modal .admin-modal-footer {
+    background: #1B2B2D;
+    border-color: #304446;
+}
+
+/* DETAILS MODAL */
+html[data-theme="dark"] #customerDetailsModal .customer-profile,
+html[data-theme="dark"] #customerDetailsModal .customer-profile-hero,
+html[data-theme="dark"] #customerDetailsModal .customer-profile-header {
+    background: #203234;
+    border-color: #34494B;
+    color: #E8EFED;
+}
+
+html[data-theme="dark"] #customerDetailsModal .customer-profile-identity h3,
+html[data-theme="dark"] #customerDetailsModal .customer-profile-identity h2 {
+    color: #F2F6F4;
+}
+
+html[data-theme="dark"] #customerDetailsModal .customer-profile-identity p,
+html[data-theme="dark"] #customerDetailsModal .customer-profile-meta,
+html[data-theme="dark"] #customerDetailsModal .customer-profile-meta > div {
+    color: #A9BBB7;
+}
+
+html[data-theme="dark"] #customerDetailsModal .customer-profile-section {
+    background: #1B2B2D;
+    border-color: #304446;
+}
+
+html[data-theme="dark"] #customerDetailsModal .customer-profile-section h3,
+html[data-theme="dark"] #customerDetailsModal .customer-profile-section h4 {
+    color: #E4C56E;
+}
+
+html[data-theme="dark"] #customerDetailsModal .customer-profile-field {
+    background: #203234;
+    border-color: #34494B;
+}
+
+html[data-theme="dark"] #customerDetailsModal .customer-profile-field span,
+html[data-theme="dark"] #customerDetailsModal .customer-profile-field small {
+    color: #91A7A1;
+}
+
+html[data-theme="dark"] #customerDetailsModal .customer-profile-field strong {
+    color: #E8EFED;
+}
+
+/* SQUARE ACCOUNT AVATAR — SUPPORT IMG AND WRAPPER */
+#customerDetailsModal .customer-profile-avatar {
+    width: 100px;
+    height: 100px;
+    min-width: 100px;
+    aspect-ratio: 1 / 1;
+    flex: 0 0 100px;
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+#customerDetailsModal img.customer-profile-avatar,
+#customerDetailsModal .customer-profile-avatar img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* EDIT MODAL FORM */
+html[data-theme="dark"] #customerEditModal .form-section {
+    background: #1B2B2D;
+    border-color: #304446;
+}
+
+html[data-theme="dark"] #customerEditModal .form-section-heading h3 {
+    color: #E4C56E;
+}
+
+html[data-theme="dark"] #customerEditModal .form-section-heading p {
+    color: #91A7A1;
+}
+
+html[data-theme="dark"] #customerEditModal .form-field label {
+    color: #DCE7E3;
+}
+
+html[data-theme="dark"] #customerEditModal .form-field input,
+html[data-theme="dark"] #customerEditModal .form-field textarea,
+html[data-theme="dark"] #customerEditModal .form-field select {
+    background: #101B1D;
+    border-color: #3A5052;
+    color: #F1F5F4;
+}
+
+html[data-theme="dark"] #customerEditModal .form-field input::placeholder,
+html[data-theme="dark"] #customerEditModal .form-field textarea::placeholder {
+    color: #718783;
+}
+
+html[data-theme="dark"] #customerEditModal .form-field input:focus,
+html[data-theme="dark"] #customerEditModal .form-field textarea:focus,
+html[data-theme="dark"] #customerEditModal .form-field select:focus {
+    border-color: #C29A2B;
+    box-shadow: 0 0 0 3px rgba(194, 154, 43, .13);
+}
+
+html[data-theme="dark"] #customerEditModal .admin-switch-field {
+    background: #203234;
+    border-color: #34494B;
+    color: #E8EFED;
+}
+
+html[data-theme="dark"] #customerEditModal .admin-switch-field small {
+    color: #91A7A1;
+}
+
+/* VERIFICATION MODAL */
+html[data-theme="dark"] #dealershipVerificationModal .admin-modal-body {
+    background: #172426;
+    color: #DCE7E3;
+}
+
+html[data-theme="dark"] #dealershipVerificationModal .admin-modal-body h3,
+html[data-theme="dark"] #dealershipVerificationModal .admin-modal-body h4 {
+    color: #E4C56E;
+}
+
+html[data-theme="dark"] #dealershipVerificationModal .admin-modal-body p,
+html[data-theme="dark"] #dealershipVerificationModal .admin-modal-body small {
+    color: #A9BBB7;
+}
+
+/* BUTTONS */
+html[data-theme="dark"] .admin-modal .primary-button,
+html[data-theme="dark"] .admin-modal .secondary-button,
+html[data-theme="dark"] .admin-modal .customer-modal-button {
+    border-color: #405658;
+}
+
+html[data-theme="dark"] .admin-modal .secondary-button {
+    background: #293D3F;
+    color: #E8EFED;
+}
+
+html[data-theme="dark"] .admin-modal .secondary-button:hover {
+    background: #354B4D;
+}
+
+html[data-theme="dark"] .admin-modal .primary-button {
+    background: #C29A2B;
+    color: #142021;
+}
+
+html[data-theme="dark"] .admin-modal .primary-button:hover {
+    background: #D5AE45;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    #customerDetailsModal .customer-profile-avatar {
+        width: 76px;
+        height: 76px;
+        min-width: 76px;
+        flex-basis: 76px;
+        border-radius: 14px;
+    }
+}
+
+
+/* FIX — CUSTOMERS STATISTICS CARDS DARK MODE */
+
+html[data-theme="dark"] .customers-page .customers-summary-grid .customers-summary-card {
+    background: #172426 !important;
+    background-color: #172426 !important;
+    border: 1px solid #304446 !important;
+    color: #E8EFED !important;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .20) !important;
+}
+
+html[data-theme="dark"] .customers-page .customers-summary-grid .customers-summary-card * {
+    color: #E8EFED;
+}
+
+html[data-theme="dark"] .customers-page .customers-summary-grid .customers-summary-card .summary-label {
+    color: #A9BBB7 !important;
+}
+
+html[data-theme="dark"] .customers-page .customers-summary-grid .customers-summary-card strong {
+    color: #E4C56E !important;
+}
+
+html[data-theme="dark"] .customers-page .customers-summary-grid .customers-summary-card small {
+    color: #91A7A1 !important;
+}
+
+/* ACCOUNT OVERVIEW CARD */
+html[data-theme="dark"] .customers-page .customers-status-card {
+    background: #172426 !important;
+    background-color: #172426 !important;
+    border-color: #304446 !important;
+    color: #E8EFED !important;
+}
+
+html[data-theme="dark"] .customers-page .customers-status-grid .customers-status-item {
+    background: #203234 !important;
+    background-color: #203234 !important;
+    border: 1px solid #34494B !important;
+    color: #DCE7E3 !important;
+}
+
+html[data-theme="dark"] .customers-page .customers-status-grid .customers-status-item strong {
+    color: #E4C56E !important;
+}
+
+
+/* =========================================================
+   CARZAWY — CUSTOMERS DEEP DARK STATISTICS
+========================================================= */
+
+/* Five summary cards */
+html[data-theme="dark"] .customers-page .customers-summary-card {
+    background: #111719 !important;
+    background-color: #111719 !important;
+    border: 1px solid #263437 !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .30) !important;
+}
+
+html[data-theme="dark"] .customers-page .customers-summary-card .summary-label {
+    color: #8FA19D !important;
+}
+
+html[data-theme="dark"] .customers-page .customers-summary-card strong {
+    color: #E4C56E !important;
+}
+
+html[data-theme="dark"] .customers-page .customers-summary-card small {
+    color: #71827E !important;
+}
+
+/* Account Overview main card */
+html[data-theme="dark"] .customers-page .customers-status-card {
+    background: #111719 !important;
+    background-color: #111719 !important;
+    border: 1px solid #263437 !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .25) !important;
+}
+
+/* Account Overview inner four cards */
+html[data-theme="dark"] .customers-page .customers-status-item {
+    background: #0B1113 !important;
+    background-color: #0B1113 !important;
+    border: 1px solid #263437 !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.02) !important;
+}
+
+html[data-theme="dark"] .customers-page .customers-status-item span:not(.status-dot) {
+    color: #9AABA6 !important;
+}
+
+html[data-theme="dark"] .customers-page .customers-status-item strong {
+    color: #E4C56E !important;
+}
+
+/* Overview headings */
+html[data-theme="dark"] .customers-page .customers-status-card .card-heading h3 {
+    color: #E8EFED !important;
+}
+
+html[data-theme="dark"] .customers-page .customers-status-card .card-heading p {
+    color: #7F928D !important;
+}
+
+
+
+/* =========================================================
+   CARZAWY CUSTOMERS — DARK STATISTICS
+========================================================= */
+
+:root[data-theme="dark"] .customers-page .customers-summary-card {
+    background: #111719 !important;
+    background-color: #111719 !important;
+    border: 1px solid #29383A !important;
+    color: #E8EFED !important;
+}
+
+:root[data-theme="dark"] .customers-page .customers-summary-card .summary-label {
+    color: #91A29D !important;
+}
+
+:root[data-theme="dark"] .customers-page .customers-summary-card strong {
+    color: #E4C56E !important;
+}
+
+:root[data-theme="dark"] .customers-page .customers-summary-card small {
+    color: #71817D !important;
+}
+
+:root[data-theme="dark"] .customers-page .customers-status-card {
+    background: #111719 !important;
+    border: 1px solid #29383A !important;
+    color: #E8EFED !important;
+}
+
+:root[data-theme="dark"] .customers-page .customers-status-item {
+    background: #090F11 !important;
+    border: 1px solid #29383A !important;
+    color: #B7C5C1 !important;
+}
+
+:root[data-theme="dark"] .customers-page .customers-status-item strong {
+    color: #E4C56E !important;
+}
+
+:root[data-theme="dark"] .customers-page .customers-status-card h3 {
+    color: #E8EFED !important;
+}
+
+:root[data-theme="dark"] .customers-page .customers-status-card p {
+    color: #82938E !important;
+}

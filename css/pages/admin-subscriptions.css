@@ -2849,3 +2849,105 @@
 [data-theme="dark"] .subscription-plan-card.is-inactive .plan-price-value strong {
     color: #A6B1AB;
 }
+
+/* =========================================================
+   PLANS GRID — HORIZONTAL SCROLL
+========================================================= */
+
+#individualPlansGrid,
+#dealershipPlansGrid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 22px) / 2);
+    grid-template-columns: unset;
+
+    gap: 22px;
+    align-items: stretch;
+
+    width: 100%;
+    min-width: 0;
+    margin-top: 22px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding: 4px 3px 18px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #0A3B42 #E9EDE9;
+}
+
+/* Cards */
+
+#individualPlansGrid > .subscription-plan-card,
+#dealershipPlansGrid > .subscription-plan-card {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Loading and empty states */
+
+#individualPlansGrid > .table-loading,
+#dealershipPlansGrid > .table-loading,
+#individualPlansGrid > .table-error,
+#dealershipPlansGrid > .table-error,
+#individualPlansGrid > .plan-features-empty,
+#dealershipPlansGrid > .plan-features-empty,
+#individualPlansGrid > .plans-empty-state,
+#dealershipPlansGrid > .plans-empty-state {
+    grid-column: auto;
+    width: 100%;
+}
+
+/* Horizontal scrollbar — Chrome / Edge */
+
+#individualPlansGrid::-webkit-scrollbar,
+#dealershipPlansGrid::-webkit-scrollbar {
+    height: 9px;
+}
+
+#individualPlansGrid::-webkit-scrollbar-track,
+#dealershipPlansGrid::-webkit-scrollbar-track {
+    background: #E9EDE9;
+    border-radius: 10px;
+}
+
+#individualPlansGrid::-webkit-scrollbar-thumb,
+#dealershipPlansGrid::-webkit-scrollbar-thumb {
+    background: #0A3B42;
+    border: 2px solid #E9EDE9;
+    border-radius: 10px;
+}
+
+#individualPlansGrid::-webkit-scrollbar-thumb:hover,
+#dealershipPlansGrid::-webkit-scrollbar-thumb:hover {
+    background: #164F55;
+}
+
+/* Dark mode */
+
+[data-theme="dark"] #individualPlansGrid,
+[data-theme="dark"] #dealershipPlansGrid {
+    scrollbar-color: #D5AE4D #263633;
+}
+
+[data-theme="dark"] #individualPlansGrid::-webkit-scrollbar-track,
+[data-theme="dark"] #dealershipPlansGrid::-webkit-scrollbar-track {
+    background: #263633;
+}
+
+[data-theme="dark"] #individualPlansGrid::-webkit-scrollbar-thumb,
+[data-theme="dark"] #dealershipPlansGrid::-webkit-scrollbar-thumb {
+    background: #D5AE4D;
+    border-color: #263633;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    #individualPlansGrid,
+    #dealershipPlansGrid {
+        grid-auto-columns: 88%;
+        gap: 14px;
+    }
+}
