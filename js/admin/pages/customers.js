@@ -409,7 +409,9 @@ function updateOverview() {
     );
 
     const pending = dealerships.filter(
-        account => getVerificationStatus(account) === "pending"
+        account =>
+            getAccountStatus(account) !== "deleted" &&
+            getVerificationStatus(account) === "pending"
     );
 
     setText(elements.total, accounts.length);
@@ -670,23 +672,25 @@ function renderAccountsTable(accounts) {
 
                         <button
                             type="button"
-                            class="table-action-button"
+                            class="table-action-button customer-view-action"
                             data-action="view"
                             data-customer-id="${escapeHTML(account.user_id)}"
                             title="View account">
                             View
                         </button>
 
-                        <button
-                            type="button"
-                            class="table-action-button"
-                            data-action="edit"
-                            data-customer-id="${escapeHTML(account.user_id)}"
-                            title="Edit account">
-                            Edit
-                        </button>
+                        ${status !== "deleted" ? `
+                            <button
+                                type="button"
+                                class="table-action-button customer-edit-action"
+                                data-action="edit"
+                                data-customer-id="${escapeHTML(account.user_id)}"
+                                title="Edit account">
+                                Edit
+                            </button>
+                        ` : ""}
 
-                        ${account.account_type === "dealership" ? `
+                        ${account.account_type === "dealership" && status !== "deleted" ? `
                             <button
                                 type="button"
                                 class="table-action-button"
@@ -833,8 +837,6 @@ async function toggleCustomerAccountStatus(userId, button) {
 
     const isCurrentlyActive = account.account_is_active === true;
     const newStatus = !isCurrentlyActive;
-    const accountName = getAccountName(account);
-
     const confirmed = await showCustomerStatusConfirmation(
         account,
         newStatus
@@ -885,6 +887,265 @@ async function toggleCustomerAccountStatus(userId, button) {
 }
 
 
+/* =========================================================
+   SOFT DELETE ACCOUNT
+========================================================= */
+
+function showDeleteAccountConfirmation(account) {
+    return new Promise(resolve => {
+        document.getElementById("customerDeleteConfirmModal")?.remove();
+
+        const name = getAccountName(account);
+        const isDealership = account.account_type === "dealership";
+        const avatar = account.avatar_url || "/assets/images/branding/default-avatar.jpg";
+
+        const modal = document.createElement("div");
+        modal.id = "customerDeleteConfirmModal";
+        modal.className = "customer-delete-confirm-overlay";
+
+        modal.innerHTML = `
+            <div
+                class="customer-delete-confirm-dialog"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="customerDeleteConfirmTitle">
+
+                <div class="customer-delete-confirm-icon" aria-hidden="true">!</div>
+
+                <span class="customer-delete-confirm-eyebrow">ACCOUNT MANAGEMENT</span>
+
+                <h3 id="customerDeleteConfirmTitle">Delete Account?</h3>
+
+                <p class="customer-delete-description">
+                    This account will be removed from active platform usage.
+                </p>
+
+                <div class="customer-delete-account">
+                    <img
+                        src="${escapeHTML(avatar)}"
+                        alt=""
+                        onerror="this.onerror=null;this.src='/assets/images/branding/default-avatar.jpg';">
+                    <div>
+                        <strong class="customer-delete-account-name"></strong>
+                        <small>${isDealership ? "Dealership Account" : "Individual Account"}</small>
+                    </div>
+                </div>
+
+                <div class="customer-delete-warning">
+                    <span aria-hidden="true">!</span>
+                    <div>
+                        <strong>Soft deletion — data will be retained</strong>
+                        <p>
+                            The account will lose platform access. Its listings and dealership
+                            page will be hidden from the public. Related records and financial
+                            history will remain stored. Dealership visibility and verification
+                            settings will not be changed.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="customer-delete-actions">
+                    <button type="button" class="customer-delete-cancel">Cancel</button>
+                    <button type="button" class="customer-delete-confirm">Delete Account</button>
+                </div>
+            </div>
+        `;
+
+        modal.querySelector(".customer-delete-account-name").textContent = name;
+        document.body.appendChild(modal);
+        document.body.classList.add("customer-confirm-open");
+
+        const cancelButton = modal.querySelector(".customer-delete-cancel");
+        const confirmButton = modal.querySelector(".customer-delete-confirm");
+        let settled = false;
+
+        const finish = result => {
+            if (settled) return;
+            settled = true;
+
+            document.removeEventListener("keydown", handleEscape);
+            modal.classList.remove("visible");
+            document.body.classList.remove("customer-confirm-open");
+            setTimeout(() => modal.remove(), 180);
+            resolve(result);
+        };
+
+        const handleEscape = event => {
+            if (event.key === "Escape") finish(false);
+        };
+
+        cancelButton.addEventListener("click", () => finish(false));
+        confirmButton.addEventListener("click", () => finish(true));
+        modal.addEventListener("click", event => {
+            if (event.target === modal) finish(false);
+        });
+        document.addEventListener("keydown", handleEscape);
+
+        requestAnimationFrame(() => {
+            modal.classList.add("visible");
+            cancelButton.focus();
+        });
+    });
+}
+
+function showRestoreAccountConfirmation(account) {
+    return new Promise(resolve => {
+        document.getElementById("customerRestoreConfirmModal")?.remove();
+
+        const name = getAccountName(account);
+        const isDealership = account.account_type === "dealership";
+        const avatar = account.avatar_url || "/assets/images/branding/default-avatar.jpg";
+        const modal = document.createElement("div");
+        modal.id = "customerRestoreConfirmModal";
+        modal.className = "customer-delete-confirm-overlay customer-restore-confirm-overlay";
+
+        modal.innerHTML = `
+            <div class="customer-delete-confirm-dialog customer-restore-confirm-dialog"
+                 role="dialog" aria-modal="true" aria-labelledby="customerRestoreConfirmTitle">
+                <div class="customer-delete-confirm-icon customer-restore-confirm-icon" aria-hidden="true">↻</div>
+                <span class="customer-delete-confirm-eyebrow">ACCOUNT MANAGEMENT</span>
+                <h3 id="customerRestoreConfirmTitle">Restore Account?</h3>
+                <p class="customer-delete-description">
+                    This account will be restored and regain access to Carzawy.
+                </p>
+                <div class="customer-delete-account">
+                    <img src="${escapeHTML(avatar)}" alt=""
+                         onerror="this.onerror=null;this.src='/assets/images/branding/default-avatar.jpg';">
+                    <div>
+                        <strong class="customer-restore-account-name"></strong>
+                        <small>${isDealership ? "Dealership Account" : "Individual Account"}</small>
+                    </div>
+                </div>
+                <div class="customer-delete-warning customer-restore-warning">
+                    <span aria-hidden="true">i</span>
+                    <div>
+                        <strong>Account access will be re-enabled</strong>
+                        <p>
+                            The account will become Active. Its existing listings and dealership
+                            visibility settings will be preserved; public visibility will follow
+                            the account's existing listing and dealership settings.
+                        </p>
+                    </div>
+                </div>
+                <div class="customer-delete-actions customer-restore-actions">
+                    <button type="button" class="customer-delete-cancel">Cancel</button>
+                    <button type="button" class="customer-delete-confirm customer-restore-confirm">Restore Account</button>
+                </div>
+            </div>
+        `;
+
+        modal.querySelector(".customer-restore-account-name").textContent = name;
+        document.body.appendChild(modal);
+        document.body.classList.add("customer-confirm-open");
+
+        const cancelButton = modal.querySelector(".customer-delete-cancel");
+        const confirmButton = modal.querySelector(".customer-delete-confirm");
+        let settled = false;
+        const finish = result => {
+            if (settled) return;
+            settled = true;
+            document.removeEventListener("keydown", handleEscape);
+            modal.classList.remove("visible");
+            document.body.classList.remove("customer-confirm-open");
+            setTimeout(() => modal.remove(), 180);
+            resolve(result);
+        };
+        const handleEscape = event => {
+            if (event.key === "Escape") finish(false);
+        };
+        cancelButton.addEventListener("click", () => finish(false));
+        confirmButton.addEventListener("click", () => finish(true));
+        modal.addEventListener("click", event => {
+            if (event.target === modal) finish(false);
+        });
+        document.addEventListener("keydown", handleEscape);
+        requestAnimationFrame(() => {
+            modal.classList.add("visible");
+            cancelButton.focus();
+        });
+    });
+}
+
+async function restoreCustomerAccount(userId, button) {
+    const account = getAccountById(userId);
+    if (!account || !button) return;
+
+    if (!account.deleted_at && getAccountStatus(account) !== "deleted") {
+        showToast("This account is not deleted.", "error");
+        return;
+    }
+
+    const confirmed = await showRestoreAccountConfirmation(account);
+    if (!confirmed) return;
+
+    button.disabled = true;
+    button.classList.add("loading");
+
+    try {
+        const { error } = await supabase.rpc(
+            "admin_restore_customer_account",
+            { p_user_id: userId }
+        );
+        if (error) throw error;
+
+        await loadCustomers();
+        const restoredAccount = getAccountById(userId);
+        if (restoredAccount) showCustomerDetails(restoredAccount);
+
+        showToast("Account restored successfully.", "success");
+    } catch (error) {
+        console.error("Account restoration failed:", error);
+        showToast(error.message || "Failed to restore account.", "error");
+        button.disabled = false;
+        button.classList.remove("loading");
+    }
+}
+
+
+async function deleteCustomerAccount(userId, button) {
+    const account = getAccountById(userId);
+
+    if (!account || !button) return;
+
+    if (account.deleted_at || getAccountStatus(account) === "deleted") {
+        showToast("This account has already been deleted.", "error");
+        return;
+    }
+
+    const confirmed = await showDeleteAccountConfirmation(account);
+    if (!confirmed) return;
+
+    button.disabled = true;
+    button.classList.add("loading");
+
+    try {
+        const { data, error } = await supabase.rpc(
+            "admin_delete_customer_account",
+            { p_user_id: userId }
+        );
+
+        if (error) throw error;
+        if (data && data.success === false) {
+            throw new Error(data.message || "Account deletion was not completed.");
+        }
+
+        closeModal(elements.detailsModal);
+        state.selectedAccount = null;
+
+        await loadCustomers();
+
+        showToast("Account deleted successfully.", "success");
+
+    } catch (error) {
+        console.error("Account deletion failed:", error);
+        showToast(error.message || "Failed to delete account.", "error");
+
+        button.disabled = false;
+        button.classList.remove("loading");
+    }
+}
+
+
 
 function updateAccountsPagination() {
     const totalPages = Math.max(
@@ -913,8 +1174,12 @@ function updateAccountsPagination() {
 ========================================================= */
 
 function buildVerificationAccounts() {
+    // Deleted dealerships remain visible in All Accounts, but must not
+    // remain in the active verification work queue.
     state.verificationAccounts = state.accounts.filter(
-        account => account.account_type === "dealership"
+        account =>
+            account.account_type === "dealership" &&
+            !account.deleted_at
     );
 }
 
@@ -1172,7 +1437,16 @@ function showCustomerDetails(account) {
                 Close
             </button>
 
-            ${!isDeleted ? `
+            ${isDeleted ? `
+                <button
+                    type="button"
+                    class="customer-modal-button customer-restore-button"
+                    data-action="restore-account"
+                    data-customer-id="${escapeHTML(account.user_id)}">
+                    <span aria-hidden="true">↻</span>
+                    Restore Account
+                </button>
+            ` : `
                 <button
                     type="button"
                     class="customer-modal-button ${isActive ? "suspend" : "activate"}"
@@ -1181,16 +1455,25 @@ function showCustomerDetails(account) {
                     <span>${isActive ? "Ⅱ" : "✓"}</span>
                     ${isActive ? "Suspend Account" : "Activate Account"}
                 </button>
-            ` : ""}
 
-            <button
-                type="button"
-                class="customer-modal-button primary"
-                data-action="edit"
-                data-customer-id="${escapeHTML(account.user_id)}">
-                <span>✎</span>
-                Edit Account
-            </button>
+                <button
+                    type="button"
+                    class="customer-modal-button primary"
+                    data-action="edit"
+                    data-customer-id="${escapeHTML(account.user_id)}">
+                    <span>✎</span>
+                    Edit Account
+                </button>
+
+                <button
+                    type="button"
+                    class="customer-modal-button customer-delete-button"
+                    data-action="delete-account"
+                    data-customer-id="${escapeHTML(account.user_id)}">
+                    <span aria-hidden="true">⌫</span>
+                    Delete Account
+                </button>
+            `}
         `;
     }
 
@@ -1210,7 +1493,7 @@ function setCheckboxValue(element, value) {
 }
 
 function showEditModal(account) {
-    if (!account) return;
+    if (!account || account.deleted_at) return;
 
     state.selectedAccount = account;
 
@@ -1285,7 +1568,9 @@ function showEditError(message) {
 }
 
 
-async function saveCustomerChanges() {
+async function saveCustomerChanges(event) {
+    event?.preventDefault();
+
     const account = state.selectedAccount;
 
     if (!account) return;
@@ -1293,22 +1578,22 @@ async function saveCustomerChanges() {
     const userId = account.user_id;
     const isDealership = account.account_type === "dealership";
 
-    const fullName = $("editFullName")?.value.trim() || "";
-    const dealershipName = $("editDealershipName")?.value.trim() || "";
+    const fullName = elements.editName?.value.trim() || "";
+    const dealershipName = elements.editDealershipName?.value.trim() || "";
 
     if (isDealership && !dealershipName) {
         showToast("Dealership name is required.", "error");
-        $("editDealershipName")?.focus();
+        elements.editDealershipName?.focus();
         return;
     }
 
     if (!isDealership && !fullName) {
         showToast("Customer name is required.", "error");
-        $("editFullName")?.focus();
+        elements.editName?.focus();
         return;
     }
 
-    const saveButton = elements.saveCustomerButton;
+    const saveButton = elements.saveChanges;
 
     if (saveButton) {
         saveButton.disabled = true;
@@ -1322,48 +1607,48 @@ async function saveCustomerChanges() {
                 p_user_id: userId,
 
                 p_full_name: fullName,
-                p_phone: $("editPhone")?.value.trim() || null,
-                p_city: $("editCity")?.value.trim() || null,
-                p_governorate: $("editGovernorate")?.value.trim() || null,
-                p_account_is_active: $("editIsActive")?.checked ?? true,
+                p_phone: elements.editPhone?.value.trim() || null,
+                p_city: elements.editCity?.value.trim() || null,
+                p_governorate: elements.editGovernorate?.value.trim() || null,
+                p_account_is_active: elements.editIsActive?.checked ?? true,
 
                 p_dealership_name: isDealership
                     ? dealershipName
                     : null,
 
                 p_dealership_phone: isDealership
-                    ? $("editDealershipPhone")?.value.trim() || null
+                    ? elements.editDealershipPhone?.value.trim() || null
                     : null,
 
                 p_dealership_email: isDealership
-                    ? $("editDealershipEmail")?.value.trim() || null
+                    ? elements.editDealershipEmail?.value.trim() || null
                     : null,
 
                 p_dealership_whatsapp: isDealership
-                    ? $("editDealershipWhatsapp")?.value.trim() || null
+                    ? elements.editDealershipWhatsapp?.value.trim() || null
                     : null,
 
                 p_dealership_city: isDealership
-                    ? $("editDealershipCity")?.value.trim() || null
+                    ? elements.editDealershipCity?.value.trim() || null
                     : null,
 
                 p_dealership_governorate: isDealership
-                    ? $("editDealershipGovernorate")?.value.trim() || null
+                    ? elements.editDealershipGovernorate?.value.trim() || null
                     : null,
 
                 p_dealership_address: isDealership
-                    ? $("editDealershipAddress")?.value.trim() || null
+                    ? elements.editDealershipAddress?.value.trim() || null
                     : null,
 
                 p_dealership_is_active: isDealership
-                    ? $("editDealershipIsActive")?.checked ?? true
+                    ? elements.editDealershipIsActive?.checked ?? true
                     : null
             }
         );
 
         if (error) throw error;
 
-        closeModal(elements.customerEditModal);
+        closeModal(elements.editModal);
 
         await loadCustomers();
 
@@ -1394,7 +1679,7 @@ async function saveCustomerChanges() {
 ========================================================= */
 
 function showVerificationModal(account) {
-    if (!account || account.account_type !== "dealership") return;
+    if (!account || account.account_type !== "dealership" || account.deleted_at) return;
 
     state.selectedVerification = account;
 
@@ -1500,7 +1785,7 @@ function showVerificationModal(account) {
 async function updateDealershipVerification(userId, status, button) {
     const account = getAccountById(userId);
 
-    if (!account || !account.dealership_id) {
+    if (!account || account.deleted_at || !account.dealership_id) {
         showToast("Dealership record was not found.", "error");
         return;
     }
@@ -1596,6 +1881,16 @@ function handleTableActions(event) {
 
     if (action === "toggle-status") {
         toggleCustomerAccountStatus(userId, button);
+        return;
+    }
+
+    if (action === "delete-account") {
+        deleteCustomerAccount(userId, button);
+        return;
+    }
+
+    if (action === "restore-account") {
+        restoreCustomerAccount(userId, button);
         return;
     }
 
@@ -1708,25 +2003,7 @@ function bindEvents() {
         }
     });
 
-    // Account status action
-    elements.tableBody?.addEventListener("click", event => {
-        const button = event.target.closest(
-            '[data-action="toggle-status"]'
-        );
-
-        if (!button || !elements.tableBody.contains(button)) return;
-
-        event.preventDefault();
-        event.stopImmediatePropagation();
-
-        const userId = button.dataset.customerId;
-
-        if (!userId) return;
-
-        toggleCustomerAccountStatus(userId, button);
-    });
-
-    // Existing table actions
+    // Delegated actions for account, verification, and details controls
     elements.tableBody?.addEventListener("click", handleTableActions);
     elements.verificationTableBody?.addEventListener("click", handleTableActions);
     elements.detailsActions?.addEventListener("click", handleTableActions);
