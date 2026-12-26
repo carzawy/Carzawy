@@ -1,0 +1,621 @@
+
+<div class="subscriptions-page">
+
+    <!-- PAGE HEADER -->
+    <div class="finance-page-header">
+        <div>
+            <span class="eyebrow">REVENUE & MEMBERSHIP</span>
+            <h1>Subscriptions Management</h1>
+            <p>Monitor customer memberships and manage subscription plans.</p>
+        </div>
+
+        <button class="refresh-button" id="refreshSubscriptions" type="button">
+            <span>↻</span>
+            Refresh Data
+        </button>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="subscription-summary-grid">
+        <article class="subscription-summary-card">
+            <span class="summary-label">Total Subscriptions</span>
+            <strong id="subscriptionsTotalCount">—</strong>
+            <small>All recorded subscriptions</small>
+        </article>
+
+        <article class="subscription-summary-card">
+            <span class="summary-label">Active Subscriptions</span>
+            <strong id="subscriptionsActiveCount">—</strong>
+            <small>Currently active memberships</small>
+        </article>
+
+        <article class="subscription-summary-card">
+            <span class="summary-label">Pending Subscriptions</span>
+            <strong id="subscriptionsPendingCount">—</strong>
+            <small>Awaiting activation</small>
+        </article>
+
+        <article class="subscription-summary-card">
+            <span class="summary-label">Available Plans</span>
+            <strong id="subscriptionsPlansCount">—</strong>
+            <small>Currently active plans</small>
+        </article>
+    </div>
+
+    <!-- SUBSCRIPTION STATUS -->
+    <section class="content-card subscription-status-card">
+        <div class="card-heading">
+            <div>
+                <h3>Subscription Status</h3>
+                <p>Distribution across all membership statuses</p>
+            </div>
+        </div>
+
+        <div class="subscription-status-grid">
+            <div class="subscription-status-item">
+                <span class="status-dot active"></span>
+                <span>Active</span>
+                <strong id="subscriptionStatusActive">—</strong>
+            </div>
+
+            <div class="subscription-status-item">
+                <span class="status-dot pending"></span>
+                <span>Pending</span>
+                <strong id="subscriptionStatusPending">—</strong>
+            </div>
+
+            <div class="subscription-status-item">
+                <span class="status-dot expired"></span>
+                <span>Expired</span>
+                <strong id="subscriptionStatusExpired">—</strong>
+            </div>
+
+            <div class="subscription-status-item">
+                <span class="status-dot suspended"></span>
+                <span>Suspended</span>
+                <strong id="subscriptionStatusSuspended">—</strong>
+            </div>
+
+            <div class="subscription-status-item">
+                <span class="status-dot cancelled"></span>
+                <span>Cancelled</span>
+                <strong id="subscriptionStatusCancelled">—</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- TABS -->
+    <div class="subscription-tabs" role="tablist">
+        <button
+            class="subscription-tab active"
+            type="button"
+            data-subscription-tab="subscriptions"
+            role="tab"
+            aria-selected="true">
+            <span>▣</span>
+            Subscriptions
+        </button>
+
+        <button
+            class="subscription-tab"
+            type="button"
+            data-subscription-tab="plans"
+            role="tab"
+            aria-selected="false">
+            <span>◈</span>
+            Plans Management
+        </button>
+    </div>
+
+    <!-- SUBSCRIPTIONS TAB -->
+    <section
+        class="subscription-tab-content active"
+        id="subscriptionsTabContent"
+        role="tabpanel">
+
+        <div class="content-card">
+            <div class="card-heading subscription-section-heading">
+                <div>
+                    <h3>All Subscriptions</h3>
+                    <p>Search and review platform memberships</p>
+                </div>
+
+                <span class="table-count" id="subscriptionsTabCount">
+                    0 subscriptions
+                </span>
+            </div>
+
+            <!-- FILTERS -->
+            <div class="subscription-filters">
+                <div class="subscription-search">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        id="subscriptionSearch"
+                        placeholder="Search by user name or subscription ID..."
+                        autocomplete="off">
+                </div>
+
+                <select id="subscriptionStatusFilter">
+                    <option value="">All Statuses</option>
+                    <option value="active">Active</option>
+                    <option value="pending">Pending</option>
+                    <option value="expired">Expired</option>
+                    <option value="suspended">Suspended</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+
+                <select id="subscriptionPlanFilter">
+                    <option value="">All Plans</option>
+                </select>
+
+                <select id="subscriptionDateFilter">
+                    <option value="all">All Time</option>
+                    <option value="today">Today</option>
+                    <option value="7days">Last 7 Days</option>
+                    <option value="30days">Last 30 Days</option>
+                    <option value="month">This Month</option>
+                </select>
+
+                <button
+                    class="clear-filters-button"
+                    id="clearSubscriptionFilters"
+                    type="button">
+                    Clear Filters
+                </button>
+            </div>
+
+            <!-- TABLE -->
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>SUBSCRIBER</th>
+                            <th>ACCOUNT TYPE</th>
+                            <th>PLAN</th>
+                            <th>STATUS</th>
+                            <th>START DATE</th>
+                            <th>EXPIRY DATE</th>
+                            <th>AUTO RENEW</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="subscriptionsTableBody">
+                        <tr>
+                            <td colspan="8">
+                                <div class="table-loading" id="subscriptionsLoading">
+                                    Loading subscriptions...
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- EMPTY STATE -->
+            <div class="table-empty-state" id="subscriptionsEmpty" hidden>
+                <span>▣</span>
+                <h3>No Subscriptions Found</h3>
+                <p>No subscriptions match your current filters.</p>
+            </div>
+
+            <!-- PAGINATION -->
+            <div class="table-pagination">
+                <span id="subscriptionsPaginationInfo">
+                    Showing 0 subscriptions
+                </span>
+
+                <div class="pagination-controls">
+                    <button id="subscriptionsPreviousPage" type="button" disabled>
+                        Previous
+                    </button>
+
+                    <span id="subscriptionsCurrentPage">1</span>
+
+                    <button id="subscriptionsNextPage" type="button" disabled>
+                        Next
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLANS TAB -->
+    <section
+        class="subscription-tab-content"
+        id="plansTabContent"
+        role="tabpanel">
+
+        <div class="plans-page-header">
+            <div>
+                <span class="eyebrow">MEMBERSHIP CONFIGURATION</span>
+                <h2>Subscription Plans</h2>
+                <p>
+                    Create and manage separate membership plans for individual
+                    and dealership accounts.
+                </p>
+            </div>
+        </div>
+
+        <!-- INDIVIDUAL PLANS -->
+        <section class="content-card plans-group-card">
+            <div class="plans-group-heading">
+                <div>
+                    <span class="plans-group-icon individual-icon">♙</span>
+
+                    <div>
+                        <h3>Individual Plans</h3>
+                        <p>Membership plans for individual accounts</p>
+                    </div>
+                </div>
+
+                <div class="plans-group-actions">
+                    <span class="plans-group-count" id="individualPlansCount">
+                        0 Plans
+                    </span>
+
+                    <button
+                        class="primary-button add-plan-button"
+                        id="addIndividualPlan"
+                        type="button">
+                        <span>＋</span>
+                        Add Individual Plan
+                    </button>
+                </div>
+            </div>
+
+            <div class="plans-grid" id="individualPlansGrid">
+                <div class="plans-loading">
+                    Loading individual plans...
+                </div>
+            </div>
+        </section>
+
+        <!-- DEALERSHIP PLANS -->
+        <section class="content-card plans-group-card">
+            <div class="plans-group-heading">
+                <div>
+                    <span class="plans-group-icon dealership-icon">⌂</span>
+
+                    <div>
+                        <h3>Dealership Plans</h3>
+                        <p>Membership plans for dealership accounts</p>
+                    </div>
+                </div>
+
+                <div class="plans-group-actions">
+                    <span class="plans-group-count" id="dealershipPlansCount">
+                        0 Plans
+                    </span>
+
+                    <button
+                        class="primary-button add-plan-button"
+                        id="addDealershipPlan"
+                        type="button">
+                        <span>＋</span>
+                        Add Dealership Plan
+                    </button>
+                </div>
+            </div>
+
+            <div class="plans-grid" id="dealershipPlansGrid">
+                <div class="plans-loading">
+                    Loading dealership plans...
+                </div>
+            </div>
+        </section>
+    </section>
+</div>
+
+<!-- SUBSCRIPTION DETAILS MODAL -->
+<div
+    class="admin-modal"
+    id="subscriptionDetailsModal"
+    aria-hidden="true"
+    hidden>
+
+    <div
+        class="admin-modal-backdrop"
+        id="dismissSubscriptionDetails">
+    </div>
+
+    <div
+        class="admin-modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="subscriptionDetailsTitle">
+
+        <div class="admin-modal-header">
+            <div>
+                <span class="eyebrow">MEMBERSHIP DETAILS</span>
+                <h2 id="subscriptionDetailsTitle">
+                    Subscription Information
+                </h2>
+            </div>
+
+            <button
+                class="admin-modal-close"
+                id="closeSubscriptionDetails"
+                type="button"
+                aria-label="Close">
+                ×
+            </button>
+        </div>
+
+        <div
+            class="admin-modal-body"
+            id="subscriptionDetailsContent">
+        </div>
+
+        <div
+            class="admin-modal-footer"
+            id="subscriptionDetailsActions">
+        </div>
+    </div>
+</div>
+
+<!-- ADD / EDIT PLAN MODAL -->
+<div
+    class="admin-modal"
+    id="subscriptionPlanModal"
+    aria-hidden="true"
+    hidden>
+
+    <div
+        class="admin-modal-backdrop"
+        id="dismissSubscriptionPlan">
+    </div>
+
+    <div
+        class="admin-modal-dialog plan-modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="subscriptionPlanModalTitle">
+
+        <div class="admin-modal-header">
+            <div>
+                <span class="eyebrow">PLAN CONFIGURATION</span>
+                <h2 id="subscriptionPlanModalTitle">
+                    Add Subscription Plan
+                </h2>
+            </div>
+
+            <button
+                class="admin-modal-close"
+                id="closeSubscriptionPlanModal"
+                type="button"
+                aria-label="Close">
+                ×
+            </button>
+        </div>
+
+        <form id="subscriptionPlanForm">
+            <div class="admin-modal-body">
+                <input type="hidden" id="subscriptionPlanId">
+
+                <!-- ACCOUNT TYPE -->
+                <div class="form-section">
+                    <div class="form-section-heading">
+                        <h3>Plan Audience</h3>
+                        <p>
+                            The plan will belong to the account type selected
+                            by the section where you create it.
+                        </p>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="planTargetAccountType">
+                            Account Type
+                        </label>
+
+                        <select
+                            id="planTargetAccountType"
+                            disabled
+                            required>
+                            <option value="individual">Individual</option>
+                            <option value="dealership">Dealership</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- BASIC INFORMATION -->
+                <div class="form-section">
+                    <div class="form-section-heading">
+                        <h3>Basic Information</h3>
+                        <p>Configure the plan identity and description.</p>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="planCode">Plan Code</label>
+                            <input
+                                type="text"
+                                id="planCode"
+                                readonly
+                                required>
+                            <small>
+                                Generated automatically when creating a new plan.
+                            </small>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="planName">Plan Name (English)</label>
+                            <input type="text" id="planName" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="planNameAr">Plan Name (Arabic)</label>
+                            <input type="text" id="planNameAr" dir="rtl">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="planSortOrder">Display Order</label>
+                            <input
+                                type="number"
+                                id="planSortOrder"
+                                min="0"
+                                step="1"
+                                value="0">
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="planDescription">Description</label>
+                        <textarea
+                            id="planDescription"
+                            rows="3"
+                            placeholder="Describe the benefits of this plan...">
+                        </textarea>
+                    </div>
+                </div>
+
+                <!-- PRICING -->
+                <div class="form-section">
+                    <div class="form-section-heading">
+                        <h3>Pricing & Duration</h3>
+                        <p>Configure the plan price and validity.</p>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="planPrice">Price</label>
+                            <input
+                                type="number"
+                                id="planPrice"
+                                min="0"
+                                step="0.01"
+                                required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="planCurrency">Currency</label>
+                            <select id="planCurrency" required>
+                                <option value="EGP">
+                                    EGP — Egyptian Pound
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="planDuration">Duration (Days)</label>
+                            <input
+                                type="number"
+                                id="planDuration"
+                                min="1"
+                                step="1"
+                                required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LISTING LIMITS -->
+                <div class="form-section">
+                    <div class="form-section-heading">
+                        <h3>Listing Limits</h3>
+                        <p>
+                            Set the maximum active listings allowed by this plan.
+                            Leave empty for unlimited.
+                        </p>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-field" id="individualLimitField">
+                            <label for="planIndividualLimit">
+                                Individual Listing Limit
+                            </label>
+
+                            <input
+                                type="number"
+                                id="planIndividualLimit"
+                                min="0"
+                                step="1"
+                                placeholder="Unlimited">
+                        </div>
+
+                        <div class="form-field" id="dealershipLimitField">
+                            <label for="planDealershipLimit">
+                                Dealership Listing Limit
+                            </label>
+
+                            <input
+                                type="number"
+                                id="planDealershipLimit"
+                                min="0"
+                                step="1"
+                                placeholder="Unlimited">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FEATURES -->
+                <div class="form-section">
+                    <div class="form-section-heading">
+                        <h3>Plan Features</h3>
+                        <p>
+                            Configure the features included in this plan.
+                        </p>
+                    </div>
+
+                    <div
+                        class="plan-features-editor"
+                        id="planFeaturesEditor">
+                        <div class="features-editor-loading">
+                            Loading plan features...
+                        </div>
+                    </div>
+
+                    <div class="features-editor-note">
+                        Changes to feature settings will be saved with this plan.
+                        Actual feature availability must also be enforced by the platform.
+                    </div>
+                </div>
+
+                <!-- AVAILABILITY -->
+                <div class="form-section">
+                    <div class="form-section-heading">
+                        <h3>Plan Availability</h3>
+                        <p>
+                            Control whether this plan is available for new subscriptions.
+                        </p>
+                    </div>
+
+                    <label class="admin-switch-field">
+                        <span>
+                            <strong>Active Plan</strong>
+                            <small>
+                                Inactive plans will not be available for new
+                                subscriptions. Existing subscriptions are preserved.
+                            </small>
+                        </span>
+
+                        <input type="checkbox" id="planIsActive">
+                        <span class="admin-switch"></span>
+                    </label>
+                </div>
+
+                <div
+                    class="form-error-message"
+                    id="subscriptionPlanFormError"
+                    hidden>
+                </div>
+            </div>
+
+            <div class="admin-modal-footer">
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="cancelSubscriptionPlan">
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                    id="saveSubscriptionPlan">
+                    Save Plan
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
