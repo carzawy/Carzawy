@@ -975,6 +975,12 @@ async function refreshDashboard() {
    NAVIGATION
 ========================================================= */
 
+const placeholderElement = document.getElementById("page-placeholder");
+
+const defaultPlaceholderHTML = placeholderElement.innerHTML;
+
+let financePageHTML = null;
+
 const pageNames = {
     overview: "Overview",
     customers: "Users & Dealerships",
@@ -991,7 +997,8 @@ const pageNames = {
 };
 
 
-function navigateTo(page) {
+
+async function navigateTo(page) {
     const title = pageNames[page];
 
     if (!title) return;
@@ -1008,21 +1015,100 @@ function navigateTo(page) {
     const overview = document.getElementById("page-overview");
     const placeholder = document.getElementById("page-placeholder");
 
+    closeMobileSidebar();
+
+    // OVERVIEW
     if (page === "overview") {
         overview.classList.add("active");
         placeholder.classList.remove("active");
 
-    } else {
-        overview.classList.remove("active");
-        placeholder.classList.add("active");
+        placeholder.innerHTML = defaultPlaceholderHTML;
 
-        document.getElementById("placeholderTitle").textContent = title;
-
-        document.getElementById("placeholderDescription").textContent =
-            `${title} management will be implemented in the next development stage.`;
+        return;
     }
 
-    closeMobileSidebar();
+    overview.classList.remove("active");
+    placeholder.classList.add("active");
+
+    // PAYMENTS MODULE
+    if (page === "finance") {
+        placeholder.innerHTML = `
+            <div class="module-loading">
+                <span class="finance-loading-spinner"></span>
+                <p>Loading Payments Management...</p>
+            </div>
+        `;
+
+        try {
+            if (!financePageHTML) {
+                const response = await fetch(
+                    "/admin/pages/finance/index.html",
+                    {
+                        method: "GET",
+                        cache: "no-cache"
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error(
+                        `Payments page could not be loaded (${response.status}).`
+                    );
+                }
+
+                financePageHTML = await response.text();
+            }
+
+            // Prevent displaying a result if another page was selected meanwhile.
+            if (
+                !placeholder.classList.contains("active") ||
+                document.getElementById("breadcrumbCurrent").textContent !== title
+            ) {
+                return;
+            }
+
+            placeholder.innerHTML = financePageHTML;
+
+            const financeModule = await import("./pages/finance.js");
+            
+            if (
+                placeholder.classList.contains("active") &&
+                document.getElementById("breadcrumbCurrent").textContent === title
+            ) {
+                await financeModule.init();
+            }
+            
+            return;
+
+        } catch (error) {
+            console.error("Payments module loading:", error);
+
+            placeholder.innerHTML = `
+                <div class="empty-state module-error">
+                    <h2>Unable to Load Payments</h2>
+                    <p>${escapeHTML(error.message)}</p>
+                    <button
+                        class="refresh-button"
+                        id="retryPaymentsLoading"
+                    >
+                        Try Again
+                    </button>
+                </div>
+            `;
+
+            document.getElementById("retryPaymentsLoading")
+                ?.addEventListener("click", () => navigateTo("finance"));
+
+            return;
+        }
+    }
+
+    // OTHER MODULES - TEMPORARY PLACEHOLDERS
+    placeholder.innerHTML = defaultPlaceholderHTML;
+
+    document.getElementById("placeholderTitle").textContent = title;
+
+    document.getElementById("placeholderDescription").textContent =
+        `${title} management will be implemented in the next development stage.`;
 }
 
 

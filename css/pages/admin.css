@@ -2069,3 +2069,169 @@ html[dir="rtl"] .finance-card-top {
     flex-direction: row;
     justify-content: space-between !important;
 }
+
+
+/* =========================================================
+   REVENUE TREND
+========================================================= */
+
+.revenue-trend-section {
+    margin: 38px 0 42px;
+    padding: 27px;
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.revenue-trend-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.revenue-trend-heading h3 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.revenue-trend-heading p {
+    margin: 8px 0 0;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.revenue-trend-heading button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 40px;
+    padding: 0 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.revenue-trend-heading button:hover {
+    border-color: var(--gold, #C29A2B);
+    color: var(--gold, #C29A2B);
+}
+
+.revenue-trend-heading button svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.revenue-trend-chart-area {
+    min-height: 300px;
+}
+
+.revenue-chart-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.revenue-chart-summary span {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.revenue-chart-summary strong {
+    color: var(--text-primary);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.revenue-chart-canvas {
+    position: relative;
+    width: 100%;
+    height: 260px;
+}
+
+[data-theme="dark"] .revenue-trend-section {
+    background: var(--bg-surface, #192729);
+}
+
+@media (max-width: 600px) {
+    .revenue-trend-section {
+        padding: 19px;
+    }
+
+    .revenue-trend-heading {
+        align-items: flex-start;
+    }
+
+    .revenue-trend-heading h3 {
+        font-size: 17px;
+    }
+
+    .revenue-trend-heading button {
+        min-height: 36px;
+        padding: 0 10px;
+    }
+
+    .revenue-chart-canvas {
+        height: 220px;
+    }
+
+    .revenue-chart-summary {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+}
+
+
+/* =========================================
+   ADMIN MODULE LOADING
+========================================= */
+
+.module-loading {
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    color: var(--text-secondary, #879594);
+}
+
+.module-loading p {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.module-error {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+}
+
+.module-error h2,
+.module-error p {
+    margin: 0;
+}

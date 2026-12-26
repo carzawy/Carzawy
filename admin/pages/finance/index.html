@@ -1,0 +1,273 @@
+
+<!-- =========================================
+     CARZAWY ADMIN
+     PAYMENTS MANAGEMENT
+========================================= -->
+
+<section class="finance-page" id="financePage">
+
+    <!-- PAGE HEADER -->
+    <div class="finance-page-header">
+
+        <div>
+            <span class="eyebrow">FINANCIAL MANAGEMENT</span>
+            <h1>Payments</h1>
+            <p>Monitor transactions, review payments and manage payment activity.</p>
+        </div>
+
+        <div class="finance-header-actions">
+            <button class="finance-export-button" id="exportPayments">
+                <span>↓</span>
+                Export Report
+            </button>
+
+            <button class="finance-refresh-button" id="refreshPayments">
+                <span>↻</span>
+                Refresh
+            </button>
+        </div>
+
+    </div>
+
+
+    <!-- FINANCIAL SUMMARY -->
+    <div class="finance-summary-grid">
+
+        <article class="finance-summary-card">
+            <div class="finance-summary-top">
+                <span>Total Revenue</span>
+                <span class="finance-summary-icon revenue-icon">↗</span>
+            </div>
+            <strong id="paymentsTotalRevenue">—</strong>
+            <small>Successfully paid transactions</small>
+        </article>
+
+        <article class="finance-summary-card">
+            <div class="finance-summary-top">
+                <span>Pending Payments</span>
+                <span class="finance-summary-icon pending-icon">◷</span>
+            </div>
+            <strong id="paymentsPendingAmount">—</strong>
+            <small id="paymentsPendingCount">Awaiting review</small>
+        </article>
+
+        <article class="finance-summary-card">
+            <div class="finance-summary-top">
+                <span>Successful Payments</span>
+                <span class="finance-summary-icon success-icon">✓</span>
+            </div>
+            <strong id="paymentsSuccessfulCount">—</strong>
+            <small>Completed transactions</small>
+        </article>
+
+        <article class="finance-summary-card">
+            <div class="finance-summary-top">
+                <span>Failed Payments</span>
+                <span class="finance-summary-icon failed-icon">!</span>
+            </div>
+            <strong id="paymentsFailedCount">—</strong>
+            <small>Failed or rejected transactions</small>
+        </article>
+
+    </div>
+
+
+    <!-- PAYMENT STATUS OVERVIEW -->
+    <section class="finance-content-card">
+
+        <div class="finance-section-heading">
+            <div>
+                <h2>Payment Status</h2>
+                <p>Overview of transaction statuses</p>
+            </div>
+        </div>
+
+        <div class="finance-status-grid">
+
+            <div class="finance-status-item">
+                <span class="finance-status-dot status-paid"></span>
+                <span>Paid</span>
+                <strong id="statusPaidCount">—</strong>
+            </div>
+
+            <div class="finance-status-item">
+                <span class="finance-status-dot status-pending"></span>
+                <span>Pending</span>
+                <strong id="statusPendingCount">—</strong>
+            </div>
+
+            <div class="finance-status-item">
+                <span class="finance-status-dot status-review"></span>
+                <span>Under Review</span>
+                <strong id="statusReviewCount">—</strong>
+            </div>
+
+            <div class="finance-status-item">
+                <span class="finance-status-dot status-failed"></span>
+                <span>Failed</span>
+                <strong id="statusFailedCount">—</strong>
+            </div>
+
+            <div class="finance-status-item">
+                <span class="finance-status-dot status-refunded"></span>
+                <span>Refunded</span>
+                <strong id="statusRefundedCount">—</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TRANSACTIONS -->
+    <section class="finance-content-card transactions-section">
+
+        <div class="finance-section-heading transactions-heading">
+
+            <div>
+                <h2>All Transactions</h2>
+                <p>Review and manage platform payment transactions</p>
+            </div>
+
+            <span class="transactions-count" id="transactionsCount">
+                0 Transactions
+            </span>
+
+        </div>
+
+
+        <!-- FILTERS -->
+        <div class="transactions-toolbar">
+
+            <div class="transaction-search">
+                <span>⌕</span>
+                <input
+                    type="search"
+                    id="paymentSearch"
+                    placeholder="Search by transaction ID..."
+                    autocomplete="off">
+            </div>
+
+            <select id="paymentStatusFilter">
+                <option value="all">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="under_review">Under Review</option>
+                <option value="paid">Paid</option>
+                <option value="failed">Failed</option>
+                <option value="rejected">Rejected</option>
+                <option value="refunded">Refunded</option>
+                <option value="cancelled">Cancelled</option>
+            </select>
+
+            <select id="paymentDateFilter">
+                <option value="all">All Time</option>
+                <option value="today">Today</option>
+                <option value="7days">Last 7 Days</option>
+                <option value="30days">Last 30 Days</option>
+                <option value="month">This Month</option>
+            </select>
+
+            <button class="clear-filters-button" id="clearPaymentFilters">
+                Clear Filters
+            </button>
+
+        </div>
+
+
+        <!-- TABLE -->
+        <div class="transactions-table-wrapper">
+
+            <table class="transactions-table">
+
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="paymentsTableBody">
+
+                    <tr>
+                        <td colspan="5">
+                            <div class="transactions-loading" id="paymentsLoading">
+                                <span class="finance-loading-spinner"></span>
+                                <p>Loading transactions...</p>
+                            </div>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- EMPTY STATE -->
+        <div class="transactions-empty" id="paymentsEmpty" hidden>
+            <div class="transactions-empty-icon">◈</div>
+            <h3>No transactions found</h3>
+            <p>There are no transactions matching your current filters.</p>
+        </div>
+
+
+        <!-- PAGINATION -->
+        <div class="transactions-pagination">
+
+            <span id="paymentsPaginationInfo">
+                Showing 0 transactions
+            </span>
+
+            <div class="pagination-controls">
+                <button id="paymentsPreviousPage" disabled>
+                    Previous
+                </button>
+
+                <span id="paymentsCurrentPage">1</span>
+
+                <button id="paymentsNextPage" disabled>
+                    Next
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TRANSACTION DETAILS MODAL -->
+    <div class="payment-modal-overlay" id="paymentDetailsModal" hidden>
+
+        <div class="payment-details-modal">
+
+            <div class="payment-modal-header">
+                <div>
+                    <span class="eyebrow">TRANSACTION DETAILS</span>
+                    <h2>Payment Information</h2>
+                </div>
+
+                <button
+                    class="payment-modal-close"
+                    id="closePaymentModal"
+                    aria-label="Close">
+                    ×
+                </button>
+            </div>
+
+            <div class="payment-modal-body" id="paymentDetailsContent">
+                <!-- Transaction details will be rendered here -->
+            </div>
+
+            <div class="payment-modal-footer" id="paymentModalActions">
+                <!-- Available actions will be rendered here -->
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

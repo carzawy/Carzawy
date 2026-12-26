@@ -1,0 +1,1070 @@
+
+/* =========================================================
+   CARZAWY ADMIN
+   PAYMENTS MANAGEMENT
+   FINANCIAL MODULE
+========================================================= */
+
+/* =========================================
+   01. PAGE FOUNDATION
+========================================= */
+
+.finance-page {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    color: var(--text-primary, #20292A);
+    animation: financePageEnter .4s ease both;
+}
+
+@keyframes financePageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   02. PAGE HEADER
+========================================= */
+
+.finance-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.finance-page-header h1 {
+    margin: 9px 0 7px;
+    font-family: Manrope, Cairo, sans-serif;
+    font-size: clamp(25px, 3vw, 32px);
+    font-weight: 800;
+    letter-spacing: -1.1px;
+    color: var(--text-primary, #20292A);
+}
+
+.finance-page-header p {
+    margin: 0;
+    color: var(--text-secondary, #879594);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.finance-page .eyebrow {
+    color: #B58C24;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.finance-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.finance-export-button,
+.finance-refresh-button {
+    min-height: 43px;
+    padding: 0 17px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.finance-export-button {
+    background: var(--bg-surface, #FFFFFF);
+    color: var(--text-primary, #20292A);
+    border: 1px solid var(--border-color, #E4E9E6);
+}
+
+.finance-export-button:hover {
+    border-color: #C29A2B;
+    transform: translateY(-2px);
+}
+
+.finance-refresh-button {
+    background: #0A3B42;
+    color: #FFFFFF;
+    border: 1px solid #0A3B42;
+}
+
+.finance-refresh-button:hover {
+    background: #164F55;
+    transform: translateY(-2px);
+}
+
+.finance-export-button span,
+.finance-refresh-button span {
+    font-size: 17px;
+    line-height: 1;
+}
+
+/* =========================================
+   03. SUMMARY CARDS
+========================================= */
+
+.finance-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 19px;
+}
+
+.finance-summary-card {
+    position: relative;
+    min-width: 0;
+    min-height: 164px;
+    padding: 23px;
+    overflow: hidden;
+    background: var(--bg-surface, #FFFFFF);
+    border: 1px solid var(--border-color, #E4E9E6);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm, 0 3px 12px rgba(0,0,0,.035));
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.finance-summary-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(194,154,43,.45);
+    box-shadow: var(--shadow-md, 0 9px 25px rgba(0,0,0,.07));
+}
+
+.finance-summary-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 23px;
+}
+
+.finance-summary-top > span:first-child {
+    color: var(--text-secondary, #879594);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.finance-summary-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.revenue-icon {
+    color: #0C8172;
+    background: rgba(12,129,114,.11);
+}
+
+.pending-icon {
+    color: #C18B26;
+    background: rgba(193,139,38,.12);
+}
+
+.success-icon {
+    color: #23865B;
+    background: rgba(35,134,91,.11);
+}
+
+.failed-icon {
+    color: #D05252;
+    background: rgba(208,82,82,.11);
+}
+
+.finance-summary-card > strong {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-primary, #20292A);
+    font-family: Manrope, Cairo, sans-serif;
+    font-size: clamp(23px, 2.4vw, 29px);
+    font-weight: 800;
+    letter-spacing: -.8px;
+    overflow-wrap: anywhere;
+}
+
+.finance-summary-card > small {
+    display: block;
+    color: var(--text-secondary, #879594);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   04. CONTENT CARDS
+========================================= */
+
+.finance-content-card {
+    min-width: 0;
+    padding: 25px;
+    background: var(--bg-surface, #FFFFFF);
+    border: 1px solid var(--border-color, #E4E9E6);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm, 0 3px 12px rgba(0,0,0,.035));
+}
+
+.finance-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.finance-section-heading h2 {
+    margin: 0 0 6px;
+    color: var(--text-primary, #20292A);
+    font-family: Manrope, Cairo, sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.finance-section-heading p {
+    margin: 0;
+    color: var(--text-secondary, #879594);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   05. PAYMENT STATUS
+========================================= */
+
+.finance-status-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.finance-status-item {
+    min-width: 0;
+    min-height: 65px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--bg-primary, #F4F1EA);
+    border: 1px solid var(--border-color, #E4E9E6);
+    border-radius: 11px;
+}
+
+.finance-status-item > span:nth-child(2) {
+    min-width: 0;
+    flex: 1;
+    color: var(--text-secondary, #879594);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.finance-status-item strong {
+    color: var(--text-primary, #20292A);
+    font-family: Manrope, sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.finance-status-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.status-paid {
+    background: #23865B;
+}
+
+.status-pending {
+    background: #D49B35;
+}
+
+.status-review {
+    background: #6686D8;
+}
+
+.status-failed {
+    background: #D05252;
+}
+
+.status-refunded {
+    background: #8B70BD;
+}
+
+/* =========================================
+   06. TRANSACTIONS TOOLBAR
+========================================= */
+
+.transactions-section {
+    padding-bottom: 17px;
+}
+
+.transactions-heading {
+    margin-bottom: 22px;
+}
+
+.transactions-count {
+    padding: 8px 12px;
+    color: #0A6D63;
+    background: rgba(12,129,114,.09);
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.transactions-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 22px;
+}
+
+.transaction-search {
+    min-width: 200px;
+    flex: 1;
+    height: 43px;
+    padding: 0 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-primary, #F4F1EA);
+    border: 1px solid var(--border-color, #E4E9E6);
+    border-radius: 9px;
+    transition: border-color .2s ease;
+}
+
+.transaction-search:focus-within {
+    border-color: #C29A2B;
+}
+
+.transaction-search > span {
+    color: var(--text-secondary, #879594);
+    font-size: 21px;
+    line-height: 1;
+}
+
+.transaction-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary, #20292A);
+    font-family: inherit;
+    font-size: 11px;
+}
+
+.transaction-search input::placeholder {
+    color: var(--text-secondary, #879594);
+}
+
+.transactions-toolbar select {
+    min-width: 140px;
+    height: 43px;
+    padding: 0 12px;
+    background: var(--bg-primary, #F4F1EA);
+    border: 1px solid var(--border-color, #E4E9E6);
+    border-radius: 9px;
+    color: var(--text-primary, #20292A);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+}
+
+.transactions-toolbar select:focus {
+    border-color: #C29A2B;
+}
+
+.clear-filters-button {
+    min-height: 43px;
+    padding: 0 13px;
+    flex-shrink: 0;
+    background: transparent;
+    border: 1px solid var(--border-color, #E4E9E6);
+    border-radius: 9px;
+    color: var(--text-secondary, #879594);
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.clear-filters-button:hover {
+    color: #C29A2B;
+    border-color: #C29A2B;
+}
+
+/* =========================================
+   07. TRANSACTIONS TABLE
+========================================= */
+
+.transactions-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.transactions-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.transactions-table thead {
+    background: var(--bg-primary, #F4F1EA);
+}
+
+.transactions-table th {
+    padding: 15px 14px;
+    color: var(--text-secondary, #879594);
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .55px;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border-color, #E4E9E6);
+}
+
+.transactions-table td {
+    padding: 17px 14px;
+    color: var(--text-primary, #20292A);
+    font-size: 11px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border-color, #E4E9E6);
+}
+
+.transactions-table tbody tr {
+    transition: background .2s ease;
+}
+
+.transactions-table tbody tr:hover {
+    background: rgba(194,154,43,.035);
+}
+
+.transactions-loading {
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    color: var(--text-secondary, #879594);
+}
+
+.transactions-loading p {
+    margin: 0;
+    font-size: 11px;
+}
+
+.finance-loading-spinner {
+    width: 25px;
+    height: 25px;
+    display: inline-block;
+    border: 3px solid rgba(194,154,43,.18);
+    border-top-color: #C29A2B;
+    border-radius: 50%;
+    animation: financeSpinner .8s linear infinite;
+}
+
+@keyframes financeSpinner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================
+   08. EMPTY STATE
+========================================= */
+
+.transactions-empty {
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.transactions-empty[hidden] {
+    display: none !important;
+}
+
+.transactions-empty-icon {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #C29A2B;
+    background: rgba(194,154,43,.1);
+    border-radius: 16px;
+    font-size: 25px;
+}
+
+.transactions-empty h3 {
+    margin: 0 0 8px;
+    color: var(--text-primary, #20292A);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.transactions-empty p {
+    margin: 0;
+    color: var(--text-secondary, #879594);
+    font-size: 11px;
+}
+
+/* =========================================
+   09. PAGINATION
+========================================= */
+
+.transactions-pagination {
+    min-height: 65px;
+    padding-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.transactions-pagination > span {
+    color: var(--text-secondary, #879594);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pagination-controls button {
+    min-height: 34px;
+    padding: 0 12px;
+    background: var(--bg-surface, #FFFFFF);
+    border: 1px solid var(--border-color, #E4E9E6);
+    border-radius: 7px;
+    color: var(--text-primary, #20292A);
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.pagination-controls button:not(:disabled):hover {
+    border-color: #C29A2B;
+    color: #C29A2B;
+}
+
+.pagination-controls button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.pagination-controls > span {
+    min-width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(194,154,43,.12);
+    border-radius: 7px;
+    color: #B58C24;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* =========================================
+   10. TRANSACTION DETAILS MODAL
+========================================= */
+
+.payment-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(8,20,21,.65);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+}
+
+.payment-modal-overlay[hidden] {
+    display: none !important;
+}
+
+.payment-details-modal {
+    width: 100%;
+    max-width: 620px;
+    max-height: min(85vh, 800px);
+    overflow-y: auto;
+    background: var(--bg-surface, #FFFFFF);
+    border: 1px solid var(--border-color, #E4E9E6);
+    border-radius: 18px;
+    box-shadow: 0 25px 80px rgba(0,0,0,.2);
+    animation: financeModalEnter .25s ease both;
+}
+
+@keyframes financeModalEnter {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.payment-modal-header {
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    border-bottom: 1px solid var(--border-color, #E4E9E6);
+}
+
+.payment-modal-header h2 {
+    margin: 8px 0 0;
+    color: var(--text-primary, #20292A);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.payment-modal-close {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-primary, #F4F1EA);
+    border: 1px solid var(--border-color, #E4E9E6);
+    border-radius: 9px;
+    color: var(--text-primary, #20292A);
+    font-size: 23px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.payment-modal-close:hover {
+    color: #D05252;
+    border-color: #D05252;
+}
+
+.payment-modal-body {
+    padding: 25px;
+}
+
+.payment-modal-footer {
+    padding: 18px 24px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    border-top: 1px solid var(--border-color, #E4E9E6);
+}
+
+/* =========================================
+   11. DARK THEME
+========================================= */
+
+.dark-theme .finance-summary-card,
+.dark-theme .finance-content-card {
+    background: #192729;
+    border-color: rgba(255,255,255,.07);
+}
+
+.dark-theme .finance-summary-card > strong,
+.dark-theme .finance-section-heading h2,
+.dark-theme .transactions-empty h3,
+.dark-theme .payment-modal-header h2 {
+    color: #F0F4F2;
+}
+
+.dark-theme .finance-status-item,
+.dark-theme .transaction-search,
+.dark-theme .transactions-toolbar select,
+.dark-theme .transactions-table thead {
+    background: #142123;
+    border-color: rgba(255,255,255,.08);
+}
+
+.dark-theme .transactions-table td {
+    border-color: rgba(255,255,255,.07);
+}
+
+.dark-theme .transactions-table tbody tr:hover {
+    background: rgba(255,255,255,.025);
+}
+
+.dark-theme .finance-export-button,
+.dark-theme .pagination-controls button {
+    background: #192729;
+    border-color: rgba(255,255,255,.1);
+    color: #E4ECE9;
+}
+
+.dark-theme .payment-details-modal {
+    background: #192729;
+    border-color: rgba(255,255,255,.1);
+}
+
+.dark-theme .payment-modal-header,
+.dark-theme .payment-modal-footer {
+    border-color: rgba(255,255,255,.08);
+}
+
+.dark-theme .payment-modal-close {
+    background: #142123;
+    border-color: rgba(255,255,255,.1);
+    color: #E4ECE9;
+}
+
+/* =========================================
+   12. RESPONSIVE
+========================================= */
+
+@media (max-width: 1150px) {
+    .finance-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .finance-status-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .transactions-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .transaction-search {
+        flex-basis: 100%;
+    }
+}
+
+@media (max-width: 760px) {
+    .finance-page {
+        gap: 21px;
+    }
+
+    .finance-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 17px;
+    }
+
+    .finance-header-actions {
+        width: 100%;
+    }
+
+    .finance-header-actions button {
+        flex: 1;
+    }
+
+    .finance-summary-grid {
+        gap: 13px;
+    }
+
+    .finance-summary-card {
+        min-height: 150px;
+        padding: 17px;
+    }
+
+    .finance-summary-top {
+        margin-bottom: 18px;
+    }
+
+    .finance-summary-card > strong {
+        font-size: 23px;
+    }
+
+    .finance-content-card {
+        padding: 18px;
+        border-radius: 13px;
+    }
+
+    .finance-status-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .finance-status-item {
+        padding: 12px;
+    }
+
+    .transactions-toolbar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .transaction-search {
+        grid-column: 1 / -1;
+        min-width: 0;
+    }
+
+    .transactions-toolbar select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .clear-filters-button {
+        grid-column: 1 / -1;
+    }
+
+    .transactions-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 420px) {
+    .finance-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .finance-summary-card {
+        min-height: 135px;
+    }
+
+    .finance-status-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .finance-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .transactions-count {
+        align-self: flex-start;
+    }
+
+    .payment-modal-overlay {
+        padding: 12px;
+    }
+
+    .payment-modal-header,
+    .payment-modal-body {
+        padding: 18px;
+    }
+}
+
+/* =========================================
+   13. RTL SUPPORT
+========================================= */
+
+html[dir="rtl"] .finance-page {
+    direction: rtl;
+}
+
+html[dir="rtl"] .transactions-table {
+    text-align: right;
+}
+
+html[dir="rtl"] .finance-page-header h1,
+html[dir="rtl"] .finance-section-heading h2 {
+    font-family: Cairo, Manrope, sans-serif;
+}
+
+html[dir="rtl"] .transactions-toolbar select {
+    text-align: right;
+}
+
+html[dir="rtl"] .transaction-search input {
+    text-align: right;
+}
+
+html[dir="rtl"] .transactions-pagination,
+html[dir="rtl"] .pagination-controls {
+    direction: rtl;
+}
+
+
+/* =========================================
+   14. TRANSACTION TABLE DETAILS
+========================================= */
+
+.transaction-id {
+    display: inline-block;
+    max-width: 190px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: Manrope, sans-serif;
+    font-size: 10px;
+    color: var(--text-secondary, #879594);
+}
+
+.transaction-amount {
+    font-family: Manrope, sans-serif;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.transaction-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.transaction-status.paid {
+    color: #21845B;
+    background: rgba(35,134,91,.11);
+}
+
+.transaction-status.pending {
+    color: #B78220;
+    background: rgba(193,139,38,.13);
+}
+
+.transaction-status.review {
+    color: #5476C8;
+    background: rgba(102,134,216,.12);
+}
+
+.transaction-status.failed {
+    color: #C64D4D;
+    background: rgba(208,82,82,.11);
+}
+
+.transaction-status.refunded {
+    color: #8966B7;
+    background: rgba(139,112,189,.12);
+}
+
+.transaction-status.cancelled,
+.transaction-status.unknown {
+    color: #778584;
+    background: rgba(131,147,146,.13);
+}
+
+.transaction-view-button {
+    padding: 8px 11px;
+    background: transparent;
+    border: 1px solid var(--border-color, #E4E9E6);
+    border-radius: 7px;
+    color: #0A7168;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: .2s ease;
+}
+
+.transaction-view-button:hover {
+    background: rgba(12,129,114,.08);
+    border-color: #0A7168;
+}
+
+.payment-detail-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.payment-detail-row {
+    min-width: 0;
+    padding: 17px 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid var(--border-color, #E4E9E6);
+}
+
+.payment-detail-row:last-child {
+    border-bottom: 0;
+}
+
+.payment-detail-row > span {
+    color: var(--text-secondary, #879594);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.payment-detail-row > strong {
+    max-width: 65%;
+    text-align: right;
+    color: var(--text-primary, #20292A);
+    font-family: Manrope, sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.payment-detail-id {
+    font-size: 10px !important;
+}
+
+.payment-modal-dismiss {
+    min-height: 40px;
+    padding: 0 22px;
+    background: #0A3B42;
+    border: 0;
+    border-radius: 9px;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.payment-modal-dismiss:hover {
+    background: #164F55;
+}
+
+.payment-modal-open {
+    overflow: hidden;
+}
+
+.dark-theme .transaction-view-button {
+    color: #73C5B8;
+    border-color: rgba(255,255,255,.12);
+}
+
+.dark-theme .payment-detail-row {
+    border-color: rgba(255,255,255,.08);
+}
+
+.dark-theme .payment-detail-row > strong {
+    color: #F0F4F2;
+}
+
+@media (max-width: 760px) {
+    .transaction-id {
+        max-width: 145px;
+    }
+
+    .payment-detail-row {
+        gap: 12px;
+    }
+}
