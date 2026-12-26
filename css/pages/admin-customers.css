@@ -2689,3 +2689,705 @@ html[data-theme="dark"] .customers-page .customers-status-card .card-heading p {
 :root[data-theme="dark"] .customers-page .customers-status-card p {
     color: #82938E !important;
 }
+
+
+
+/* =========================================================
+   CUSTOMER ACCOUNT ACTIONS
+   ACTIVATE / SUSPEND
+========================================================= */
+
+.customers-page .customer-row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.customers-page .customer-row-actions .table-action-button {
+    min-height: 32px;
+    padding: 0 11px;
+    border: 1px solid var(--border-color, #dce3e1);
+    border-radius: 8px;
+    background: var(--card-bg, #ffffff);
+    color: var(--text-primary, #263536);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.customers-page .customer-row-actions .table-action-button:hover {
+    border-color: #0A3B42;
+    background: #0A3B42;
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 9px rgba(10, 59, 66, 0.13);
+}
+
+/* Suspend */
+
+.customers-page .customer-row-actions .suspend-action {
+    color: #B45309;
+    background: rgba(245, 158, 11, 0.09);
+    border-color: rgba(217, 119, 6, 0.22);
+}
+
+.customers-page .customer-row-actions .suspend-action:hover {
+    color: #ffffff;
+    background: #B45309;
+    border-color: #B45309;
+}
+
+/* Activate */
+
+.customers-page .customer-row-actions .activate-action {
+    color: #15803D;
+    background: rgba(34, 197, 94, 0.09);
+    border-color: rgba(22, 163, 74, 0.23);
+}
+
+.customers-page .customer-row-actions .activate-action:hover {
+    color: #ffffff;
+    background: #15803D;
+    border-color: #15803D;
+}
+
+/* Loading / Disabled */
+
+.customers-page .customer-row-actions .table-action-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Dark Mode */
+
+html[data-theme="dark"] .customers-page .customer-row-actions .table-action-button,
+body.dark-theme .customers-page .customer-row-actions .table-action-button {
+    background: #1B292B;
+    border-color: #354547;
+    color: #E6EEEC;
+}
+
+html[data-theme="dark"] .customers-page .customer-row-actions .table-action-button:hover,
+body.dark-theme .customers-page .customer-row-actions .table-action-button:hover {
+    background: #164F55;
+    border-color: #164F55;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .customers-page .customer-row-actions .suspend-action,
+body.dark-theme .customers-page .customer-row-actions .suspend-action {
+    background: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.28);
+    color: #FBBF65;
+}
+
+html[data-theme="dark"] .customers-page .customer-row-actions .suspend-action:hover,
+body.dark-theme .customers-page .customer-row-actions .suspend-action:hover {
+    background: #B45309;
+    border-color: #B45309;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .customers-page .customer-row-actions .activate-action,
+body.dark-theme .customers-page .customer-row-actions .activate-action {
+    background: rgba(34, 197, 94, 0.12);
+    border-color: rgba(34, 197, 94, 0.25);
+    color: #86EFAC;
+}
+
+html[data-theme="dark"] .customers-page .customer-row-actions .activate-action:hover,
+body.dark-theme .customers-page .customer-row-actions .activate-action:hover {
+    background: #15803D;
+    border-color: #15803D;
+    color: #ffffff;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    .customers-page .customer-row-actions {
+        gap: 6px;
+    }
+
+    .customers-page .customer-row-actions .table-action-button {
+        min-height: 30px;
+        padding: 0 9px;
+        font-size: 10px;
+    }
+}
+
+
+
+/* =========================================================
+   CUSTOMERS TABLE - PREMIUM VIEW & EDIT ACTIONS
+========================================================= */
+
+.customers-page .customer-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.customers-page .customer-row-actions .table-action-button {
+    min-width: 65px;
+    height: 34px;
+    padding: 0 13px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    transition: all 0.2s ease;
+}
+
+/* View */
+
+.customers-page .customer-row-actions .customer-view-action {
+    background: rgba(10, 59, 66, 0.08);
+    color: #0A3B42;
+    border: 1px solid rgba(10, 59, 66, 0.16);
+}
+
+.customers-page .customer-row-actions .customer-view-action:hover {
+    background: #0A3B42;
+    border-color: #0A3B42;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(10, 59, 66, 0.16);
+}
+
+/* Edit */
+
+.customers-page .customer-row-actions .customer-edit-action {
+    background: rgba(194, 154, 43, 0.10);
+    color: #9A7419;
+    border: 1px solid rgba(194, 154, 43, 0.25);
+}
+
+.customers-page .customer-row-actions .customer-edit-action:hover {
+    background: #C29A2B;
+    border-color: #C29A2B;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(194, 154, 43, 0.18);
+}
+
+/* =========================================================
+   VIEW MODAL - ACTION BUTTONS
+========================================================= */
+
+.customer-details-dialog .customer-modal-button {
+    min-height: 42px;
+    padding: 0 17px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.customer-details-dialog .customer-modal-button span {
+    font-size: 15px;
+    line-height: 1;
+}
+
+.customer-details-dialog .customer-modal-button.primary {
+    background: #0A3B42;
+    color: #ffffff;
+    border: 1px solid #0A3B42;
+}
+
+.customer-details-dialog .customer-modal-button.primary:hover {
+    background: #164F55;
+    border-color: #164F55;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(10, 59, 66, 0.18);
+}
+
+.customer-details-dialog .customer-modal-button.secondary {
+    background: transparent;
+    color: var(--text-secondary, #667575);
+    border: 1px solid var(--border-color, #dce3e1);
+}
+
+.customer-details-dialog .customer-modal-button.secondary:hover {
+    background: var(--card-bg, #f4f6f5);
+    color: var(--text-primary, #263536);
+}
+
+/* Suspend */
+
+.customer-details-dialog .customer-modal-button.suspend {
+    background: rgba(217, 119, 6, 0.09);
+    color: #B45309;
+    border: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.customer-details-dialog .customer-modal-button.suspend:hover {
+    background: #B45309;
+    color: #ffffff;
+    border-color: #B45309;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(180, 83, 9, 0.16);
+}
+
+/* Activate */
+
+.customer-details-dialog .customer-modal-button.activate {
+    background: rgba(22, 163, 74, 0.09);
+    color: #15803D;
+    border: 1px solid rgba(22, 163, 74, 0.24);
+}
+
+.customer-details-dialog .customer-modal-button.activate:hover {
+    background: #15803D;
+    color: #ffffff;
+    border-color: #15803D;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(21, 128, 61, 0.16);
+}
+
+/* Loading / Disabled */
+
+.customer-details-dialog .customer-modal-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
+html[data-theme="dark"] .customers-page .customer-view-action,
+body.dark-theme .customers-page .customer-view-action {
+    background: rgba(78, 157, 163, 0.12);
+    border-color: rgba(78, 157, 163, 0.25);
+    color: #8ED0D1;
+}
+
+html[data-theme="dark"] .customers-page .customer-view-action:hover,
+body.dark-theme .customers-page .customer-view-action:hover {
+    background: #164F55;
+    border-color: #164F55;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .customers-page .customer-edit-action,
+body.dark-theme .customers-page .customer-edit-action {
+    background: rgba(194, 154, 43, 0.12);
+    border-color: rgba(194, 154, 43, 0.25);
+    color: #E4C56E;
+}
+
+html[data-theme="dark"] .customers-page .customer-edit-action:hover,
+body.dark-theme .customers-page .customer-edit-action:hover {
+    background: #9A7419;
+    border-color: #9A7419;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .customer-details-dialog .customer-modal-button.secondary,
+body.dark-theme .customer-details-dialog .customer-modal-button.secondary {
+    color: #C0CDCA;
+    border-color: #394B4D;
+}
+
+html[data-theme="dark"] .customer-details-dialog .customer-modal-button.secondary:hover,
+body.dark-theme .customer-details-dialog .customer-modal-button.secondary:hover {
+    background: #263638;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .customer-details-dialog .customer-modal-button.suspend,
+body.dark-theme .customer-details-dialog .customer-modal-button.suspend {
+    background: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.25);
+    color: #FBBF65;
+}
+
+html[data-theme="dark"] .customer-details-dialog .customer-modal-button.activate,
+body.dark-theme .customer-details-dialog .customer-modal-button.activate {
+    background: rgba(34, 197, 94, 0.12);
+    border-color: rgba(34, 197, 94, 0.25);
+    color: #86EFAC;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .customer-details-dialog .customer-modal-button {
+        min-height: 39px;
+        padding: 0 11px;
+        font-size: 11px;
+    }
+
+    .customers-page .customer-row-actions {
+        gap: 6px;
+    }
+}
+
+
+
+/* =========================================================
+   CUSTOMER STATUS CONFIRMATION MODAL
+========================================================= */
+
+.customer-status-confirm-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(9, 20, 21, 0.62);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.customer-status-confirm-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.customer-status-confirm-dialog {
+    width: 100%;
+    max-width: 430px;
+    padding: 30px;
+    border-radius: 20px;
+    background: #ffffff;
+    color: #263536;
+    border: 1px solid rgba(255,255,255,0.7);
+    box-shadow: 0 25px 80px rgba(0,0,0,0.22);
+    text-align: center;
+    transform: translateY(14px) scale(0.97);
+    transition: transform 0.25s ease;
+}
+
+.customer-status-confirm-overlay.visible .customer-status-confirm-dialog {
+    transform: translateY(0) scale(1);
+}
+
+.customer-status-confirm-icon {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 19px;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.customer-status-confirm-icon.suspend {
+    color: #B45309;
+    background: #FFF3DF;
+}
+
+.customer-status-confirm-icon.activate {
+    color: #15803D;
+    background: #E8F8ED;
+}
+
+.customer-status-confirm-eyebrow {
+    display: block;
+    margin-bottom: 9px;
+    color: #9A7419;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.customer-status-confirm-dialog h3 {
+    margin: 0 0 10px;
+    color: #1D3032;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.customer-status-confirm-description {
+    margin: 0 auto 22px;
+    max-width: 320px;
+    color: #718080;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.customer-status-confirm-description strong {
+    color: #263536;
+}
+
+/* Account identity */
+
+.customer-status-confirm-account {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px;
+    margin-bottom: 15px;
+    text-align: left;
+    border: 1px solid #E7ECEA;
+    border-radius: 13px;
+    background: #F8FAF9;
+}
+
+.customer-status-confirm-avatar {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #0A3B42;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.customer-status-confirm-account div {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.customer-status-confirm-account strong {
+    color: #263536;
+    font-size: 13px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.customer-status-confirm-account small {
+    color: #82908E;
+    font-size: 11px;
+}
+
+/* Information note */
+
+.customer-status-confirm-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 13px;
+    margin-bottom: 23px;
+    border-radius: 11px;
+    text-align: left;
+}
+
+.customer-status-confirm-note.suspend {
+    background: #FFF7E9;
+    color: #A45B0A;
+}
+
+.customer-status-confirm-note.activate {
+    background: #ECF9F0;
+    color: #18733B;
+}
+
+.customer-status-confirm-note > span {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: currentColor;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.customer-status-confirm-note p {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* Buttons */
+
+.customer-status-confirm-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.customer-status-confirm-actions button {
+    flex: 1;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.customer-confirm-cancel {
+    color: #647371;
+    background: #ffffff;
+    border: 1px solid #DCE4E1;
+}
+
+.customer-confirm-cancel:hover {
+    background: #F1F5F3;
+    color: #263536;
+}
+
+.customer-confirm-submit.suspend {
+    color: #ffffff;
+    background: #B45309;
+    border: 1px solid #B45309;
+}
+
+.customer-confirm-submit.suspend:hover {
+    background: #92400E;
+    border-color: #92400E;
+    transform: translateY(-1px);
+}
+
+.customer-confirm-submit.activate {
+    color: #ffffff;
+    background: #15803D;
+    border: 1px solid #15803D;
+}
+
+.customer-confirm-submit.activate:hover {
+    background: #166534;
+    border-color: #166534;
+    transform: translateY(-1px);
+}
+
+/* Prevent background scrolling */
+
+body.customer-confirm-open {
+    overflow: hidden;
+}
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
+html[data-theme="dark"] .customer-status-confirm-dialog,
+body.dark-theme .customer-status-confirm-dialog {
+    background: #172426;
+    color: #E8EFED;
+    border-color: #344749;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.5);
+}
+
+html[data-theme="dark"] .customer-status-confirm-dialog h3,
+body.dark-theme .customer-status-confirm-dialog h3 {
+    color: #F0F5F3;
+}
+
+html[data-theme="dark"] .customer-status-confirm-description,
+body.dark-theme .customer-status-confirm-description {
+    color: #A4B4B0;
+}
+
+html[data-theme="dark"] .customer-status-confirm-description strong,
+body.dark-theme .customer-status-confirm-description strong {
+    color: #F0F5F3;
+}
+
+html[data-theme="dark"] .customer-status-confirm-account,
+body.dark-theme .customer-status-confirm-account {
+    background: #203033;
+    border-color: #35494A;
+}
+
+html[data-theme="dark"] .customer-status-confirm-account strong,
+body.dark-theme .customer-status-confirm-account strong {
+    color: #EAF1EF;
+}
+
+html[data-theme="dark"] .customer-status-confirm-account small,
+body.dark-theme .customer-status-confirm-account small {
+    color: #9EAEAA;
+}
+
+html[data-theme="dark"] .customer-status-confirm-icon.suspend,
+body.dark-theme .customer-status-confirm-icon.suspend {
+    background: rgba(245, 158, 11, 0.13);
+    color: #FBBF65;
+}
+
+html[data-theme="dark"] .customer-status-confirm-icon.activate,
+body.dark-theme .customer-status-confirm-icon.activate {
+    background: rgba(34, 197, 94, 0.13);
+    color: #86EFAC;
+}
+
+html[data-theme="dark"] .customer-status-confirm-note.suspend,
+body.dark-theme .customer-status-confirm-note.suspend {
+    background: rgba(245, 158, 11, 0.10);
+    color: #FBBF65;
+}
+
+html[data-theme="dark"] .customer-status-confirm-note.activate,
+body.dark-theme .customer-status-confirm-note.activate {
+    background: rgba(34, 197, 94, 0.10);
+    color: #86EFAC;
+}
+
+html[data-theme="dark"] .customer-confirm-cancel,
+body.dark-theme .customer-confirm-cancel {
+    background: #263638;
+    border-color: #405354;
+    color: #D4DEDA;
+}
+
+html[data-theme="dark"] .customer-confirm-cancel:hover,
+body.dark-theme .customer-confirm-cancel:hover {
+    background: #344749;
+    color: #ffffff;
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+    .customer-status-confirm-dialog {
+        padding: 23px 19px;
+        border-radius: 17px;
+    }
+
+    .customer-status-confirm-dialog h3 {
+        font-size: 20px;
+    }
+
+    .customer-status-confirm-actions {
+        flex-direction: column-reverse;
+    }
+
+    .customer-status-confirm-actions button {
+        min-height: 46px;
+    }
+}

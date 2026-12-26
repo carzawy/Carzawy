@@ -599,6 +599,7 @@ function getCurrentAccountsPage() {
     return state.filteredAccounts.slice(start, start + PAGE_SIZE);
 }
 
+
 function renderAccountsTable(accounts) {
     const body = elements.tableBody;
 
@@ -621,6 +622,7 @@ function renderAccountsTable(accounts) {
     body.innerHTML = accounts.map(account => {
         const name = getAccountName(account);
         const status = getAccountStatus(account);
+
         const type = account.account_type === "dealership"
             ? "Dealership"
             : "Individual";
@@ -641,7 +643,10 @@ function renderAccountsTable(accounts) {
                 </td>
 
                 <td>${escapeHTML(account.email || "—")}</td>
-                <td>${escapeHTML(account.phone || account.dealership_phone || "—")}</td>
+
+                <td>
+                    ${escapeHTML(account.phone || account.dealership_phone || "—")}
+                </td>
 
                 <td>
                     <span class="account-type-badge ${escapeHTML(account.account_type)}">
@@ -662,6 +667,7 @@ function renderAccountsTable(accounts) {
 
                 <td>
                     <div class="customer-row-actions">
+
                         <button
                             type="button"
                             class="table-action-button"
@@ -690,12 +696,195 @@ function renderAccountsTable(accounts) {
                                 Review
                             </button>
                         ` : ""}
+
                     </div>
                 </td>
             </tr>
         `;
     }).join("");
 }
+
+
+
+function showCustomerStatusConfirmation(account, activate) {
+    return new Promise(resolve => {
+        const existingModal = document.getElementById("customerStatusConfirmModal");
+        existingModal?.remove();
+
+        const name = getAccountName(account);
+
+        const modal = document.createElement("div");
+        modal.id = "customerStatusConfirmModal";
+        modal.className = "customer-status-confirm-overlay";
+
+        modal.innerHTML = `
+            <div
+                class="customer-status-confirm-dialog"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="customerStatusConfirmTitle"
+            >
+                <div class="customer-status-confirm-icon ${activate ? "activate" : "suspend"}">
+                    <span>${activate ? "✓" : "Ⅱ"}</span>
+                </div>
+
+                <span class="customer-status-confirm-eyebrow">
+                    ACCOUNT MANAGEMENT
+                </span>
+
+                <h3 id="customerStatusConfirmTitle">
+                    ${activate ? "Activate Account?" : "Suspend Account?"}
+                </h3>
+
+                <p class="customer-status-confirm-description">
+                    Are you sure you want to
+                    <strong>${activate ? "activate" : "suspend"}</strong>
+                    this account?
+                </p>
+
+                <div class="customer-status-confirm-account">
+                    <span class="customer-status-confirm-avatar">
+                        ${(name || "U").trim().charAt(0).toUpperCase()}
+                    </span>
+
+                    <div>
+                        <strong class="customer-status-confirm-name"></strong>
+                        <small>${activate ? "Account will become active" : "Account access will be suspended"}</small>
+                    </div>
+                </div>
+
+                <div class="customer-status-confirm-note ${activate ? "activate" : "suspend"}">
+                <span>${activate ? "✓" : "!"}</span>
+                    <p>
+                        ${
+                            activate
+                                ? "The account will be reactivated and will regain access to the platform."
+                                : account.account_type === "dealership"
+                                    ? "The account will be suspended. Its dealership visibility and verification status will remain unchanged."
+                                    : "The individual account will be suspended and will lose access to the platform until reactivated."
+                        }
+                    </p>
+                </div>
+
+                <div class="customer-status-confirm-actions">
+                    <button type="button" class="customer-confirm-cancel">
+                        Cancel
+                    </button>
+
+                    <button type="button" class="customer-confirm-submit ${activate ? "activate" : "suspend"}">
+                        ${activate ? "Activate Account" : "Suspend Account"}
+                    </button>
+                </div>
+            </div>
+        `;
+
+        modal.querySelector(".customer-status-confirm-name").textContent = name;
+
+        document.body.appendChild(modal);
+        document.body.classList.add("customer-confirm-open");
+
+        const cancelButton = modal.querySelector(".customer-confirm-cancel");
+        const confirmButton = modal.querySelector(".customer-confirm-submit");
+
+        let settled = false;
+
+        const finish = result => {
+            if (settled) return;
+            settled = true;
+
+            document.removeEventListener("keydown", handleEscape);
+            modal.classList.remove("visible");
+            document.body.classList.remove("customer-confirm-open");
+
+            setTimeout(() => modal.remove(), 180);
+
+            resolve(result);
+        };
+
+        const handleEscape = event => {
+            if (event.key === "Escape") {
+                finish(false);
+            }
+        };
+
+        cancelButton.addEventListener("click", () => finish(false));
+        confirmButton.addEventListener("click", () => finish(true));
+
+        modal.addEventListener("click", event => {
+            if (event.target === modal) {
+                finish(false);
+            }
+        });
+
+        document.addEventListener("keydown", handleEscape);
+
+        requestAnimationFrame(() => {
+            modal.classList.add("visible");
+            cancelButton.focus();
+        });
+    });
+}
+
+
+async function toggleCustomerAccountStatus(userId, button) {
+    const account = getAccountById(userId);
+
+    if (!account || !button) return;
+
+    const isCurrentlyActive = account.account_is_active === true;
+    const newStatus = !isCurrentlyActive;
+    const accountName = getAccountName(account);
+
+    const confirmed = await showCustomerStatusConfirmation(
+        account,
+        newStatus
+    );
+    
+    if (!confirmed) return;
+
+    button.disabled = true;
+    button.classList.add("loading");
+
+    try {
+        const { error } = await supabase.rpc(
+            "admin_set_customer_account_status",
+            {
+                p_user_id: userId,
+                p_is_active: newStatus
+            }
+        );
+
+        if (error) throw error;
+
+        await loadCustomers();
+
+        const updatedAccount = getAccountById(userId);
+
+        if (updatedAccount) {
+            showCustomerDetails(updatedAccount);
+        }
+
+        showToast(
+            newStatus
+                ? "Account activated successfully."
+                : "Account suspended successfully.",
+            "success"
+        );
+
+    } catch (error) {
+        console.error("Account status update failed:", error);
+
+        showToast(
+            error.message || "Failed to update account status.",
+            "error"
+        );
+
+        button.disabled = false;
+        button.classList.remove("loading");
+    }
+}
+
+
 
 function updateAccountsPagination() {
     const totalPages = Math.max(
@@ -853,6 +1042,7 @@ function updateVerificationPagination() {
    ACCOUNT DETAILS MODAL
 ========================================================= */
 
+
 function showCustomerDetails(account) {
     if (!account) return;
 
@@ -861,6 +1051,8 @@ function showCustomerDetails(account) {
     const isDealership = account.account_type === "dealership";
     const avatar = account.avatar_url || "/assets/images/branding/default-avatar.jpg";
     const status = getAccountStatus(account);
+    const isDeleted = status === "deleted";
+    const isActive = account.account_is_active === true;
 
     const value = (item) => escapeHTML(item ?? "—");
     const date = (item) => item ? formatDateTime(item) : "—";
@@ -892,7 +1084,6 @@ function showCustomerDetails(account) {
             <div class="customer-profile">
 
                 <div class="customer-profile-hero">
-
                     <img
                         class="customer-profile-avatar"
                         src="${escapeHTML(avatar)}"
@@ -906,7 +1097,6 @@ function showCustomerDetails(account) {
                         </span>
 
                         <h2>${value(getAccountName(account))}</h2>
-
                         <p>${value(account.email)}</p>
 
                         <div class="customer-profile-badges">
@@ -919,11 +1109,9 @@ function showCustomerDetails(account) {
                             </span>
                         </div>
                     </div>
-
                 </div>
 
                 <div class="customer-profile-meta">
-
                     <div>
                         <span>ACCOUNT ID</span>
                         <strong>${value(account.user_id)}</strong>
@@ -933,7 +1121,6 @@ function showCustomerDetails(account) {
                         <span>MEMBER SINCE</span>
                         <strong>${value(date(account.account_created_at))}</strong>
                     </div>
-
                 </div>
 
                 ${detailSection("Personal Information", "01", [
@@ -984,6 +1171,17 @@ function showCustomerDetails(account) {
                 data-action="close-details">
                 Close
             </button>
+
+            ${!isDeleted ? `
+                <button
+                    type="button"
+                    class="customer-modal-button ${isActive ? "suspend" : "activate"}"
+                    data-action="toggle-status"
+                    data-customer-id="${escapeHTML(account.user_id)}">
+                    <span>${isActive ? "Ⅱ" : "✓"}</span>
+                    ${isActive ? "Suspend Account" : "Activate Account"}
+                </button>
+            ` : ""}
 
             <button
                 type="button"
@@ -1086,76 +1284,110 @@ function showEditError(message) {
     elements.editFormError.style.display = "block";
 }
 
-async function saveCustomerChanges(event) {
-    event?.preventDefault();
 
-    const userId = elements.editId?.value;
+async function saveCustomerChanges() {
+    const account = state.selectedAccount;
 
-    if (!userId) {
-        showEditError("Account ID is missing.");
+    if (!account) return;
+
+    const userId = account.user_id;
+    const isDealership = account.account_type === "dealership";
+
+    const fullName = $("editFullName")?.value.trim() || "";
+    const dealershipName = $("editDealershipName")?.value.trim() || "";
+
+    if (isDealership && !dealershipName) {
+        showToast("Dealership name is required.", "error");
+        $("editDealershipName")?.focus();
         return;
     }
 
-    const account = getAccountById(userId);
-
-    if (!account) {
-        showEditError("Account could not be found. Refresh the page and try again.");
+    if (!isDealership && !fullName) {
+        showToast("Customer name is required.", "error");
+        $("editFullName")?.focus();
         return;
     }
 
-    const profilePayload = {
-        full_name: elements.editName?.value.trim() || null,
-        phone: elements.editPhone?.value.trim() || null,
-        city: elements.editCity?.value.trim() || null,
-        governorate: elements.editGovernorate?.value.trim() || null,
-        is_active: Boolean(elements.editIsActive?.checked)
-    };
+    const saveButton = elements.saveCustomerButton;
 
-    const button = elements.saveChanges;
-
-    setButtonLoading(button, true, "Saving...");
+    if (saveButton) {
+        saveButton.disabled = true;
+        saveButton.classList.add("loading");
+    }
 
     try {
-        const { error: profileError } = await supabase
-            .from("profiles")
-            .update(profilePayload)
-            .eq("id", userId);
+        const { error } = await supabase.rpc(
+            "admin_update_customer_account",
+            {
+                p_user_id: userId,
 
-        if (profileError) throw profileError;
+                p_full_name: fullName,
+                p_phone: $("editPhone")?.value.trim() || null,
+                p_city: $("editCity")?.value.trim() || null,
+                p_governorate: $("editGovernorate")?.value.trim() || null,
+                p_account_is_active: $("editIsActive")?.checked ?? true,
 
-        if (account.account_type === "dealership" && account.dealership_id) {
-            const dealershipPayload = {
-                name: elements.editDealershipName?.value.trim() || account.dealership_name,
-                phone: elements.editDealershipPhone?.value.trim() || null,
-                email: elements.editDealershipEmail?.value.trim() || null,
-                whatsapp: elements.editDealershipWhatsapp?.value.trim() || null,
-                city: elements.editDealershipCity?.value.trim() || null,
-                governorate: elements.editDealershipGovernorate?.value.trim() || null,
-                address: elements.editDealershipAddress?.value.trim() || null,
-                is_active: Boolean(elements.editDealershipIsActive?.checked)
-            };
+                p_dealership_name: isDealership
+                    ? dealershipName
+                    : null,
 
-            const { error: dealershipError } = await supabase
-                .from("dealerships")
-                .update(dealershipPayload)
-                .eq("owner_id", userId);
+                p_dealership_phone: isDealership
+                    ? $("editDealershipPhone")?.value.trim() || null
+                    : null,
 
-            if (dealershipError) throw dealershipError;
-        }
+                p_dealership_email: isDealership
+                    ? $("editDealershipEmail")?.value.trim() || null
+                    : null,
 
-        closeModal(elements.editModal);
+                p_dealership_whatsapp: isDealership
+                    ? $("editDealershipWhatsapp")?.value.trim() || null
+                    : null,
+
+                p_dealership_city: isDealership
+                    ? $("editDealershipCity")?.value.trim() || null
+                    : null,
+
+                p_dealership_governorate: isDealership
+                    ? $("editDealershipGovernorate")?.value.trim() || null
+                    : null,
+
+                p_dealership_address: isDealership
+                    ? $("editDealershipAddress")?.value.trim() || null
+                    : null,
+
+                p_dealership_is_active: isDealership
+                    ? $("editDealershipIsActive")?.checked ?? true
+                    : null
+            }
+        );
+
+        if (error) throw error;
+
+        closeModal(elements.customerEditModal);
 
         await loadCustomers();
 
-        showToast("Account updated successfully.");
+        showToast(
+            "Customer account updated successfully.",
+            "success"
+        );
 
     } catch (error) {
-        console.error("Customer update error:", error);
-        showEditError(error.message || "Failed to update account.");
+        console.error("Customer update failed:", error);
+
+        showToast(
+            error.message || "Failed to update customer account.",
+            "error"
+        );
+
     } finally {
-        setButtonLoading(button, false);
+        if (saveButton) {
+            saveButton.disabled = false;
+            saveButton.classList.remove("loading");
+        }
     }
 }
+
 
 /* =========================================================
    DEALERSHIP VERIFICATION MODAL
@@ -1317,6 +1549,7 @@ async function updateDealershipVerification(userId, status, button) {
    EVENT HANDLERS
 ========================================================= */
 
+
 function handleTableActions(event) {
     const target = event.target instanceof Element
         ? event.target
@@ -1331,12 +1564,6 @@ function handleTableActions(event) {
 
     const action = button.dataset.action;
     const userId = button.dataset.customerId;
-
-    console.log("[Customers] Action clicked:", {
-        action,
-        userId,
-        accountsCount: state.accounts.length
-    });
 
     if (action === "close-details") {
         closeModal(elements.detailsModal);
@@ -1357,15 +1584,18 @@ function handleTableActions(event) {
     }
 
     if (action === "view") {
-        console.log("[Customers] Opening account details:", account);
         showCustomerDetails(account);
         return;
     }
 
     if (action === "edit") {
-        console.log("[Customers] Opening edit modal:", account);
         closeModal(elements.detailsModal);
         showEditModal(account);
+        return;
+    }
+
+    if (action === "toggle-status") {
+        toggleCustomerAccountStatus(userId, button);
         return;
     }
 
@@ -1400,6 +1630,7 @@ function handleCustomerEscape(event) {
 /* =========================================================
    BIND EVENTS
 ========================================================= */
+
 
 function bindEvents() {
     elements.refresh?.addEventListener("click", () => {
@@ -1477,6 +1708,25 @@ function bindEvents() {
         }
     });
 
+    // Account status action
+    elements.tableBody?.addEventListener("click", event => {
+        const button = event.target.closest(
+            '[data-action="toggle-status"]'
+        );
+
+        if (!button || !elements.tableBody.contains(button)) return;
+
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        const userId = button.dataset.customerId;
+
+        if (!userId) return;
+
+        toggleCustomerAccountStatus(userId, button);
+    });
+
+    // Existing table actions
     elements.tableBody?.addEventListener("click", handleTableActions);
     elements.verificationTableBody?.addEventListener("click", handleTableActions);
     elements.detailsActions?.addEventListener("click", handleTableActions);
@@ -1527,7 +1777,6 @@ function bindEvents() {
         });
     });
 
-    // Remove the previous handler before registering it again.
     document.removeEventListener("keydown", handleCustomerEscape);
     document.addEventListener("keydown", handleCustomerEscape);
 }
