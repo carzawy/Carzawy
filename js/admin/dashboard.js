@@ -975,11 +975,15 @@ async function refreshDashboard() {
    NAVIGATION
 ========================================================= */
 
+
 const placeholderElement = document.getElementById("page-placeholder");
 
 const defaultPlaceholderHTML = placeholderElement.innerHTML;
 
 let financePageHTML = null;
+let subscriptionsPageHTML = null;
+
+let activeModuleRequest = 0;
 
 const pageNames = {
     overview: "Overview",
@@ -997,11 +1001,12 @@ const pageNames = {
 };
 
 
-
 async function navigateTo(page) {
     const title = pageNames[page];
 
     if (!title) return;
+
+    const requestId = ++activeModuleRequest;
 
     document.querySelectorAll(".nav-item").forEach(item => {
         item.classList.toggle(
@@ -1021,94 +1026,102 @@ async function navigateTo(page) {
     if (page === "overview") {
         overview.classList.add("active");
         placeholder.classList.remove("active");
-
         placeholder.innerHTML = defaultPlaceholderHTML;
-
         return;
     }
 
     overview.classList.remove("active");
     placeholder.classList.add("active");
 
-    // PAYMENTS MODULE
-    if (page === "finance") {
+    // TEMPORARY PLACEHOLDER MODULES
+    if (!["finance", "subscriptions"].includes(page)) {
+        placeholder.innerHTML = defaultPlaceholderHTML;
+
+        document.getElementById("placeholderTitle").textContent = title;
+
+        document.getElementById("placeholderDescription").textContent =
+            `${title} management will be implemented in the next development stage.`;
+
+        return;
+    }
+
+    const isFinance = page === "finance";
+
+    const moduleName = isFinance ? "Payments" : "Subscriptions";
+
+    const pagePath = isFinance
+        ? "/admin/pages/finance/index.html"
+        : "/admin/pages/subscriptions/index.html";
+
+    const modulePath = isFinance
+        ? "./pages/finance.js"
+        : "./pages/subscriptions.js";
+
+    placeholder.innerHTML = `
+        <div class="module-loading">
+            <span class="finance-loading-spinner"></span>
+            <p>Loading ${moduleName} Management...</p>
+        </div>
+    `;
+
+    try {
+        let cachedHTML = isFinance
+            ? financePageHTML
+            : subscriptionsPageHTML;
+
+        if (!cachedHTML) {
+            const response = await fetch(pagePath, {
+                method: "GET",
+                cache: "no-cache"
+            });
+
+            if (!response.ok) {
+                throw new Error(
+                    `${moduleName} page could not be loaded (${response.status}).`
+                );
+            }
+
+            cachedHTML = await response.text();
+
+            if (isFinance) {
+                financePageHTML = cachedHTML;
+            } else {
+                subscriptionsPageHTML = cachedHTML;
+            }
+        }
+
+        if (requestId !== activeModuleRequest) return;
+
+        placeholder.innerHTML = cachedHTML;
+
+        const module = await import(modulePath);
+
+        if (requestId !== activeModuleRequest) return;
+
+        await module.init();
+
+    } catch (error) {
+        if (requestId !== activeModuleRequest) return;
+
+        console.error(`${moduleName} module loading:`, error);
+
         placeholder.innerHTML = `
-            <div class="module-loading">
-                <span class="finance-loading-spinner"></span>
-                <p>Loading Payments Management...</p>
+            <div class="empty-state module-error">
+                <h2>Unable to Load ${moduleName}</h2>
+                <p>${escapeHTML(error.message)}</p>
+
+                <button
+                    class="refresh-button"
+                    id="retryModuleLoading"
+                >
+                    Try Again
+                </button>
             </div>
         `;
 
-        try {
-            if (!financePageHTML) {
-                const response = await fetch(
-                    "/admin/pages/finance/index.html",
-                    {
-                        method: "GET",
-                        cache: "no-cache"
-                    }
-                );
-
-                if (!response.ok) {
-                    throw new Error(
-                        `Payments page could not be loaded (${response.status}).`
-                    );
-                }
-
-                financePageHTML = await response.text();
-            }
-
-            // Prevent displaying a result if another page was selected meanwhile.
-            if (
-                !placeholder.classList.contains("active") ||
-                document.getElementById("breadcrumbCurrent").textContent !== title
-            ) {
-                return;
-            }
-
-            placeholder.innerHTML = financePageHTML;
-
-            const financeModule = await import("./pages/finance.js");
-            
-            if (
-                placeholder.classList.contains("active") &&
-                document.getElementById("breadcrumbCurrent").textContent === title
-            ) {
-                await financeModule.init();
-            }
-            
-            return;
-
-        } catch (error) {
-            console.error("Payments module loading:", error);
-
-            placeholder.innerHTML = `
-                <div class="empty-state module-error">
-                    <h2>Unable to Load Payments</h2>
-                    <p>${escapeHTML(error.message)}</p>
-                    <button
-                        class="refresh-button"
-                        id="retryPaymentsLoading"
-                    >
-                        Try Again
-                    </button>
-                </div>
-            `;
-
-            document.getElementById("retryPaymentsLoading")
-                ?.addEventListener("click", () => navigateTo("finance"));
-
-            return;
-        }
+        document.getElementById("retryModuleLoading")
+            ?.addEventListener("click", () => navigateTo(page));
     }
-
-    // OTHER MODULES - TEMPORARY PLACEHOLDERS
-    placeholder.innerHTML = defaultPlaceholderHTML;
-
-    document.getElementById("placeholderTitle").textContent = title;
-
-    document.getElementById("placeholderDescription").textContent =
-        `${title} management will be implemented in the next development stage.`;
 }
 
 
