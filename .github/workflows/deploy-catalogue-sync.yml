@@ -1,0 +1,35 @@
+
+name: Deploy Carzawy Catalogue Sync
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "supabase/functions/catalogue-sync/**"
+      - "supabase/config.toml"
+      - ".github/workflows/deploy-catalogue-sync.yml"
+
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy Catalogue Sync
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Deploy Edge Function
+        run: |
+          supabase functions deploy catalogue-sync \
+            --project-ref "$SUPABASE_PROJECT_REF"
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
